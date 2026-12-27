@@ -561,15 +561,15 @@ export async function RemoteSection() {
         <div className="remote-story-copy">
           <p className="section-label">{t("Fernzugriff")}</p>
           <h2 id="remote-story-title">
-            {t("Inhalte aus der Ferne vorbereiten")}</h2>
+            {t("Fotos und Termine vom Handy teilen")}</h2>
           <p>
-            {t("Die Companion App läuft bei Hallo Inge Universal auf dem Tablet. Damit du unterwegs Fotos und Termine teilen kannst, muss das Tablet eingeschaltet und online sein.")}</p>
+            {t("Verbinde dein Handy einmal mit dem Tablet. Danach kannst du auch von unterwegs Fotos schicken oder Termine eintragen. Das Tablet muss dafür eingeschaltet und online sein.")}</p>
+          <Link href="/installation#companion" className="text-link">{t("Handy verbinden")} <ChevronArrow /></Link>
           <p>
             <Trans t={t} i18n={i18n}
-              i18nKey="Beim Hallo-Inge-Relay kannst du den QR-Code auf <part0>web.halloinge.com</part0> scannen. Nutzt deine Familie ein eigenes Relay, scanne den Code mit der Handykamera und speichere die Geräteadresse als Lesezeichen."
-              components={{ part0: <a href="https://web.halloinge.com/" className="text-link" /> }} />
+              i18nKey="Nutzt ihr ein <part0>eigenes Relay</part0>? Dann scanne den QR-Code direkt mit der Handykamera."
+              components={{ part0: <Link href={relayGuide.href} className="text-link" /> }} />
           </p>
-          <Link href={relayGuide.href} className="text-link">{t("Eigenes Relay einrichten (Englisch)")} <ChevronArrow /></Link>
         </div>
         <figure className="remote-story-control">
           <Image

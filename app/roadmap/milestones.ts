@@ -117,11 +117,7 @@ export const ideas: Feature[] = [
     id: "visits", version: "v0.4.0", icon: CalendarHeartIcon, label: "Erste Updates",
     title: "Wer kommt heute vorbei?",
     text: "„Kommt Leo vor oder nach dem Mittagessen?“ Im Tagesplan steht die Tageszeit neben seinem Foto.",
-    test: {
-      kind: "practice",
-      result: "Nach dem Verschieben zeigte die Tablet-Ansicht im Browser das richtige Kontaktfoto, die Tageszeit und die neue Uhrzeit für Berlin. Der alte Termin verschwand.",
-      detail: "Am gekoppelten Tablet einen Besuch verschieben lassen. Foto und Ortszeit prüfen und darauf achten, dass zur alten Zeit keine Erinnerung kommt.",
-    },
+    test: { kind: "verified", detail: "Im iPad-Simulator wechselte der Besuch mit Kontaktfoto von 17.30 auf 18.15 Uhr Berliner Zeit. Bei der Prüfung beider Erinnerungszeiten wurde nur noch die neue gemeldet." },
     items: [
       "Beim Eintragen eines Besuchs ein Kontaktfoto auswählen",
       "Neben der Uhrzeit auch „nach dem Mittagessen“ oder „am Abend“ anzeigen",
@@ -149,11 +145,7 @@ export const ideas: Feature[] = [
     id: "day-review", version: "v0.5.0", icon: SunHorizonIcon, label: "Erste Updates",
     title: "Der automatische Tagesrückblick",
     text: "Nach dem Abendessen zeigt der Rückblick auf Wunsch Mias neues Foto und erinnert an den Besuch am nächsten Morgen.",
-    test: {
-      kind: "device",
-      result: "Im Browser zeigte der Rückblick im eingestellten Zeitfenster zwei Termine und ein Foto. Vor und nach dem Zeitfenster sowie während der simulierten Nachtruhe blieb er aus.",
-      detail: "Das Tablet zur Startzeit auf der Startseite lassen. Während des Rückblicks anrufen und prüfen, ob der Anruf Vorrang hat. Mit Nachtruhe wiederholen.",
-    },
+    test: { kind: "verified", detail: "In der gebauten Geräte-App startete der Rückblick um 15 Uhr auf der freien Startseite. Ein simulierter Anruf bekam Vorrang. Nach dem Ablehnen ließ sich der Rückblick wieder bedienen. Mit aktiver Nachtruhe blieb er aus." },
     items: [
       "Den Tag auf Wunsch jeden Abend automatisch zusammenfassen",
       "Auswählen, ob Fotos, Grüße und Termine im Rückblick erscheinen",
@@ -167,8 +159,8 @@ export const ideas: Feature[] = [
     text: "Im Einzelanruf können beide Seiten dasselbe Familienfoto oder Video anschauen. Die Person in der Companion App steuert die Wiedergabe.",
     test: {
       kind: "call",
-      result: "Zwei Browser spielten einen Testfilm im laufenden Videoanruf ab. Trotz gedrosseltem Download auf einer Seite blieben Start, Pause, Zehn-Sekunden-Sprung und Wiederholung synchron.",
-      detail: "Dasselbe Video über WLAN und Mobilfunk ansehen. Auf beiden Geräten Start, Pause und Zurückspringen vergleichen, auch bei schwachem Empfang.",
+      result: "Mit gedrosseltem Download lag der iPad-Simulator im ersten Lauf rund drei Sekunden zurück. Mit erlaubter Medienwiedergabe liefen Start, Pause, Zehn-Sekunden-Sprung und Wiederholung in Chrome und im Simulator synchron.",
+      detail: "Auf zwei Geräten mit WLAN und Mobilfunk testen. Bei schwachem Empfang und nach manuellem Start prüfen, ob beide dieselbe Szene sehen.",
     },
     items: [
       "Direkt auf ein Foto mit einem Herz oder einem kurzen Sprachgruß antworten",
@@ -182,15 +174,11 @@ export const ideas: Feature[] = [
     id: "photo-albums", version: "v0.6.0", icon: ImagesSquareIcon, label: "Nächste Schritte",
     title: "Fotoalben zum Blättern oder als Diashow",
     text: "Die Urlaubsbilder wechseln automatisch. Im Album mit den Klassenfotos blätterst du selbst. Bis zu 16 Alben sind möglich.",
-    test: {
-      kind: "practice",
-      result: "Bei 48 Fotos haben wir einen kurzen Netzausfall und eine verlorene Serverantwort simuliert. Alle Bilder kamen genau einmal an. Auch die umgekehrte Reihenfolge im Album stimmte.",
-      detail: "Bei einem größeren Upload das WLAN länger ausschalten. Nach dem Verbinden nur fehlende Bilder erneut senden. Anzahl und Reihenfolge im Album prüfen.",
-    },
+    test: { kind: "verified", detail: "Beim Übertragen von 60 Fotos simulierten wir 14 Sekunden ohne Netz und eine verlorene Serverantwort. Danach zeigte das Tablet im Browsertest jedes Foto genau einmal und in der richtigen Reihenfolge." },
     items: [
       "In der Companion App mehrere Alben anlegen und die Bilder darin sortieren",
       "Für jedes Album wählen, ob die Bilder automatisch wechseln oder man selbst blättert",
-      "Den Fortschritt je Datei sehen und bei Verbindungsfehlern bis zu zwei automatische Wiederholungen nutzen",
+      "Den Fortschritt je Datei sehen. Wenn der Browser einen Netzausfall meldet, wartet der Upload bis zu einer Minute auf die Verbindung.",
     ],
     link: { href: "/apps/photos", title: "Zum Fotoalbum" },
   },
@@ -200,7 +188,7 @@ export const ideas: Feature[] = [
     text: "Die Foto-App lässt sich per Stimme öffnen und anschließend mit vier Tasten bedienen.",
     test: {
       kind: "device",
-      result: "Beim Wechsel zwischen vier Tasten im Browser entsprach der Text für die simulierte Sprachausgabe jeweils der ausgewählten Taste.",
+      result: "Bei fünf Tastatureingaben in Chrome sprach die lokale deutsche Stimme jedes Mal den Namen der ausgewählten Taste. Auch beim Zurückgehen stimmte die Ansage.",
       detail: "Mit echten Tasten und lokaler deutscher Stimme vorwärts und rückwärts navigieren. Ansage und Auswahl auch nach schnellem Wechsel vergleichen.",
     },
     items: [
@@ -229,14 +217,14 @@ export const ideas: Feature[] = [
   {
     id: "captions", version: "v0.8.0", icon: SubtitlesIcon, label: "Nächste Schritte",
     title: "Beim Videoanruf mitlesen",
-    text: "Wer beim Anruf ein Wort verpasst, kann den letzten Satz als Untertitel mitlesen. Das Gerät braucht dafür ein passendes Sprachmodell.",
+    text: "Du kannst mitlesen, was die andere Person auf Deutsch sagt. Die Erkennung läuft auf deinem Gerät und kann Wörter verwechseln.",
     test: {
       kind: "call",
-      result: "Bei simulierter Spracherkennung sahen beide Seiten den Untertitelstatus. Der erkannte Text blieb lokal und verschwand beim Beenden.",
-      detail: "Die lokale deutsche Spracherkennung antwortete im Testbrowser nicht. Mit installiertem Sprachpaket in Ruhe und bei Hintergrundgeräuschen prüfen, ob die Gegenseite richtig verstanden wird.",
+      result: "Chrome und der iPad-Simulator erkannten die deutsche Stimme im Testanruf lokal. Bei einer Teststimme stimmten alle 22 Wörter. Andere Stimmen und stärkeres Rauschen führten zu Fehlern. Beide Seiten sahen den Status. Der Text verschwand beim Beenden.",
+      detail: "Mit zwei Personen in Ruhe und bei Hintergrundgeräuschen testen. Erkennt das Gerät nur die Gegenseite? Stimmen Namen, Zeiten und Verneinungen? Verschwindet der Text beim Auflegen?",
     },
     items: [
-      "Untertitel während des Gesprächs mit einem Tipp einschalten",
+      "Im Anruf „Untertitel“ wählen und beim ersten Mal mit „Deutsch laden“ etwa 50 MB herunterladen",
       "Schriftgröße und Kontrast direkt im Anruf ändern",
       "Beiden Seiten anzeigen, wann Untertitel aktiv sind, und das Gesprächsprotokoll nicht speichern",
     ],
@@ -345,7 +333,7 @@ export const ideas: Feature[] = [
     text: "Im Einzelanruf kann Lea den Weg zur Familienfeier auf einer Karte zeigen. Während der Freigabe ersetzt der Bildschirm ihr Kamerabild.",
     test: {
       kind: "call",
-      result: "Im lokalen Browseranruf ersetzte ein künstliches Testbild die Kamera. Nach dem Beenden sah die Gegenseite wieder das Kamerabild.",
+      result: "Im Browseranruf ersetzte ein Testbild die Kamera. Danach kam das Kamerabild zurück. In der Test-App im iPad-Simulator war die Bildschirmfreigabe nicht verfügbar.",
       detail: "Auf iPhone und Android die Freigabe versuchen. Browser und Ergebnis festhalten. Falls die Freigabe möglich ist, nach dem Beenden die Rückkehr zur Kamera prüfen.",
     },
     items: [
@@ -359,11 +347,7 @@ export const ideas: Feature[] = [
     id: "assistant-usage", version: "v1.2.0", icon: ChartBarIcon, label: "Einrichtung & Geräte",
     title: "Wie oft nutze ich den Sprachassistenten?",
     text: "Die freiwillige Übersicht am Gerät zeigt für jeden der letzten 30 Tage, wie oft der Sprachassistent genutzt wurde. Gesprächsinhalte bleiben außen vor.",
-    test: {
-      kind: "device",
-      result: "Freigeben, Entziehen und Löschen funktionierten im Browser. Die geöffnete Übersicht sperrte sich nach zwei Minuten und leerte das PIN-Feld.",
-      detail: "Am Gerät die automatische Sperre abwarten. Danach erneut öffnen und im Teilen-Menü prüfen, dass nur Tageszahlen angeboten werden. Den Versand abbrechen.",
-    },
+    test: { kind: "verified", detail: "Im iPad-Simulator öffnete sich das Teilen-Menü. Übergeben wurden nur Überschrift und Tageszahlen. Wir brachen den Versand ab. Nach zwei Minuten waren die Zahlen gesperrt und das PIN-Feld leer." },
     items: [
       "Die Nutzung des KI-Sprachassistenten für die letzten 30 Tage zusammenfassen",
       "Die Gespräche pro Tag zählen und die Inhalte privat halten",
@@ -540,7 +524,7 @@ export const ideas: Feature[] = [
     text: "Anna und ihr Vater sehen sich im Anruf und machen die Bewegungen aus einem gemeinsam ausgewählten Video nach.",
     test: {
       kind: "call",
-      result: "Alle drei Übungen liefen in zwei Browsern synchron. Während Start, Pause, Zurückspulen und Wiederholen empfingen beide Seiten weiter Testbild und Testton des Anrufs.",
+      result: "Alle drei Übungen liefen in Chrome und im iPad-Simulator synchron. Während der Übungen kamen auf beiden Seiten Testbilder und Audiopakete an. Nach dem Schließen blieb der Anruf verbunden.",
       detail: "Auf zwei Geräten gemeinsam üben. Prüfen, ob man die andere Person während aller drei Übungen sieht und versteht und nach dem Schließen verbunden bleibt.",
     },
     items: [

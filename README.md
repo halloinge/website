@@ -21,6 +21,12 @@ npm run lint
 npm run build
 ```
 
+### Universal USB download
+
+For local testing, set `HALLO_INGE_USB_DIR` in `.env.development.local` to the directory containing the verified, unbooted `Hallo-Inge-Universal-Dell-7320.img.gz`. Keep it outside the website. Set `HALLO_INGE_USB_SETUP=legacy` for the older test build that asks for a local account. Leave it unset for the version with **Am Gerät**.
+
+The installation page checks the file at request time. The server streams only this filename via `/api/downloads/usb`, with support for resuming downloads. If the file is absent, the page shows an availability notice and the endpoint returns 404. Never use personalised, previously booted or internal-drive installer images here.
+
 ## Deployment
 
 Build the website from this directory. The production container listens on port 3000.

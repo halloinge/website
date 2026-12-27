@@ -4172,7 +4172,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .information-page > :is(#docker,.open-source-section,.remote-story,.tablet-detail-story) + section { border: 0; }
 .information-page .section-shell { display: block; padding: 0; margin: 0; }
 .information-page .section-shell > div > p, .information-page .open-source-title > p, .information-page .remote-story-copy > p:not(.section-label) { font-size: clamp(17px, 1.33vw, 19px); line-height: 1.55; margin: 0; max-width: 65ch; color: var(--muted); opacity: 1; }
-.information-page .remote-story-copy > p + p:not(.section-label) { margin-block: 12px; }
+.remote-story-copy > .text-link { margin-block: 16px 24px; }
 .remote-story-copy p .text-link { display: inline; font-size: inherit; }
 .information-page :is(.adaptability-playground,.adaptability-accessories,.app-carousel,.lifestyle-story,.companion-journey,.companion-grid,.smart-home-experience,.videochat-capabilities,.videochat-grid,.supported-device-grid,.device-lineup-grid,.privacy-promise,.comparison-table-shell,.feature-grid) { margin: 28px 0 0; padding-inline: 0; }
 .information-page .adaptability-panel { padding: clamp(20px, 3.6vw, 54px); gap: 34px; margin-top: 18px; border-radius: 18px; }

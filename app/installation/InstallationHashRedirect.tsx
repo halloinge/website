@@ -7,12 +7,21 @@ import { useRouter } from "next/navigation";
 export default function InstallationHashRedirect() {
   const router = useRouter();
   useEffect(() => {
-    const redirect = () => {
-      if (window.location.hash === "#balena") router.replace(localizedHref("/installation/balena", languageFromPath(window.location.pathname)));
+    const showSection = () => {
+      const { hash, pathname } = window.location;
+      if (hash === "#balena") {
+        router.replace(localizedHref("/installation/balena", languageFromPath(pathname)));
+        return;
+      }
+      const section = document.getElementById(hash.slice(1));
+      if (section instanceof HTMLDetailsElement) {
+        section.open = true;
+        section.scrollIntoView();
+      }
     };
-    redirect();
-    window.addEventListener("hashchange", redirect);
-    return () => window.removeEventListener("hashchange", redirect);
+    showSection();
+    window.addEventListener("hashchange", showSection);
+    return () => window.removeEventListener("hashchange", showSection);
   }, [router]);
   return null;
 }
