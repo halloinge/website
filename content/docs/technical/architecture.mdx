@@ -1,0 +1,34 @@
+---
+title: Architecture
+description: The device app, companion app, pose service and native clients.
+---
+
+## Standard installation
+
+Hallo Inge Universal runs the device app, companion web app, Companion API and database on the device. It works locally before a phone is paired. When the user enables remote access, the device opens an outbound tunnel to the default relay or a [self-hosted relay](/docs/technical/relay). The phone connects to the device over HTTPS through that tunnel.
+
+## Services
+
+| Component | Source directory | Responsibility |
+| --- | --- | --- |
+| Device app | `deviceapp/` | React/Vite interface and Express server |
+| Companion app | `companion/packages/web/` | Remote setup and family-facing interface |
+| Companion API | `companion/packages/api/` | Accounts, devices, settings and shared resources |
+| YOLO | `yolo/` | FastAPI pose detection |
+| Electron shell | `deviceapp/electron/` | Native desktop and kiosk integration |
+
+## Browser requests
+
+In production, the device app uses same-origin requests. Express serves HTTP APIs, Auth0 routes, `/runtime-config.js`, static assets and the `/realtime` and `/calls` WebSocket upgrades on one port.
+
+The device server forwards pairing to the companion API and image analysis to YOLO. Server credentials remain in environment configuration and are not part of browser runtime settings.
+
+## Device and companion credentials
+
+The companion API accepts its documented account credentials. Paired devices use a separate `X-Device-Key` credential for device-scoped routes. A device credential does not grant general account access.
+
+## Native deployments
+
+The alternative Balena kiosk stack runs the Electron shell and loads its configured device-app URL. Hosted deployments run the web services without host Wi-Fi access. Native capability availability depends on the client and hardware.
+
+Source: [device app README](https://github.com/halloinge/halloinge/blob/main/deviceapp/README.md).

@@ -1,0 +1,32 @@
+---
+title: Authentication
+description: Account tokens, paired-device credentials and device-app sessions.
+---
+
+## Companion account access
+
+The companion OpenAPI document declares bearer JWT authentication and an `x-api-key` security scheme. Use the security requirement documented on each operation and an account with the required permissions.
+
+```http
+Authorization: Bearer YOUR_ACCESS_TOKEN
+```
+
+## Device access
+
+Paired devices use a separate credential:
+
+```http
+X-Device-Key: YOUR_DEVICE_KEY
+```
+
+The device-app pairing bridge validates device credentials as `avmk_` followed by 64 lowercase hexadecimal characters. Store the issued credential on the intended device; never embed a real credential in public documentation.
+
+## Pairing
+
+Starting pairing and exchanging a pairing secret happen before the device has an application session. Claiming a device requires companion account authorization. See [Device pairing](/docs/api/device-pairing).
+
+## Device-app APIs
+
+Express installs authentication before registering application routes. Most `/api` operations pass through `requireAiApiAccess`; pairing, Spotify, movement-coach speech and desktop-release handlers are registered earlier and apply their own rules. Do not assume that one authentication method applies to every device endpoint.
+
+An API access failure returns JSON with the status selected by the authentication check. Browser page access uses the configured login flow. The `/healthz` and `/runtime-config.js` endpoints are registered before authentication.

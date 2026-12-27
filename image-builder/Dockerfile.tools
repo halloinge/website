@@ -1,0 +1,4 @@
+FROM node:24-bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends fdisk util-linux e2fsprogs dosfstools grub-common jq kmod xz-utils && rm -rf /var/lib/apt/lists/*
+COPY image-builder/customize.sh image-builder/verify-payload.cjs image-builder/sanitize-state.cjs image-builder/personalize.sh image-builder/personalize-files.cjs image-builder/personalize-state.cjs /opt/omat/
+ENTRYPOINT ["bash", "/opt/omat/customize.sh"]

@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+@import 'fumadocs-openapi/css/preset.css';
+
+.omat-docs {
+  --color-fd-background: var(--paper);
+  --color-fd-foreground: var(--ink);
+  --color-fd-primary: var(--accent);
+  --color-fd-primary-foreground: var(--white);
+  --color-fd-popover: var(--card-surface);
+  --color-fd-popover-foreground: var(--ink);
+  --color-fd-card: var(--card-surface);
+  --color-fd-card-foreground: var(--ink);
+  --color-fd-muted: var(--soft);
+  --color-fd-muted-foreground: var(--muted);
+  --color-fd-border: var(--line);
+  --color-fd-secondary: var(--mist);
+  --color-fd-secondary-foreground: var(--ink);
+  --color-fd-accent: var(--mist);
+  --color-fd-accent-foreground: var(--accent);
+  --color-fd-ring: var(--accent);
+  min-height: 100vh;
+  font: 400 16px/1.5 var(--font-sans);
+  background: var(--paper);
+  color: var(--ink);
+}
+.omat-docs #nd-page { max-width: 90rem; }
+.omat-docs #nd-page :is(h1, h2, h3) { letter-spacing: -.04em; color: var(--ink); }
+.omat-docs #nd-page h1 { font-weight: 690; letter-spacing: -.055em; color: var(--accent); }
+.omat-docs .prose :where(p, li, td) a { text-decoration: underline; text-underline-offset: 3px; }
+.docs-brand { display: inline-flex; gap: .28em; align-items: center; font-size: 24px; font-weight: 760; letter-spacing: -.065em; color: var(--ink); }
+.docs-brand svg { width: 1.1em; height: auto; color: var(--accent); }
+.docs-brand span { font-weight: 530; color: var(--accent); letter-spacing: -.04em; }

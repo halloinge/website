@@ -1,0 +1,38 @@
+---
+title: Runtime configuration
+description: Keep service configuration and browser-visible settings separate.
+---
+
+## Server configuration
+
+Use local environment files for development and the deployment platform's environment settings for production. Start from the repository's sample environment files. Keep secrets out of source control.
+
+| Setting | Purpose |
+| --- | --- |
+| `MEMO_API_URL` | Companion API base URL, including `/v1` |
+| `YOLO_URL` | YOLO service base URL |
+| `KIOSK_URL` | Device-app URL loaded by the Electron kiosk |
+| `KIOSK_DEBUG_GUI` | Balena kiosk diagnostic menu visibility; `0` or `false` hides it, `1` or `true` shows it (default) |
+| `AVATARMEDIKI_APP_URL` | Alternative Electron application URL |
+| `YOLO_MODEL` | Pose model name or local weights path |
+| `YOLO_IMGSZ` | YOLO inference image size |
+
+These are selected settings, not an exhaustive environment reference. See `deviceapp/server/config.ts` and the sample environment files for the complete configuration.
+
+## Balena kiosk menu
+
+To hide the bottom-right **Menü** button, set the Balena device/service variable `KIOSK_DEBUG_GUI=0` (or `false`) for the `next-pwa` service. The button and local diagnostic overlay are disabled after the kiosk restarts.
+
+Set `KIOSK_DEBUG_GUI=1` (or `true`) to show the menu again; it is visible by default. Automatic offline Wi-Fi setup and its on-screen keyboard remain available when the diagnostic overlay is disabled.
+
+This is a native kiosk setting. Configure it in Balena, not in the hosted website's browser runtime configuration.
+
+## Browser runtime settings
+
+Express serves `/runtime-config.js` as JavaScript with `Cache-Control: no-store`. It assigns the public allowlist to `window.__AVATARMEDIKI_CONFIG__`. Only deliberately public values belong there.
+
+When adding runtime settings, keep the server allowlist, Compose files, Dockerfiles, sample environment files and documentation aligned.
+
+## Authentication
+
+Auth0 configuration and server API credentials belong on the server. Pairing credentials are device-scoped; do not substitute them for account tokens or expose server credentials in website configuration.

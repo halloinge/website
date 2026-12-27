@@ -1,0 +1,11 @@
+node_modules
+.next
+.source
+.git
+.env*
+output
+.playwright-cli
+*.log
+*.tsbuildinfo
+image-builder/.env.worker
+image-builder/private

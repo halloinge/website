@@ -1,0 +1,105 @@
+---
+title: Self-hosted Relay
+description: Run a Connect relay on your own domain while the companion app, API and database stay on the tablet.
+---
+
+The standard **Hallo Inge Universal** installation runs on the device. For local use, choose **Am Gerät** and enter a name. You can [enable remote access later](/docs/getting-started#connect-the-companion-app). If you use the default Hallo Inge relay, skip the server setup below.
+
+## What runs where
+
+| Location | Role |
+| --- | --- |
+| Tablet | Runs the device app, companion web app, Companion API and database. Opens an outbound tunnel when remote access is on. |
+| Relay server | Registers devices and routes connections by hostname. Stores device registrations and invitation records. |
+| Phone | Opens the companion app in a browser. The device serves the app and handles sign-in, API calls and WebSockets. |
+
+The tablet must stay online. You do not need to forward a port on the home router. The relay passes the encrypted browser connection through to the tablet, where HTTPS terminates. The operator can see connection metadata such as IP addresses and hostnames. Choose a trusted operator for DNS and the relay. Optional integrations can still contact external services.
+
+## Prepare the server and DNS
+
+Use a server with Docker Engine, Docker Compose v2 and a free public **TCP port 443**. These instructions assume a dedicated port. The relay handles both TLS connections and the device tunnel. A conventional HTTP reverse proxy on that port will interfere.
+
+This guide requires access to the Hallo Inge project sources. Use a release that includes `tools/balena-home/connect/compose.yml` and `enrollment.py`. The tablet needs a Universal build with the **Eigenes Relay** option. The [balenaCloud kiosk](/installation/balena) loads a hosted app and uses a different deployment model.
+
+Replace `relay.example.org` throughout with your own domain.
+
+| DNS name | Target |
+| --- | --- |
+| `relay.example.org` | Public IPv4 address of the server (A record) |
+| `*.relay.example.org` | Same public IPv4 address (wildcard A record) |
+
+Use DNS-only records. Add AAAA records only if the server is also reachable over IPv6. Allow incoming TCP 443. Keep the control API on port 9000 private. The issuer and tablet use TLS-ALPN-01 to obtain their respective certificates.
+
+## Start the relay
+
+Run these commands from the project root on the server. Keep the same Compose project name and environment when you update the service.
+
+```sh
+cd tools/balena-home/connect
+export OMAT_CONNECT_DOMAIN=relay.example.org
+export OMAT_CONNECT_REGISTRATIONS="$PWD/registrations"
+mkdir -p "$OMAT_CONNECT_REGISTRATIONS"
+export COMPOSE_PROJECT_NAME=inge-relay
+docker compose config -q
+docker compose up -d --build
+docker compose ps
+```
+
+Check that both `relay` and `issuer` are running. The read-only registrations directory can stay empty for Universal devices. Compose creates the `enrollments` and `issuer-certs` volumes. The base domain handles device registration. Opening its homepage can return 404 even when the relay is working.
+
+## Generate an activation code
+
+In the same directory and shell, generate one code per tablet. This example expires after seven days.
+
+```sh
+docker compose exec -T relay python enrollment.py invite --hours 168
+```
+
+Share the code privately with the person setting up the tablet. It authorizes one device on this relay. The QR code displayed on the tablet later is a separate, temporary invitation for a phone.
+
+## Connect the tablet
+
+1. Connect the tablet to the internet. Go to **Einstellungen → Fernzugriff**. Enter the device PIN if you set one.
+2. Select **Fernzugriff einrichten** or **Fernzugriff ändern**. Under **Relay-Server**, choose **Eigenes Relay**.
+3. Enter the base domain, for example `relay.example.org`, without a device ID, path or port. Enter the activation code from this server or scan its activation sticker.
+4. Check the domain and choose **Fernzugriff aktivieren**. The first certificate can take a few minutes. The device saves successful registrations, so you can select the same relay again without a new code.
+
+## Pair the phone
+
+Open **Handy verbinden** if the tablet is not already showing a QR code.
+
+| Relay | How to connect |
+| --- | --- |
+| Hallo Inge | Use the phone camera or the scanner on [web.halloinge.com](https://web.halloinge.com/). |
+| Your own relay | Use the phone camera. The link opens your device directly at `https://<device-id>.relay.example.org`. The public Hallo Inge scanner only accepts the official domain. |
+
+Compare the six digits on both screens. Approve on the tablet only if they match. Create the first companion account on the phone or sign in to an existing account. A local profile is kept when you add a phone. Bookmark the device address after sign-in. Switching relays changes this address, so scan the new QR code.
+
+To check the connection, try the bookmarked address over mobile data. For a technical check, replace the example hostname with the actual device hostname. A connected device replies with `omat-ready`.
+
+```sh
+curl -fsS https://DEVICE_ID.relay.example.org/.well-known/omat-connect
+```
+
+## Updates and access control
+
+Back up the `enrollments` and `issuer-certs` volumes and the registrations directory before updating. Keep a separate backup of the tablet. Install the updated project files, restore the environment variables above and run `docker compose up -d --build` with the same project name. Preserve the volumes. Devices reconnect after a relay restart.
+
+To disconnect temporarily, choose **Fernzugriff ändern → Fernzugriff ausschalten** on the tablet. For a lost Universal device, revoke its registration on the relay. Replace `DEVICE_ID` with the 24-character ID before the first dot in the device hostname.
+
+```sh
+docker compose exec -T relay python enrollment.py revoke DEVICE_ID
+```
+
+Revocation permanently blocks this registration and leaves local data intact. If a key has been exposed, restart the relay to invalidate outstanding tickets. This briefly interrupts all connected devices.
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Registration fails | Verify the base domain and use an unused, unexpired code from that relay. |
+| No QR code appears | Check both DNS records, port 443, tablet connectivity and `docker compose logs --tail 50 relay issuer`. |
+| The public scanner rejects the code | Use the phone camera for your own relay. Scan the tablet screen, not the activation sticker. |
+| The invitation expired | Request a fresh QR code on the tablet. An existing relay registration remains valid. |
+| The browser shows a certificate warning | Stop and verify the hostname, DNS and TLS routing before continuing. |
+| A bookmark stops working | Check that the tablet is online and the correct relay is active. Scan the current device address again. |

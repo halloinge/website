@@ -1,0 +1,63 @@
+---
+title: Development setup
+description: Run the device app locally and connect the supporting services.
+---
+
+## Device app
+
+Use Node.js 20.19 or a newer supported release. Dependencies are installed from the public npm registry.
+
+From the source repository:
+
+```bash
+cd deviceapp
+cp sample.env .env
+npm ci --legacy-peer-deps
+npm run dev
+```
+
+Vite runs on port `3203` and Express on `3204`. Vite proxies HTTP API, authentication, runtime-config and WebSocket requests to Express.
+
+For a local companion API on port `9002`, set this in `deviceapp/.env`:
+
+```dotenv
+MEMO_API_URL=http://localhost:9002/v1
+```
+
+For menu artwork, see [App icon prompts](/docs/technical/app-icons) for style templates, illustrated examples and export instructions.
+
+## Verify device-app changes
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
+
+## Companion app and API
+
+The `companion/` directory is a separate Yarn 1/Lerna monorepo. Follow its README and inspect the relevant package's scripts before starting a service. The companion web package is not the device app.
+
+## YOLO
+
+```bash
+cd yolo
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python yolo_server.py
+```
+
+YOLO defaults to port `8000`. Model weights must be present locally or downloadable by Ultralytics. Check `GET /health` after startup.
+
+## Electron
+
+With the device development servers running, open another terminal:
+
+```bash
+cd deviceapp/electron
+npm ci
+npm start
+```
+
+Use `AVATARMEDIKI_APP_URL` or `KIOSK_URL` to select another device-app origin.

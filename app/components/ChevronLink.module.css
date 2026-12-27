@@ -1,0 +1,6 @@
+.link:global(.text-link) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.link:global(.button):hover { transform: none; }

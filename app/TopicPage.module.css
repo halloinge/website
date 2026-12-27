@@ -1,0 +1,105 @@
+.topicHeader {
+  background: #fff;
+  padding-block: clamp(32px, 3.2vw, 52px) clamp(48px, 4.8vw, 84px);
+}
+.topicHeader nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 570;
+  margin-bottom: clamp(22px, 2.1vw, 32px);
+}
+.topicHeader nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.topicHeader h1 {
+  margin: 0;
+  max-width: 22ch;
+  text-wrap: balance;
+  font-size: clamp(40px, 4.75vw, 72px);
+  font-weight: 690;
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+}
+.topicHeader h1 span {
+  color: var(--accent);
+}
+.topicHeader p {
+  margin-top: 20px;
+  max-width: 58ch;
+  font-size: clamp(18px, 1.46vw, 21px);
+  line-height: 1.48;
+  color: #273958;
+  font-weight: 450;
+  text-wrap: pretty;
+}
+.related {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 32px 4%;
+  padding-block: clamp(40px, 5vw, 72px);
+}
+.related::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background: var(--mist);
+}
+.related a {
+  max-width: 58ch;
+}
+.related strong {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  font-size: clamp(21px, 1.8vw, 25px);
+  font-weight: 650;
+  color: var(--accent);
+}
+.related span {
+  display: block;
+  margin-top: 9px;
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 16px;
+}
+.related a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 740px) {
+  .topicHeader {
+    padding-block: 26px 36px;
+  }
+  .topicHeader nav {
+    font-size: 14px;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+  .topicHeader h1 {
+    max-width: 100%;
+    font-size: clamp(34px, 9.6vw, 52px);
+  }
+  .topicHeader p {
+    margin-top: 14px;
+    max-width: 48ch;
+    font-size: 17px;
+  }
+  .related {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .related a + a {
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+}

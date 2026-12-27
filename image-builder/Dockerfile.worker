@@ -1,0 +1,13 @@
+# Run on a dedicated Linux amd64 worker host. This container must not share the
+# public web server's Docker daemon with unrelated workloads.
+FROM docker:28-cli AS docker-client
+FROM node:24-bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates python3 make g++ git pkg-config libudev-dev && rm -rf /var/lib/apt/lists/*
+RUN npm install --global balena-cli@24.1.3
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts --omit=dev
+COPY lib/image-builder ./lib/image-builder
+COPY image-builder/worker.ts ./image-builder/worker.ts
+COPY --from=docker-client /usr/local/bin/docker /usr/local/bin/docker
+CMD ["node", "image-builder/worker.ts"]

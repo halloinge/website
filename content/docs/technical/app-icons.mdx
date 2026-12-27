@@ -1,0 +1,107 @@
+---
+title: App icon prompts
+description: Recreate Hallo Inge’s illustrated menu icons, choose a matching standard symbol and check the result at small sizes.
+---
+
+Pick a [subject](#subject-prompts) and replace `[SUBJECT]` in one of the prompts below. For a new app, describe the object a person would reach for. A **radio** has a speaker and a tuning dial. **Music** has a single eighth note. **Making music** has piano keys. You can tell them apart even without colour.
+
+## Familiar and colourful
+
+Use this prompt for the device menu option **Vertraut und farbig**, its companion app preview and the [app catalogue](/apps). Generate one illustration at a time. Attach the [radio](/menu-icons/radio.png), [magnifier](/menu-icons/reader.png) and [pill organiser](/menu-icons/medication-station.png) as style references.
+
+```text
+Match the line weight, colours and detail of the three references.
+Draw only the new Hallo Inge icon on a transparent 512 × 512 px canvas.
+Subject: [SUBJECT]
+Use a flat, front-facing vector illustration for older adults.
+Centre the object, leaving about 10% clear space on each side.
+Keep a strong silhouette and only the details needed at 32 px.
+Use rounded dark outlines (#25313A, about 13 px at full size)
+with a thin cream outer keyline (#FFF9ED, about 6 px).
+Use flat fills from sky blue #7CC9ED, green #83BD55,
+coral #ED7950, yellow #FFD45B, purple #BA9BE7 and cream.
+Keep the tone calm and adult. No tile, shadow, gradient,
+texture, logo, caption or extra symbols. Include letters or
+numerals only when explicitly requested in the subject.
+```
+
+## Standard
+
+Use the object alone for `[SUBJECT]`, for example “a single eighth note”. Both apps use Tabler line icons and draw the coloured tile separately.
+
+```text
+Draw [SUBJECT] as a single-colour outline icon on a 24 × 24 grid.
+Use a uniform 2-unit stroke with round caps and joins.
+Keep a clear silhouette. Leave open space
+between lines. No fills, shading, text or background tile.
+```
+
+The standard symbol also serves as the fallback when an illustration fails to load. For Music both apps use a single eighth note drawn with Tabler’s `createReactComponent`.
+
+## Subject prompts
+
+Each row shows the shipped illustration and its app ID. The visible app name belongs in the interface. Keep the image decorative with an empty alt attribute when the button already supplies the name.
+
+| Icon | App ID | Subject |
+| --- | --- | --- |
+| <img src="/menu-icons/call.png" width="56" height="56" alt="" /> | `call` | A single apple-green telephone handset with a curved grip and broad, dark green end caps, angled from top left to bottom right. A thick navy cord hangs from the mouthpiece in three large loops extending to the left. No phone base or dial. |
+| <img src="/menu-icons/whatsapp.png" width="56" height="56" alt="" /> | `whatsapp` | A green speech bubble with a cream handset and two curved sound waves in the upper right. |
+| <img src="/menu-icons/photos.png" width="56" height="56" alt="" /> | `photos` | Two overlapping prints tilted in opposite directions. Green hills and a yellow sun against blue sky on the front print. |
+| <img src="/menu-icons/photo-hunt.png" width="56" height="56" alt="" /> | `photo-hunt` | A single landscape print behind a large magnifier with a coral handle and a check mark inside its lens. |
+| <img src="/menu-icons/picture-quiz.png" width="56" height="56" alt="" /> | `picture-quiz` | One upright landscape print. A purple disk with a bold dark question mark overlaps the lower right corner. |
+| <img src="/menu-icons/biography.png" width="56" height="56" alt="" /> | `biography` | An open coral-bound album with a portrait on the left page and four short lines on the right. |
+| <img src="/menu-icons/guide.png" width="56" height="56" alt="" /> | `guide` | A closed blue handbook with a circular information symbol and a coral ribbon bookmark. |
+| <img src="/menu-icons/reader.png" width="56" height="56" alt="" /> | `reader` | A cream page with a folded corner. A large magnifying glass with a plus sign overlaps the lower right. |
+| <img src="/menu-icons/scanner.png" width="56" height="56" alt="" /> | `scanner` | An upright document framed by four dark viewfinder corners. A horizontal coral scanning bar crosses the middle. |
+| <img src="/menu-icons/calendar.png" width="56" height="56" alt="" /> | `calendar` | A tear-off calendar with two binding rings, a coral header and six cells. Fill one cell yellow. |
+| <img src="/menu-icons/clock.png" width="56" height="56" alt="" /> | `clock` | A round analogue clock with a blue rim, four hour marks and two hands of different lengths. |
+| <img src="/menu-icons/weather.png" width="56" height="56" alt="" /> | `weather` | A yellow sun at the upper left, partially hidden behind a wide cream cloud. |
+| <img src="/menu-icons/brightness.png" width="56" height="56" alt="" /> | `brightness` | A full yellow sun with eight detached, rounded rays. Leave out clouds. |
+| <img src="/menu-icons/home-assistant.png" width="56" height="56" alt="" /> | `home-assistant` | A house seen from the front with a coral pitched roof, blue door and two yellow windows. |
+| <img src="/menu-icons/radio.png" width="56" height="56" alt="" /> | `radio` | A sand-coloured portable radio with a slanted aerial, round speaker on the left and two knobs below the tuning dial on the right. |
+| <img src="/menu-icons/spotify.png" width="56" height="56" alt="" /> | `spotify` | One golden yellow eighth note with an oval head, upright stem and a single curved flag. No headphones or additional symbols. |
+| <img src="/menu-icons/music-making.png" width="56" height="56" alt="" /> | `music-making` | A short piano keyboard with five cream keys and three purple keys in a coral case. |
+| <img src="/menu-icons/youtube.png" width="56" height="56" alt="" /> | `youtube` | A blue film clapperboard with a tilted striped top and a cream play triangle. |
+| <img src="/menu-icons/news.png" width="56" height="56" alt="" /> | `news` | A folded newspaper with a blue masthead, green picture block and short column lines. |
+| <img src="/menu-icons/painting.png" width="56" height="56" alt="" /> | `painting` | A kidney-shaped wooden palette with five paint spots and a diagonal brush. |
+| <img src="/menu-icons/activation.png" width="56" height="56" alt="" /> | `activation` | A purple jigsaw piece with two rounded tabs, two cutouts and a yellow star in the middle. |
+| <img src="/menu-icons/word-guess.png" width="56" height="56" alt="" /> | `word-guess` | Two sand-coloured letter tiles showing A and B above a blue tile with a blank answer line. |
+| <img src="/menu-icons/sudoku.png" width="56" height="56" alt="" /> | `sudoku` | A three-by-three grid with 7, 1 and 2 on blue, yellow and purple squares along the diagonal. |
+| <img src="/menu-icons/movement.png" width="56" height="56" alt="" /> | `movement` | A standing person in a blue shirt with both arms bent and lifted at the sides. |
+| <img src="/menu-icons/gait.png" width="56" height="56" alt="" /> | `gait` | Two staggered shoe prints with separate heels. The green foot is one step ahead of the blue one. |
+| <img src="/menu-icons/fall-detection.png" width="56" height="56" alt="" /> | `fall-detection` | A blue shield enclosing a figure tipping sideways. |
+| <img src="/menu-icons/providers.png" width="56" height="56" alt="" /> | `providers` | A teal medical bag with a blue handle, two coral buckles and a cream cross. |
+| <img src="/menu-icons/assistant.png" width="56" height="56" alt="" /> | `assistant` | A blue camera with a round lens framed by four dark viewfinder corners. |
+| <img src="/menu-icons/medication-plan.png" width="56" height="56" alt="" /> | `medication-plan` | A blue clipboard with a yellow clip. A round tablet and two capsules each sit beside a short horizontal line. |
+| <img src="/menu-icons/medication-station.png" width="56" height="56" alt="" /> | `medication-station` | An open blue pill organiser with three distinct compartments containing two round tablets and one capsule. |
+| <img src="/menu-icons/medication-intake.png" width="56" height="56" alt="" /> | `medication-intake` | A single diagonal coral and cream capsule inside four viewfinder corners. Leave out check marks. |
+| <img src="/menu-icons/shopping-list.png" width="56" height="56" alt="" /> | `shopping-list` | A green shopping basket with two yellow handles and three wide slots. |
+| <img src="/menu-icons/story-cards.png" width="56" height="56" alt="" /> | `story-cards` | Two slightly fanned cards in purple and cream. A yellow speech bubble with three dots sits on the front card. |
+| <img src="/menu-icons/water.png" width="56" height="56" alt="" /> | `water` | A gently tapered glass two-thirds full of blue water, with a wavy surface and two bubbles. |
+
+The last three illustrations also appear on the device when those packages are installed and the illustrated style is selected. Other packages use a standard symbol based on their type. For the **Settings** entry in maintenance mode, use “A blue gear with a cream hub and dark centre.”
+
+## Earlier catalogue style
+
+The shopping list, story cards and water tracker previously used Phosphor duotone icons. To reproduce that treatment for a comparison, use this prompt with “shopping cart”, “fanned cards” or “drinking glass”.
+
+```text
+Draw [SUBJECT] as a centred Phosphor-style duotone icon.
+Use a bold outline in the accent colour and one interior fill
+in the same colour at 20% opacity. Transparent background.
+No tile, shadow, label or extra colours.
+```
+
+## Export and verify
+
+Save each approved generated icon as a 512 × 512 RGBA PNG named after its app ID in `deviceapp/public/menu-icons/familiar-v1/`. The [export script](https://github.com/halloinge/halloinge/blob/main/deviceapp/scripts/generate-familiar-menu-icons.mjs) checks and copies the files without calling an image model. With the companion workspace dependencies installed, run these commands from the source repository root.
+
+```bash
+node deviceapp/scripts/generate-familiar-menu-icons.mjs
+cd deviceapp
+node --import tsx --test src/components/MainMenu/mainMenuIcons.test.ts
+```
+
+Both apps serve identical PNGs from `public/menu-icons/familiar-v1/`. To refresh the website at the same time, run `node deviceapp/scripts/generate-familiar-menu-icons.mjs ../omat-website` from the repository root. Add `--check` to verify the copies without writing files. For a complete replacement set, `--from /path/to/illustrations` imports square transparent PNGs of at least 512 px and overwrites the device originals.
+
+Check the icon at 32 and 64 px against light and dark backgrounds. Compare it with the closest related app. For example, the **medication plan** uses a clipboard, **preparation** uses an open organiser and **intake detection** uses a capsule framed by a viewfinder. Avoid a check mark that might suggest a dose has already been taken.

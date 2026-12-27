@@ -1,0 +1,43 @@
+---
+title: Help & documentation
+description: Set up Hallo Inge, support your family and build on its APIs.
+---
+
+Hallo Inge combines a device app for older people with a companion app for family members and carers. This documentation covers everyday setup, hosting and development.
+
+## Find your starting point
+
+- **New to Hallo Inge?** Follow [Getting started](/docs/getting-started).
+- **Helping a family member?** Read [Family setup](/docs/guides/family-setup).
+- **Running your own relay?** Follow the [Self-hosted Relay guide](/docs/technical/relay).
+- **Using an ordinary medication dispenser?** Set up [Puck.js movement detection](/docs/guides/puck-medication).
+- **Hosting or developing?** Start with the [Architecture](/docs/technical/architecture) and [Development setup](/docs/technical/development).
+- **Connecting another system?** Open the [API reference](/docs/api).
+
+Technical documentation and API references are maintained in English. The product homepage is available in [Deutsch](/) and [English](/en).
+
+<span id="betrieb" />
+
+## Hosting and source code
+
+Hallo Inge Universal runs the companion app, API and database on the tablet by default. For remote access, use the Hallo Inge relay or [host your own relay](/docs/technical/relay). For other setups, see [deployment](/docs/technical/deployment) and [runtime configuration](/docs/technical/configuration).
+
+<span id="fragen" />
+
+## Frequently asked questions
+
+### Do I need a specific tablet?
+
+Hallo Inge runs on compatible hardware. Browser features, native integrations and available controls depend on the operating system and client. See the [device overview](/geraete) for examples.
+
+### Can family members help remotely?
+
+The companion app manages contacts, content and settings. The device must be online to receive updates. See [Family setup](/docs/guides/family-setup).
+
+### Is everything hosted on my own server?
+
+The standard installation keeps the API and database on your tablet. A relay forwards remote connections. Connected services such as weather, music or AI may still process requests externally. Review your configured integrations and access settings.
+
+### Where are device-specific setup instructions?
+
+The repository includes instructions for [Android](https://github.com/halloinge/halloinge/blob/main/deviceapp/android/README.md), the [device app](https://github.com/halloinge/halloinge/blob/main/deviceapp/README.md) and the [companion app](https://github.com/halloinge/halloinge/blob/main/companion/README.md). The website's [installation selector](/installation) provides download options.

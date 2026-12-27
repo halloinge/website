@@ -1,0 +1,11 @@
+Dell Latitude 7320 Detachable — left-side illustration
+File: dell-latitude-7320-left.jpg (unmodified)
+Source: Dell Latitude 7320 Detachable Setup and Specifications, Left view
+Page: https://www.dell.com/support/manuals/en-us/latitude-13-7320-detachable-laptop/latitude_7320_ss/left?guid=guid-ac044d21-c5c9-49c9-8202-4ac103ed0472&lang=en-us
+Image: https://dl.dell.com/content/guides/public/Html/latitude_7320_ss/images/GUID-DC92AB92-2739-4F0E-870A-B7AB1878F70E-low.jpg
+Retrieved: 2026-10-16
+Credit: Dell. Included to identify the volume buttons and USB-C port in the local installation guide; no open license asserted.
+
+The BIOS orientation diagram is original HTML/CSS, not a screenshot.
+Its menu names are based on Dell's Latitude 7320 Detachable Service Manual:
+https://www.dell.com/support/manuals/en-us/latitude-13-7320-detachable-laptop/latitude_7320_sm/system-setup-options?guid=guid-4ae4a0df-e9bc-4a7c-ab96-b1810a5dc9cd&lang=en-us

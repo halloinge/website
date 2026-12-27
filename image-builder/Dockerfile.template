@@ -1,0 +1,13 @@
+# Operator tooling only, never invoked by a user's image request.
+FROM node:24-alpine AS source
+WORKDIR /source
+RUN npm pack balena-preload@18.0.5 && tar -xzf balena-preload-18.0.5.tgz
+FROM alpine:3.21
+WORKDIR /usr/src/app
+RUN apk add --no-cache curl py3-pip parted btrfs-progs util-linux sfdisk file coreutils sgdisk e2fsprogs-extra docker
+COPY --from=source /source/package/requirements.txt ./
+RUN pip3 install --no-cache-dir -r requirements.txt --break-system-packages
+COPY --from=source /source/package/src/ ./
+COPY --from=source /source/package/LICENSE /usr/share/licenses/balena-preload/LICENSE
+COPY image-builder/template-engine.py /opt/template-engine.py
+ENTRYPOINT ["python3", "/opt/template-engine.py"]

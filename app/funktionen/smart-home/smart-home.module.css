@@ -1,0 +1,70 @@
+/* Warm site surfaces with Home Assistant blue accents. */
+.everydayExamples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin: 0 0 2.5rem; }
+.everydayExamples figure { margin: 0; }
+.everydayExamples img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; }
+.everydayExamples figcaption { color: var(--muted); font-size: .75rem; margin-top: .5rem; }
+.exampleCopy { display: flex; align-items: start; gap: .9rem; padding-top: 1.25rem; }
+.exampleCopy > svg { flex: 0 0 30px; width: 30px; height: 30px; color: #087b9f; }
+.exampleCopy h2 { margin-bottom: .7rem; }
+.exampleCopy p { color: var(--muted); font-size: 1rem; line-height: 1.65; margin: 0 0 .8rem; }
+.exampleCopy span { color: var(--muted); font-size: .8125rem; }
+@media (max-width: 700px) { .everydayExamples { grid-template-columns: 1fr; } }
+
+.homeAssistant.homeAssistant {
+  --ha-blue: #18bcf2;
+  --ha-ink: var(--ink);
+  --ha-light: var(--soft);
+  color: var(--ha-ink);
+  border-top-color: var(--ha-blue);
+}
+
+.homeAssistant :global(.smart-home-brand-logo) {
+  display: block;
+  width: min(100%, 300px);
+  height: auto;
+  margin: 12px 0 28px;
+}
+
+.homeAssistant :global(.section-label) {
+  color: var(--ha-ink);
+}
+
+.homeAssistant :global(.smart-home-tablet) {
+  background: var(--ha-ink);
+  box-shadow: 0 28px 70px rgb(29 33 38 / 14%);
+}
+
+.homeAssistant :global(.smart-home-screen) {
+  background: var(--card-surface);
+}
+
+.homeAssistant :global(.smart-home-controls article) {
+  background: var(--ha-light);
+}
+
+.homeAssistant :global(.smart-home-controls article.is-active) {
+  background: var(--ha-blue);
+  border-color: var(--ha-blue);
+}
+
+.homeAssistant :global(.smart-home-controls article > span) {
+  opacity: 1;
+}
+
+.homeAssistant :global(.smart-home-connected) {
+  color: var(--ha-ink);
+  opacity: 1;
+}
+
+.homeAssistant :global(.smart-home-connected)::before {
+  background: var(--ha-blue);
+}
+
+.homeAssistant :global(.smart-home-benefit-icon) {
+  color: var(--ha-blue);
+}
+
+.homeAssistant :global(.smart-home-benefits li),
+.homeAssistant :global(.smart-home-note) {
+  border-color: var(--ha-blue);
+}

@@ -1,0 +1,53 @@
+---
+title: Device pairing bridge
+description: Pair a device and access device-scoped companion resources.
+---
+
+The device server forwards these requests to `MEMO_API_URL`. JSON requests use `Content-Type: application/json`. Upstream response statuses and bodies are passed through.
+
+## Start pairing
+
+### POST /api/device-pairing/start
+
+```json
+{"deviceId":"tablet-living-room","name":"Living room tablet"}
+```
+
+`deviceId` must contain 3–128 letters, digits, dots, underscores, colons or hyphens. `name` is optional and limited to 120 characters. The request is forwarded to companion `POST /devices/pair`.
+
+## Claim and exchange
+
+A companion account claims the pairing through the companion API. The device then calls:
+
+### POST /api/device-pairing/:pairingId/exchange
+
+```json
+{"pairingSecret":"REPLACE_WITH_ISSUED_PAIRING_SECRET"}
+```
+
+The actual pairing ID is 32 lowercase hexadecimal characters; the issued secret is 64 lowercase hexadecimal characters. The bridge forwards the exchange to `/devices/pair/{pairingId}/exchange`.
+
+Use the [companion endpoint reference](/docs/api/companion) for exact response schemas and claim requirements.
+
+## Device-scoped requests
+
+These routes require `X-Device-Key`:
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/api/device-pairing/me` | Read paired-device information |
+| GET | `/api/device-pairing/mailbox` | Read the device mailbox |
+| POST | `/api/device-pairing/mailbox/:kind/:entryId/opened` | Mark a media or text entry opened |
+| GET | `/api/device-pairing/news` | Read device news |
+| GET | `/api/device-pairing/official-warnings` | Read official warnings |
+| POST | `/api/device-pairing/photo-hunt` | Update photo-hunt state |
+| POST | `/api/device-pairing/daily-routine-responses` | Submit a routine response |
+| POST | `/api/device-pairing/document-scans` | Forward a document scan |
+| POST | `/api/device-pairing/document-reading` | Forward a document-reading request |
+| GET | `/api/device-pairing/telephony/token` | Request a telephony token |
+| POST | `/api/device-pairing/telephony/calls` | Start a call using a UUID `contactId` |
+| DELETE | `/api/device-pairing/telephony/calls/:callId` | End a call identified by UUID |
+
+## Errors
+
+Invalid local input returns `400`; an invalid device credential returns `401`. Missing `MEMO_API_URL` returns `503`. A failed upstream connection normally returns `502`. Other statuses can originate from the companion API.

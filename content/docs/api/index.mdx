@@ -1,0 +1,25 @@
+---
+title: API reference
+description: HTTP APIs, device pairing and WebSocket connections.
+---
+
+## Choose the correct API
+
+| API | Base URL | Reference |
+| --- | --- | --- |
+| Companion | Your companion API origin plus `/v1` | [Generated endpoint reference](/docs/api/companion) |
+| Device app | Your device-app origin | [Device HTTP endpoints](/docs/api/device-app) |
+| YOLO | Internal YOLO service origin | [Pose detection](/docs/api/yolo) |
+| WebSockets | Device-app origin using `ws` or `wss` | [Realtime and calls](/docs/api/websockets) |
+
+The documentation website is not the API server. Send requests to your own configured service origin.
+
+## Companion OpenAPI
+
+The companion reference is generated from a saved copy of the API's `/openapi.json` document. It includes parameter definitions, request bodies, response schemas and code examples inside Fumadocs.
+
+[Download the OpenAPI snapshot](/openapi/companion.json). The snapshot was retrieved from the deployed companion API on **9 September 2026** and contains 70 operations across 52 paths. Repository changes that have not been deployed may differ from this snapshot.
+
+## Before making requests
+
+Read [Authentication](/docs/api/authentication) and use the credential appropriate to the endpoint. The examples describe the interface; the documentation does not execute requests against a live account.

@@ -1,0 +1,66 @@
+.guide { max-width: 1000px; color: var(--ink); }
+.guide p { max-width: 790px; font-size: 17px; line-height: 1.75; margin: 0 0 18px; color: var(--muted); }
+.guide strong, .guide b { font-weight: 650; color: var(--ink); }
+.guide a { text-underline-offset: 4px; }
+.guide a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+.guide [id] { scroll-margin-top: 110px; }
+.intro { margin-bottom: 28px; }
+.guide .intro h2 { font-size: clamp(28px, 3vw, 38px); margin-bottom: 14px; }
+.preparation { padding: 24px 28px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); }
+.guide .preparation h3 { font-size: 19px; letter-spacing: 0; margin: 0 0 14px; }
+.preparation ul { list-style: disc outside; margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.6; }
+.preparation li { margin: 8px 0; padding-left: 4px; }
+.preparation li:last-child { margin-bottom: 0; }
+.preparation li::marker { color: var(--accent); }
+.warning { margin: 22px 0; padding: 18px 22px; background: var(--card-surface); border-left: 4px solid #a56b26; border-radius: 0 6px 6px 0; }
+.guide .warning > strong { display: block; color: #684017; font-size: 17px; margin-bottom: 5px; }
+.guide .warning p { margin: 0; font-size: 16px; line-height: 1.65; color: #604927; }
+.jumpLinks { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 8px 0 24px; border-bottom: 1px solid var(--line); }
+.jumpLinks a { display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; font-size: 15px; text-decoration: underline; }
+.jumpLinks span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--mist); font-size: 12px; }
+.steps { list-style: none; padding: 0; margin: 0; }
+.steps > li { padding: 36px 0; border-bottom: 1px solid var(--line); }
+.steps > li:last-child { border-bottom: 0; padding-bottom: 14px; }
+.stepTitle { display: flex; align-items: baseline; gap: 16px; margin-bottom: 18px; }
+.stepTitle > span { font-size: 16px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+.guide .stepTitle h3 { margin: 0; font-size: clamp(24px, 2.5vw, 30px); font-weight: 550; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin: 22px 0; }
+.actions a { font-size: 15px; text-decoration: underline; }
+.actions .primaryLink { display: inline-flex; align-items: center; gap: 20px; background: var(--accent); color: white; text-decoration: none; padding: 14px 18px; border-radius: 10px; }
+.actions .primaryLink:hover { background: var(--accent-hover); }
+.instructions { list-style: decimal outside; padding-left: 25px; max-width: 790px; margin: 20px 0; font-size: 17px; line-height: 1.75; }
+.instructions li { padding-left: 6px; margin: 10px 0; }
+.instructions li::marker { font-weight: 650; color: var(--accent); }
+.guide .note { font-size: 15px; color: var(--muted); margin: 18px 0 0; }
+.note a { text-decoration: underline; }
+.buttonSequence { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 22px 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--line); }
+.buttonSequence li { padding: 22px; background: var(--mist); }
+.buttonSequence b { display: block; font-size: 17px; margin-bottom: 10px; }
+.buttonSequence span { font-size: 16px; line-height: 1.65; }
+.help { border: 1px solid var(--line); border-radius: 10px; padding: 0 18px; }
+.help summary { cursor: pointer; padding: 16px 0; font-size: 16px; font-weight: 550; }
+.guide .help p { font-size: 15px; margin: 0 0 18px; }
+@media (max-width: 700px) {
+  .preparation { padding: 20px; }
+  .buttonSequence { grid-template-columns: 1fr; }
+  .buttonSequence li { padding: 18px 20px; }
+  .buttonSequence b { margin-bottom: 5px; }
+  .stepTitle { gap: 12px; }
+  .steps > li { padding: 28px 0; }
+  .guide .warning { padding: 16px; }
+}
+
+.photo { margin: 24px 0; border: 1px solid var(--line); background: var(--soft); border-radius: 10px; overflow: hidden; }
+.photoLink { display: block; position: relative; aspect-ratio: 16 / 9; background: #161a15; }
+.photoImage { object-fit: contain; }
+.enlarge { position: absolute; bottom: 12px; right: 12px; background: rgba(255,255,255,.95); color: var(--ink); font-size: 12px; padding: 7px 11px; border-radius: 10px; }
+.photo figcaption { display: grid; gap: 6px; padding: 20px 22px; line-height: 1.5; }
+.photo figcaption > span { font-size: 15px; color: var(--muted); }
+.battery { margin: 28px 0; padding: 24px 28px; border: 1px solid var(--line); border-radius: 10px; background: var(--mist); }
+.batteryLabel { font-size: 12px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.battery h4 { margin: 0 0 14px; font-size: 23px; line-height: 1.25; letter-spacing: -.025em; font-weight: 550; }
+.guide .battery p { font-size: 16px; margin-bottom: 14px; }
+.guide .battery .note { font-size: 14px; margin-bottom: 0; }
+.manualLink { margin: 28px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.manualLink a { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 700px) { .battery { padding: 20px; } .photo figcaption { padding: 16px 18px; } .enlarge { bottom: 8px; right: 8px; font-size: 11px; } }

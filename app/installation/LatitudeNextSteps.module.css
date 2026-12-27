@@ -1,0 +1,14 @@
+.section .panel { padding: clamp(24px, 4vw, 44px); background: var(--mist); border: 1px solid #ccd5bf; border-radius: 16px; color: var(--ink); }
+.eyebrow { font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: .13em; color: var(--accent); margin: 0 0 16px; }
+.section h2 { max-width: 620px; margin-bottom: 16px; }
+.cards { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 0; margin: 30px 0; }
+.cards li { padding: 24px; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; }
+.number { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--mist); color: var(--accent); font-size: 12px; font-weight: 650; margin-bottom: 24px; }
+.section .cards h3 { font-size: 21px; line-height: 1.25; font-weight: 550; margin: 0 0 12px; }
+.cards p { font-size: 16px; line-height: 1.7; color: var(--muted); margin: 0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; }
+.actions a { font-size: 15px; line-height: 1.5; text-decoration: underline; text-underline-offset: 4px; }
+.actions .primary { display: inline-flex; justify-content: space-between; align-items: center; gap: 18px; padding: 14px 18px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; }
+.actions .primary:hover { background: var(--accent-hover); }
+.actions a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+@media (max-width: 760px) { .cards { grid-template-columns: 1fr; gap: 12px; } .cards li { padding: 22px; } .number { margin-bottom: 16px; } }

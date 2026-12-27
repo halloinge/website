@@ -1,0 +1,91 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: deviceapp/Dockerfile.dokploy
+    depends_on:
+      yolo:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: ${PORT:-3000}
+      HOST: ${HOST:-0.0.0.0}
+      MAX_HEADER_SIZE: ${MAX_HEADER_SIZE:-65536}
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-1}
+      ENABLE_WIFI_CONTROL: "false"
+
+      AUTH_MODE: ${AUTH_MODE:-memo-api-key}
+      NEXT_PUBLIC_MEMO_WSS_URL: ${NEXT_PUBLIC_MEMO_WSS_URL:-wss://api.omat.wirewire.de/v1}
+      NEXT_PUBLIC_DEVICE_ID: ${NEXT_PUBLIC_DEVICE_ID:-}
+      NEXT_PUBLIC_AVATARMEDIKI_DEVICE_ID: ${NEXT_PUBLIC_AVATARMEDIKI_DEVICE_ID:-}
+      NEXT_PUBLIC_CALENDAR_ID: ${NEXT_PUBLIC_CALENDAR_ID:-}
+      NEXT_PUBLIC_WEBRTC_ICE_SERVERS: ${NEXT_PUBLIC_WEBRTC_ICE_SERVERS:-}
+      NEXT_PUBLIC_WEATHER_LOCATION: ${NEXT_PUBLIC_WEATHER_LOCATION:-}
+      COMPANION_API_URL: ${COMPANION_API_URL:-}
+      COMPANION_DEVICE_SOCKET_URL: ${COMPANION_DEVICE_SOCKET_URL:-}
+
+      MEMO_API_KEY: ${MEMO_API_KEY:-}
+      MEMO_API_URL: ${MEMO_API_URL:-}
+      YOLO_URL: ${YOLO_URL:-http://yolo:8000}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_ANALYSIS_MODEL: ${OPENAI_ANALYSIS_MODEL:-gpt-5.4}
+      OPENAI_PACKAGE_MODEL: ${OPENAI_PACKAGE_MODEL:-gpt-5.4}
+      OPENAI_REALTIME_MODEL: ${OPENAI_REALTIME_MODEL:-}
+      OPENAI_REALTIME_URL: ${OPENAI_REALTIME_URL:-}
+      OPENWEATHERMAP_API_KEY: ${OPENWEATHERMAP_API_KEY:-}
+      PAPERLESSPAPER_API_URL: ${PAPERLESSPAPER_API_URL:-}
+      PAPERLESSPAPER_PAPER_ID: ${PAPERLESSPAPER_PAPER_ID:-}
+      HOME_ASSISTANT_URL: ${HOME_ASSISTANT_URL:-}
+      HOME_ASSISTANT_TOKEN: ${HOME_ASSISTANT_TOKEN:-}
+      HOME_ASSISTANT_ENTITIES: ${HOME_ASSISTANT_ENTITIES:-}
+      DESKTOP_RELEASE_GITHUB_TOKEN: ${DESKTOP_RELEASE_GITHUB_TOKEN:-}
+      APP_BASE_URL: ${APP_BASE_URL:-}
+      OIDC_ISSUER: ${OIDC_ISSUER:-}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
+      OIDC_CLIENT_ASSERTION_SIGNING_KEY: ${OIDC_CLIENT_ASSERTION_SIGNING_KEY:-}
+      OIDC_CLIENT_ASSERTION_SIGNING_ALG: ${OIDC_CLIENT_ASSERTION_SIGNING_ALG:-}
+      OIDC_SECRET: ${OIDC_SECRET:-}
+      OIDC_AUDIENCE: ${OIDC_AUDIENCE:-}
+      OIDC_ROLE_CLAIM: ${OIDC_ROLE_CLAIM:-}
+      OIDC_COOKIE_SECURE: ${OIDC_COOKIE_SECURE:-}
+      OIDC_COOKIE_SAME_SITE: ${OIDC_COOKIE_SAME_SITE:-}
+      OIDC_COOKIE_PATH: ${OIDC_COOKIE_PATH:-}
+      OIDC_COOKIE_DOMAIN: ${OIDC_COOKIE_DOMAIN:-}
+      OIDC_COOKIE_TRANSIENT: ${OIDC_COOKIE_TRANSIENT:-}
+    expose:
+      - "3000"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:' + (process.env.PORT || 3000) + '/healthz').then((response) => { if (!response.ok) process.exit(1); }).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    restart: unless-stopped
+
+  yolo:
+    build:
+      context: .
+      dockerfile: yolo/Dockerfile.dokploy
+    environment:
+      PORT: ${YOLO_PORT:-8000}
+      PYTHONUNBUFFERED: ${PYTHONUNBUFFERED:-1}
+      YOLO_MODEL: ${YOLO_MODEL:-yolo26n-pose.pt}
+      YOLO_IMGSZ: ${YOLO_IMGSZ:-320}
+    expose:
+      - "8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.getenv('PORT', '8000') + '/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      start_period: 180s
+      retries: 3
+    restart: unless-stopped

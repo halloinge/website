@@ -1,0 +1,33 @@
+---
+title: YOLO service API
+description: Internal health and image-based pose detection endpoints.
+---
+
+The FastAPI service runs on port `8000` by default, configurable through `PORT`. Browser requests normally use the device server's `/api/yolo` bridge.
+
+## GET /health
+
+Returns:
+
+```json
+{"status":"ok"}
+```
+
+The model is loaded when the process starts.
+
+## POST /yolo/detect
+
+Send a multipart form with one required image file named `file`:
+
+```bash
+curl "$YOLO_ORIGIN/yolo/detect" \
+  -F 'file=@frame.jpg;type=image/jpeg'
+```
+
+The service decodes the image and runs its configured model. Detection objects include class information, confidence and bounding-box coordinates. When pose keypoints are available, the response adds keypoint coordinates and confidence, a keypoint count and a schema identifier such as `coco17` or `wholebody59`.
+
+The current implementation can return an `error` object when image decoding fails. Inspect the response body as well as the HTTP status.
+
+## Model configuration
+
+`YOLO_MODEL` defaults to `yolo26n-pose.pt`; `YOLO_IMGSZ` defaults to `320`. Available keypoint geometry depends on the selected model. See `yolo/yolo_server.py` for the complete response implementation.

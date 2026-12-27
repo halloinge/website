@@ -1,0 +1,86 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+
+# local
+.DS_Store
+.playwright-cli/
+*.log
+
+# environment
+.env*
+!.env.example
+
+# typescript
+*.tsbuildinfo
+
+# Generated Fumadocs collection
+.source/
+*.tsbuildinfo
+
+# Private image-builder storage and hardware runtime assets
+/output/image-builder-assets/
+/output/image-builder-private/
+/image-builder/private/
+
+/output/image-builder-fixture/
+
+/output/image-builder-preparation/
+/output/image-builder-prebuilt/
+/output/image-builder-personalize-test/
+
+/output/image-builder-fast-test.json
+/output/image-builder-prebuilt-verification.json
+
+/output/update-2026-10-16/
+/output/image-builder-assets-2026-10-16/
+/output/image-builder-prebuilt-2026-10-16/
+
+/output/image-builder-private-2026-10-16/
+
+# Local configuration, credentials, signing and generated artifacts
+.env*
+*.env
+!.env.example
+!*.env.example
+!sample.env
+.npmrc
+.yarnrc
+*.local
+*.key
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pfx
+*.pem
+*.cer
+*.mobileprovision
+*.certSigningRequest
+*.ipa
+*.apk
+*.aab
+*.dSYM*
+*.sqlite*
+*.log
+*.pt
+*.pyc
+__pycache__/
+.venv/
+output/
+tmp/
+storage/
+.local/
+.idea/
+.playwright*/
+google-services*.json
+GoogleService-Info.plist
+*firebase-adminsdk*.json
+**/fastlane/
+*.img
+*.img.*
+*.bak
+*.dump

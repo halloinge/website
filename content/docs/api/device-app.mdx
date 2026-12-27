@@ -1,0 +1,78 @@
+---
+title: Device app HTTP API
+description: Same-origin Express routes used by the device interface.
+---
+
+All paths below are relative to the **device-app origin**, not the documentation website. The reference is based on `deviceapp/server/app.ts` and `deviceapp/server/routes/`.
+
+## Health and runtime configuration
+
+### GET /healthz
+
+Returns `200` with `{"ok": true}` and `Cache-Control: no-store`. It checks the Express process, not every upstream dependency.
+
+```bash
+curl "$DEVICE_ORIGIN/healthz"
+```
+
+### GET /runtime-config.js
+
+Returns JavaScript assigning the public configuration to `window.__AVATARMEDIKI_CONFIG__`. This is not a JSON endpoint.
+
+## Weather
+
+### GET /api/weather
+
+| Query parameter | Required | Meaning |
+| --- | --- | --- |
+| `location` | Yes | Location name passed to OpenWeatherMap |
+| `language` | No | Language code; defaults to `en` |
+| `kind` | No | `forecast` selects forecasts; otherwise current weather |
+
+Returns upstream weather JSON with metric units. Missing location returns `400`; missing server API configuration returns `500`; upstream error statuses are forwarded.
+
+```javascript
+const response = await fetch('/api/weather?location=Leipzig&language=en');
+if (!response.ok) throw new Error(`Weather request failed: ${response.status}`);
+const weather = await response.json();
+```
+
+This example runs in the authenticated device app.
+
+## Home Assistant
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/api/home-assistant` | Read the configured snapshot |
+| POST | `/api/home-assistant/action` | Execute a supported action on an allowed entity |
+
+The action body accepts only `entityId` and `action`. Unknown fields or missing values return `400`. The server validates the action against its supported action list and configured entities. Server-side Home Assistant credentials are never supplied by the browser.
+
+## Wi-Fi
+
+| Method | Path | Input / output |
+| --- | --- | --- |
+| GET | `/api/wifi/networks` | Returns `{ networks }` |
+| POST | `/api/wifi/connect` | JSON with required `ssid` and optional `identity`, `passphrase`, `security`; success is `{ ok: true }` |
+
+These routes return `503` when Wi-Fi control is disabled. They depend on NetworkManager and are not available in standard hosted deployments. Development responses can include `mock: true`.
+
+## AI and media
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | `/api/ai/realtime-session` | Create a realtime budget ticket; optional `model`; successful creation returns `201` |
+| POST | `/api/ai/log/:deviceId` | Accept an AI log containing `type` and `meta` |
+| POST | `/api/analyzevideo` | Analyze images for `intake`, `fall` or `whatDoYouSee` |
+| POST | `/api/yolo` | Analyze a JSON `images` array of data URLs through the YOLO service |
+| POST | `/api/paperlesspaper/upload-device-image` | Upload a device image through the configured integration |
+
+`/api/yolo` returns `{ analysis: [...] }`. Each result has an `imageIndex`; individual upstream failures can appear as an `error` inside that result even when the HTTP response succeeds.
+
+## Pairing and calls
+
+The [pairing bridge](/docs/api/device-pairing) exposes `/api/device-pairing/*` and forwards device-scoped requests to the companion API. Realtime audio and call signalling use the [WebSocket interfaces](/docs/api/websockets).
+
+## Development recording routes
+
+`/api/test-recordings` provides development recording, annotation and evaluation operations. These are diagnostic interfaces, not a general integration contract. Check their implementation and deployment restrictions before using them.

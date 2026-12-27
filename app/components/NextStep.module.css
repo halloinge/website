@@ -1,0 +1,49 @@
+main > section.step {
+  position: relative;
+  isolation: isolate;
+  color: white;
+  padding: clamp(55px, 6vw, 95px) 0;
+  border: none;
+}
+.step::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  background: var(--accent);
+  z-index: -1;
+}
+.step > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  width: min(89vw, 1256px);
+  max-width: 100%;
+  margin-inline: auto;
+}
+main .step h2 {
+  margin: 0;
+  font-size: clamp(34px, 3.8vw, 58px);
+  font-weight: 690;
+  letter-spacing: -0.06em;
+  line-height: 1.04;
+}
+.step a {
+  background: white;
+  color: var(--accent);
+  padding: 15px 25px;
+  flex-shrink: 0;
+}
+.step a:hover {
+  background: var(--mist);
+}
+.step a:focus-visible {
+  outline-color: white;
+}
+@media (max-width: 900px) {
+  .step > div {
+    flex-direction: column;
+    text-align: center;
+    gap: 22px;
+  }
+}

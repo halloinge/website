@@ -1,0 +1,19 @@
+# The data and asset bind paths must be identical on the Docker host and worker.
+services:
+  image-worker:
+    build:
+      context: ..
+      dockerfile: image-builder/Dockerfile.worker
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 45s
+    env_file: .env.worker
+    environment:
+      IMAGE_BUILDER_DATA_DIR: /var/lib/omat-image-builder
+      IMAGE_BUILDER_ASSETS_DIR: /opt/omat-image-assets
+      IMAGE_BUILDER_PREBUILT_DIR: /opt/omat-image-prebuilt
+    volumes:
+      - /var/lib/omat-image-builder:/var/lib/omat-image-builder
+      - /opt/omat-image-assets:/opt/omat-image-assets:ro
+      - /opt/omat-image-prebuilt:/opt/omat-image-prebuilt:ro
+      - /var/run/docker.sock:/var/run/docker.sock

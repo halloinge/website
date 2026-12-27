@@ -1,0 +1,43 @@
+{
+  "name": "halloinge-website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "postinstall": "fumadocs-mdx",
+    "docs:generate": "node scripts/generate-api-docs.mjs",
+    "docs:refresh-api": "node scripts/generate-api-docs.mjs --refresh",
+    "typecheck": "tsc --noEmit",
+    "image-builder:worker": "node image-builder/worker.ts",
+    "image-builder:test": "node --test tests/image-builder/*.test.mjs",
+    "image-builder:test:http": "node --env-file=.env.local tests/image-builder/http.integration.mjs"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@types/mdx": "^2.0.14",
+    "balena-sdk": "23.1.13",
+    "fumadocs-core": "^16.15.8",
+    "fumadocs-mdx": "^15.4.0",
+    "fumadocs-openapi": "^11.4.1",
+    "fumadocs-ui": "^16.15.8",
+    "i18next": "^26.4.2",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "react-i18next": "^17.0.13"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "eslint": "latest",
+    "eslint-config-next": "latest",
+    "tailwindcss": "latest",
+    "typescript": "latest"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,59 @@
+---
+title: Deployment
+description: Deployment targets and routing requirements.
+---
+
+## Select the deployment target
+
+**Hallo Inge Universal** is the standard installation. The tablet hosts the device app, companion app, Companion API and database. Remote access is optional. The [Self-hosted Relay guide](/docs/technical/relay) explains how to replace the default relay while keeping these services on the tablet.
+
+With the project sources and dependencies installed, generate the Universal Balena project from the repository root in a new directory.
+
+```sh
+node tools/balena-home/prepare.mjs --universal --output /tmp/inge-universal
+docker compose -f /tmp/inge-universal/docker-compose.yml config -q
+```
+
+This generates a Compose project. Building bootable Dell USB media separately requires the verified factory image and the build prerequisites in `tools/balena-home/README.md`. The fleet-based image builder creates a kiosk that loads a hosted app.
+
+## Alternative deployments
+
+| File | Target |
+| --- | --- |
+| `docker-compose.yml` | Balena/Raspberry Pi stack |
+| `docker-compose.dokploy.yml` | Hosted device-app and YOLO stack |
+| `Dockerfile` | Single-container hosted device-app and YOLO build |
+
+The Balena service identifier is `next-pwa`; the hosted Compose identifier is `web`. These are deployment identifiers, not source directory names.
+
+## Routing requirements
+
+Serve API, authentication, health, runtime-config and static routes before the SPA fallback. Forward WebSocket upgrades for `/realtime` and `/calls` to the same Express port. Do not add a second WebSocket port.
+
+Use `GET /healthz` for the device server and `GET /health` for YOLO. Configure HTTPS for browser features that require a secure context.
+
+## Hardware capabilities
+
+Keep ARM64 support for Raspberry Pi images. Host NetworkManager access requires the applicable privileged service and host D-Bus access; hosted builds must leave Wi-Fi control disabled.
+
+The current Balena Electron shell loads `KIOSK_URL`. Confirm that URL points to your intended hosted device app before provisioning hardware.
+
+To hide the bottom-right **Menü** button on Balena, set `KIOSK_DEBUG_GUI=0` as a device/service variable for `next-pwa` and restart the kiosk. See [Balena kiosk menu](/docs/technical/configuration#balena-kiosk-menu) for defaults and offline Wi-Fi behavior.
+
+## Puck.js integration
+
+Puck support requires compatible versions of the companion web app, companion API, hosted device app and native Electron shell. The native Linux shell uses BlueZ through the host system D-Bus and requires `python3-dbus` and `python3-gi`; the kiosk image includes both. Bluetooth access happens on the device, even when configuration is performed remotely in the companion app. See the [Puck.js setup guide](/docs/guides/puck-medication).
+
+When excluding a device from a rollout, pin it to its existing Balena release before changing fleet targets. This protects the native image. It does not freeze the web app loaded from a shared `KIOSK_URL`; preserving that too requires a separate versioned web deployment.
+
+## Validate configuration
+
+From the repository root:
+
+```bash
+docker compose -f docker-compose.yml config
+docker compose -f docker-compose.dokploy.yml config
+bash -n deviceapp/init deviceapp/start-fly-single.sh
+```
+
+Follow the repository's deployment README for environment-specific provisioning and credentials.

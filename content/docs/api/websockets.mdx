@@ -1,0 +1,33 @@
+---
+title: WebSocket interfaces
+description: Realtime audio and call signalling share the device server's port.
+---
+
+## Connection paths
+
+| Path | Purpose |
+| --- | --- |
+| `/realtime` | Device-app realtime connection |
+| `/calls` | Device-app call signalling |
+
+Both connections use the same HTTP server and port as the device app. In HTTPS deployments, use `wss`. Configure the reverse proxy to forward WebSocket upgrades for both paths.
+
+## Protocol implementation
+
+These are application protocols, not generic REST endpoints. Authentication, connection parameters and message handling are defined by the current client and server implementations:
+
+- `deviceapp/server/ws/index.ts`
+- `deviceapp/server/ws/realtime.ts`
+- `deviceapp/server/ws/calls.ts`
+
+The companion API also has its own call and sync handlers under `companion/packages/api/src/routes/v1/`. Do not substitute companion and device-app socket endpoints without checking their protocol.
+
+## Bluetooth accessory commands
+
+The authorized companion sync connection carries `bluetooth.scan` and `bluetooth.manage` commands to the paired device. Management actions are `connect`, `disconnect`, `forget`, `configure`, `identify` and `test`. Puck configuration selects movement/button triggers, sensitivity and the pause between signals. Native device state reports connection status, supported sensors, readings and test status back to the companion app.
+
+Commands are allowlisted and validated by the device bridge. The connection does not accept arbitrary JavaScript or direct GATT operations from the companion browser. Puck signals are scoped to the assigned patient and Puck, checked for freshness, and deduplicated before an intake observation starts. Test signals never start an intake. See `deviceapp/src/components/CompanionBridge/protocol.ts` and `companion/packages/api/src/routes/v1/companionSync.ws.ts` for the current contract.
+
+## Integration guidance
+
+Use the matching client implementation as the message-contract reference. Reconnect behavior and session authorization must match the deployed server version. HTTP OpenAPI schemas do not describe WebSocket messages.
