@@ -87,11 +87,7 @@ export const ideas: Feature[] = [
     id: "offline", version: "v0.2.0", icon: WifiHighIcon, label: "Erste Updates",
     title: "Wenn das WLAN ausfällt",
     text: "Der letzte Tagesplan und ausgewählte Fotos bleiben bis zu 24 Stunden offline verfügbar. Nach einem Neustart klappt das nur, wenn die Geräte-App lokal installiert ist. Die Android-Version mit Webzugriff braucht zum Start eine Verbindung.",
-    test: {
-      kind: "device",
-      result: "Ein gespeichertes Foto und ein vorgemerktes Herz überstanden zwei Browserneustarts ohne Serververbindung. Nach der Rückkehr ins Netz kam das Herz genau einmal an.",
-      detail: "Das Tablet ohne WLAN neu starten, das Foto öffnen und ein Herz senden. Nach dem Verbinden muss es genau einmal in der Familien-App erscheinen.",
-    },
+    test: { kind: "verified", detail: "Im Android-Emulator war das gespeicherte Foto nach einem Neustart im Flugmodus sichtbar. Das offline gesendete Herz erschien nach dem Verbinden genau einmal am richtigen Bild in der Familienpost. Die Geräte-App lief über einen lokalen Server." },
     items: [
       "Den letzten Tagesplan und ausgewählte Fotos auch ohne Internet anzeigen",
       "In der Companion App zeigen, wann das Tablet zuletzt Änderungen empfangen hat",
@@ -157,11 +153,7 @@ export const ideas: Feature[] = [
     id: "family-time", version: "v0.6.0", icon: ChatCircleTextIcon, label: "Nächste Schritte",
     title: "Vom Foto zum gemeinsamen Spiel",
     text: "Im Einzelanruf können beide Seiten dasselbe Familienfoto oder Video anschauen. Die Person in der Companion App steuert die Wiedergabe.",
-    test: {
-      kind: "call",
-      result: "Mit gedrosseltem Download lag der iPad-Simulator im ersten Lauf rund drei Sekunden zurück. Mit erlaubter Medienwiedergabe liefen Start, Pause, Zehn-Sekunden-Sprung und Wiederholung in Chrome und im Simulator synchron.",
-      detail: "Auf zwei Geräten mit WLAN und Mobilfunk testen. Bei schwachem Empfang und nach manuellem Start prüfen, ob beide dieselbe Szene sehen.",
-    },
+    test: { kind: "verified", detail: "Zwei Chrome-Fenster spielten das Familienvideo bei gedrosseltem Download ab. Nach einem um gut vier Sekunden verzögerten Start per Tipp lagen beide weniger als eine Zehntelsekunde auseinander. Pause, zehn Sekunden zurück und Wiederholen funktionierten. Der Test bei schwachem Empfang steht unter „Ohne WLAN über Mobilfunk anrufen“ noch aus." },
     items: [
       "Direkt auf ein Foto mit einem Herz oder einem kurzen Sprachgruß antworten",
       "Fotos oder Videos mit einem Tipp im laufenden Videoanruf zeigen",
@@ -220,8 +212,8 @@ export const ideas: Feature[] = [
     text: "Du kannst mitlesen, was die andere Person auf Deutsch sagt. Die Erkennung läuft auf deinem Gerät und kann Wörter verwechseln.",
     test: {
       kind: "call",
-      result: "Chrome und der iPad-Simulator erkannten die deutsche Stimme im Testanruf lokal. Bei einer Teststimme stimmten alle 22 Wörter. Andere Stimmen und stärkeres Rauschen führten zu Fehlern. Beide Seiten sahen den Status. Der Text verschwand beim Beenden.",
-      detail: "Mit zwei Personen in Ruhe und bei Hintergrundgeräuschen testen. Erkennt das Gerät nur die Gegenseite? Stimmen Namen, Zeiten und Verneinungen? Verschwindet der Text beim Auflegen?",
+      result: "Bei 24 deutschen Aufnahmen mit und ohne Zusatzrauschen änderten sich die Untertitel nachträglich 92 statt 271 Mal. Vorläufige Wörter erscheinen rund eine Viertelsekunde später. Ohne Zusatzrauschen blieben es 96 Wortfehler bei 432 Wörtern. Mit Rauschen sank die Zahl im letzten Lauf von 184 auf 180.",
+      detail: "Zu zweit in Ruhe und bei Hintergrundgeräuschen sprechen. Erscheint nur die Gegenseite? Stimmen Namen, Zeiten und Verneinungen? Sind die Untertitel schnell genug und verschwinden sie beim Auflegen?",
     },
     items: [
       "Im Anruf „Untertitel“ wählen und beim ersten Mal mit „Deutsch laden“ etwa 50 MB herunterladen",
@@ -333,8 +325,8 @@ export const ideas: Feature[] = [
     text: "Im Einzelanruf kann Lea den Weg zur Familienfeier auf einer Karte zeigen. Während der Freigabe ersetzt der Bildschirm ihr Kamerabild.",
     test: {
       kind: "call",
-      result: "Im Browseranruf ersetzte ein Testbild die Kamera. Danach kam das Kamerabild zurück. In der Test-App im iPad-Simulator war die Bildschirmfreigabe nicht verfügbar.",
-      detail: "Auf iPhone und Android die Freigabe versuchen. Browser und Ergebnis festhalten. Falls die Freigabe möglich ist, nach dem Beenden die Rückkehr zur Kamera prüfen.",
+      result: "Am Computer wechselte das Bild von der Kamera zum Testbild und zurück. Chrome im Android-Emulator bot keine Freigabe an. Im iPhone-Simulator blieb die Auswahl in Safari offen. Nach 45 Sekunden erlaubt die App einen neuen Versuch.",
+      detail: "Auf iPhone und Android Browser und Ergebnis notieren. Wo die Freigabe angeboten wird, ein Testbild teilen, die Freigabe stoppen und das Kamerabild auf der Gegenseite prüfen.",
     },
     items: [
       "Den Bildschirm im Einzelanruf aus einem unterstützten Browser freigeben",
@@ -522,11 +514,7 @@ export const ideas: Feature[] = [
     id: "shared-exercises", version: "v1.9.0", icon: PersonSimpleTaiChiIcon, label: "Im Wohnzimmer",
     title: "Im Videoanruf gemeinsam üben",
     text: "Anna und ihr Vater sehen sich im Anruf und machen die Bewegungen aus einem gemeinsam ausgewählten Video nach.",
-    test: {
-      kind: "call",
-      result: "Alle drei Übungen liefen in Chrome und im iPad-Simulator synchron. Während der Übungen kamen auf beiden Seiten Testbilder und Audiopakete an. Nach dem Schließen blieb der Anruf verbunden.",
-      detail: "Auf zwei Geräten gemeinsam üben. Prüfen, ob man die andere Person während aller drei Übungen sieht und versteht und nach dem Schließen verbunden bleibt.",
-    },
+    test: { kind: "verified", detail: "Bei allen drei Übungen empfingen beide Browser das Bild der Gegenseite und erkannten die gesprochenen Testsätze. Pausieren, Zurückspulen und Wiederholen funktionierten. Nach dem Schließen blieb der Anruf verbunden. Bild und Stimmen waren simuliert. Wie gut ihr euch über die Lautsprecher versteht, müsst ihr am Gerät prüfen." },
     items: [
       "Drei kurze Handübungen oder ein eigenes Video aus der Familienpost auswählen",
       "Das Video auf beiden Geräten gleichzeitig starten, anhalten und wiederholen",
@@ -554,11 +542,7 @@ export const ideas: Feature[] = [
     id: "video-greetings", version: "v1.11.0", icon: VideoCameraIcon, label: "In Kontakt bleiben",
     title: "Videogrüße zum Wunschtermin",
     text: "Die Enkel nehmen am Vorabend ein Geburtstagslied auf. Ab der gewählten Uhrzeit erscheint der Gruß beim nächsten Abruf im Album.",
-    test: {
-      kind: "device",
-      result: "Im Browser ließ sich ein Gruß mit Testkamera aufnehmen und vorab ansehen. Vor der Versandzeit war er gesperrt. Nach einer Netzpause spielte ihn nur das berechtigte Geräteprofil ab.",
-      detail: "Auf dem Handy mit Ton aufnehmen und eine Uhrzeit festlegen. Das Tablet über diesen Zeitpunkt hinaus offline lassen. Nach dem Verbinden die Familienpost öffnen und Bild und Ton prüfen.",
-    },
+    test: { kind: "verified", detail: "Im Browser ließen sich Aufnahme und Vorschau mit Testkamera und Teststimme prüfen. Der Android-Emulator war zur Versandzeit offline. Nach dem Verbinden erschienen Name und Foto. Bild und Ton starteten erst nach dem Antippen. Ein anderes Profil hatte keinen Zugriff." },
     items: [
       "Ein kurzes Video in der Companion App aufnehmen und vor dem Versenden ansehen",
       "Person, Tag und Uhrzeit auswählen und den Versand bis dahin ändern oder absagen",
@@ -573,7 +557,7 @@ export const ideas: Feature[] = [
     test: {
       kind: "device",
       result: "Bei simuliertem SIM-Empfang wartete ein 2,8 MB großes Video im Datensparmodus. Mit gemeldetem WLAN wurde es geladen.",
-      detail: "Je einen Anruf mit SIM-Tablet und mobilem Router führen. Empfang und Datenverbrauch prüfen. Der Router kann wie gewöhnliches WLAN erscheinen.",
+      detail: "Je einen Anruf mit SIM-Tablet und mobilem Router führen. Empfang und Verbrauch vergleichen. Bei schwachem Empfang das Familienvideo per Tipp starten und dieselbe Szene auf beiden Geräten prüfen. Erkennt das Tablet den Router als WLAN?",
     },
     items: [
       "Den Datensparmodus für die mobile Verbindung einschalten",

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
+  ChatsCircleIcon,
   GithubLogoIcon,
   ListIcon,
   XIcon,
@@ -25,6 +26,7 @@ import ChevronArrow from "@/app/components/ChevronArrow";
 import OmatMark from "./OmatMark";
 import styles from "./Site.module.css";
 import { functionNavigation } from "./siteNavigation";
+import { discussionsUrl, repositoryUrl } from "@/lib/github";
 
 const functionIcons: Record<string, Icon> = {
   "/funktionen": SquaresFourIcon,
@@ -186,6 +188,26 @@ export default function SiteHeader({ path }: { path: string }) {
   );
 }
 
+function ProjectLinks({ home }: { home: boolean }) {
+  const { t } = useTranslation();
+  const linkStyle = home ? styles.textLink : undefined;
+  const size = home ? 21 : 19;
+  return (
+    <div className={styles.projectLinks}>
+      <a href={repositoryUrl} className={linkStyle}>
+        <GithubLogoIcon size={size} aria-hidden="true" />
+        {t(home ? "Zum Projekt auf GitHub" : "Quellcode auf GitHub")}
+        {home && <ChevronArrow />}
+      </a>
+      <a href={discussionsUrl} className={linkStyle}>
+        <ChatsCircleIcon size={size} aria-hidden="true" />
+        {t("GitHub Discussions")}
+        {home && <ChevronArrow />}
+      </a>
+    </div>
+  );
+}
+
 export function SiteFooter({ home }: { home: boolean }) {
   const { t } = useTranslation();
   return (
@@ -197,11 +219,7 @@ export function SiteFooter({ home }: { home: boolean }) {
             <p>
               {t("Du kannst den Quellcode ansehen, Hallo Inge selbst betreiben und bei der Entwicklung mitmachen.")}
             </p>
-            <a href="https://github.com/halloinge/halloinge" className={styles.textLink}>
-              <GithubLogoIcon size={21} aria-hidden="true" />
-              {t("Zum Projekt auf GitHub")}
-              <ChevronArrow />
-            </a>
+            <ProjectLinks home />
           </div>
         )}
         <div className={styles.bottom}>
@@ -220,10 +238,7 @@ export function SiteFooter({ home }: { home: boolean }) {
         {!home && (
           <div className={styles.meta}>
             <span>© {new Date().getFullYear()} Polyxo Studios GmbH</span>
-            <a href="https://github.com/halloinge/halloinge">
-              <GithubLogoIcon size={19} aria-hidden="true" />
-              {t("Quellcode auf GitHub")}
-            </a>
+            <ProjectLinks home={false} />
           </div>
         )}
       </div>

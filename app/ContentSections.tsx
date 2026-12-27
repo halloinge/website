@@ -5,6 +5,7 @@ import Link from "./LocaleLink";
 import ChevronArrow from "./components/ChevronArrow";
 import { relayGuide } from "./installation/methods";
 import { getTranslation } from "@/lib/i18n-server";
+import { repositoryUrl } from "@/lib/github";
 import Image from "next/image";
 import { AndroidLogoIcon } from "@phosphor-icons/react/ssr";
 import { supportedDevices } from "./deviceData";
@@ -205,7 +206,7 @@ const comparisonProducts = [
   {
     name: "Hallo Inge",
     type: "Open Source",
-    href: "https://github.com/halloinge/halloinge",
+    href: repositoryUrl,
     featured: false,
   },
   {

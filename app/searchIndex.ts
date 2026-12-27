@@ -1,4 +1,5 @@
 import type { TFunction } from "i18next";
+import { discussionsUrl } from "@/lib/github";
 import { featureGroups } from "./featureGroups";
 import { apps, categories } from "./apps/catalog";
 import { installationMethods, relayGuide } from "./installation/methods";
@@ -6,6 +7,7 @@ import { siteNavigation } from "./siteNavigation";
 
 import type { SearchEntry } from "./search";
 export const searchEntries: SearchEntry[] = [
+  { title: "GitHub Discussions", text: "Stelle Fragen, teile Ideen und zeig der Community, wie du Hallo Inge nutzt.", href: discussionsUrl, category: "Open Source", keywords: "Forum Hilfe Feedback" },
   { title: "Hallo Inge Universal herunterladen und USB-Stick vorbereiten", text: "Für dein Dell Latitude 7320 Detachable brauchst du einen Computer und einen leeren USB-Stick ab 16 GB. Der Stick sollte USB-C haben oder über einen Adapter passen.", href: "/installation#usb", category: "Anleitung", keywords: "Standardinstallation Download balenaEtcher USB-Stick img.gz F12" },
   { title: "Hallo Inge Universal einrichten", text: "Starte ohne WLAN, Konto oder PIN. Dein Handy kannst du später verbinden.", href: "/installation#tablet", category: "Anleitung", keywords: "Standardinstallation USB Dell Latitude 7320" },
   { title: "Handy verbinden", text: "Verbinde das Tablet mit dem WLAN. Öffne „Einstellungen → Fernzugriff“ und tippe auf „Fernzugriff einrichten“.", href: "/installation#companion", category: "Anleitung", keywords: "Companion App QR-Code web.halloinge.com" },

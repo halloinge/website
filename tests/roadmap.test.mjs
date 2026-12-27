@@ -43,7 +43,7 @@ test("every feature has an explicit test result or a specific pending check", ()
     assert.ok(test.detail.trim(), id);
     if (remaining !== undefined) assert.ok(remaining.trim(), id);
   }
-  for (const id of ["living-room-demo", "family-help", "pointer", "memory-map", "coffee", "feedback", "day-review", "photo-albums", "visits", "assistant-usage"]) {
+  for (const id of ["living-room-demo", "family-help", "pointer", "memory-map", "coffee", "feedback", "day-review", "photo-albums", "visits", "assistant-usage", "offline", "family-time", "shared-exercises", "video-greetings"]) {
     const { test } = ideas.find(item => item.id === id);
     assert.equal(test.kind, "verified", id);
     assert.equal(test.result, undefined, id);
@@ -55,7 +55,7 @@ test("every feature has an explicit test result or a specific pending check", ()
   assert.match(platforms.test.detail, /echten Geräten/);
   assert.match(platforms.test.detail, /noch nicht für die Stores freigegeben/);
   assert.ok(platforms.items.some(item => item.includes("Benachrichtigungen")));
-  for (const id of ["offline", "omat-tv", "captions", "tv-library", "shared-exercises"]) {
+  for (const id of ["setup", "omat-tv", "captions", "tv-library", "share-screen", "mobile-data"]) {
     const item = ideas.find(entry => entry.id === id);
     assert.equal(item.remaining, undefined, id);
     assert.notEqual(item.test.kind, "verified", id);

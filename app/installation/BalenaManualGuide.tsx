@@ -1,7 +1,8 @@
 import Link from "@/app/LocaleLink";
 import { Trans } from "react-i18next/TransWithoutContext";
 import { getTranslation } from "@/lib/i18n-server";
-const repo = "https://github.com/halloinge/halloinge";
+import { repositoryUrl as repo } from "@/lib/github";
+
 const hardwareDocs = `${repo}/blob/main/deviceapp/electron/balena`;
 const dellManual = "https://www.dell.com/support/manuals/en-us/latitude-13-7320-detachable-laptop/latitude_7320_sm";
 const biosDefaults = [

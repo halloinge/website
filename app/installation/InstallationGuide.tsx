@@ -8,7 +8,8 @@ import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { CopyIcon, CheckIcon, DownloadSimpleIcon } from "@phosphor-icons/react";
 
-const repo = "https://github.com/halloinge/halloinge";
+import { repositoryUrl as repo } from "@/lib/github";
+
 const runtime = `PORT=3000
 AUTH_MODE=memo-api-key
 MEMO_API_URL=https://your-companion-api.example/v1

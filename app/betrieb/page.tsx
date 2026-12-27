@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/i18n-server";
+import { repositoryUrl } from "@/lib/github";
 
 import NextStep from "../components/NextStep";
 import { OpenSourceSection, PrivacySection } from "../ContentSections";
@@ -23,7 +24,7 @@ export default async function Page() {
       <NextStep
         id="projekt"
         title="Quellcode und Dokumentation"
-        href="https://github.com/halloinge/halloinge"
+        href={repositoryUrl}
         action="Zum GitHub-Projekt"
       />
       <RelatedLinks
