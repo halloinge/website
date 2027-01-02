@@ -1,3 +1,4 @@
+import ExternalLink from "@/app/components/ExternalLink";
 import GuidePhoto from "./GuidePhoto";
 import ChevronArrow from "@/app/components/ChevronArrow";
 import Link from "@/app/LocaleLink";
@@ -35,7 +36,7 @@ export default async function LatitudeUsbGuide() {
         <p><Trans i18n={i18n} t={t} i18nKey="Lade das <part0>Image für Hallo Inge (.img.gz)</part0> für dein Tablet und Balena-Konto im Image Builder herunter." components={strong} /></p>
         <div className={styles.actions}>
           <Link href="/installation/image-builder" className={styles.primaryLink}>{t("Hallo Inge Image Builder öffnen")} <ChevronArrow variant="button" /></Link>
-          <a href="https://etcher.balena.io/">{t("balenaEtcher herunterladen")} ↗</a>
+          <ExternalLink href="https://etcher.balena.io/">{t("balenaEtcher herunterladen")}</ExternalLink>
         </div>
         <ol className={styles.instructions}>
           <li>{t("USB-Stick an den zweiten Computer anschließen und balenaEtcher öffnen.")}</li>

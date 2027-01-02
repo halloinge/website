@@ -5,7 +5,28 @@ description: The device app, companion app, pose service and native clients.
 
 ## Standard installation
 
-Hallo Inge Universal runs the device app, companion web app, Companion API and database on the device. It works locally before a phone is paired. When the user enables remote access, the device opens an outbound tunnel to the default relay or a [self-hosted relay](/docs/technical/relay). The phone connects to the device over HTTPS through that tunnel.
+Hallo Inge Universal runs the device app, serves the companion web app and hosts the Companion API and MongoDB on the tablet. The device app works on its own with remote access turned off.
+
+### Remote access
+
+1. The tablet opens an outbound tunnel to the default relay or a [self-hosted relay](/technical/relay). No inbound port on the home router is required.
+2. The phone's browser requests the tablet's HTTPS address. The relay uses the hostname to forward the encrypted stream through the existing tunnel.
+3. The tablet's gateway terminates TLS. The browser loads the companion web app from the tablet and sends API requests and WebSocket connections to the same origin under `/v1/`.
+
+[web.halloinge.com](https://web.halloinge.com/) helps the phone find the tablet when using the default relay. The tablet handles sign-in and stores the profile in its local database.
+
+### Local network
+
+In local network mode, the phone opens the tablet's HTTPS address directly on the same network. The tablet serves the same companion UI and API. No relay or public address is needed.
+
+## Hosted API
+
+With a hosted Companion API, both the tablet and the phone connect directly to the server. The server hosts the companion web app, the API and a private MongoDB database. No relay or inbound connection to the tablet is required.
+
+- The tablet’s local [device app](/api/device-app) uses HTTPS for [pairing](/api/device-pairing) and API requests. It opens a secure WebSocket to `/v1/companion/ws/sync` for updates.
+- The phone’s browser loads the companion web app over HTTPS from the server. The app uses the [Companion API](/api/companion) under `/v1/` on the same origin.
+
+For the local device app, set [`MEMO_API_URL`](/technical/configuration#server-configuration) to the server’s API base URL, for example `https://companion.example.org/v1`. You can also host the device app on the server and open its URL in the tablet’s kiosk browser.
 
 ## Services
 
@@ -14,7 +35,10 @@ Hallo Inge Universal runs the device app, companion web app, Companion API and d
 | Device app | `deviceapp/` | React/Vite interface and Express server |
 | Companion app | `companion/packages/web/` | Remote setup and family-facing interface |
 | Companion API | `companion/packages/api/` | Accounts, devices, settings and shared resources |
-| YOLO | `yolo/` | FastAPI pose detection |
+| MongoDB | `tools/balena-home/mongo/` | Local database for the Companion API |
+| Gateway | `tools/balena-home/gateway/` | HTTPS endpoint on the tablet |
+| Connect agent | `tools/balena-home/connect/` | Opens the outbound tunnel when remote access is enabled |
+| [YOLO](/api/yolo) <LegacySoon /> | `yolo/` | Optional FastAPI pose detection |
 | Electron shell | `deviceapp/electron/` | Native desktop and kiosk integration |
 
 ## Browser requests

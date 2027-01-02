@@ -22,11 +22,9 @@ export default async function Page() {
   return (
     <TopicPage title="Smart Home & <part0>Sensoren</part0>" intro="Ist das Fenster noch offen? Brennt im Flur noch Licht? Mit Home Assistant kannst du auf dem Tablet nachsehen und Geräte bedienen." parent={{ href: "/funktionen", title: "Funktionen" }}>
       <nav className={sensorStyles.anchors} aria-label={t("Auf dieser Seite")}>
-        <a href="#offenes-system">{t("Offen & erweiterbar")}</a>
         <a href="#smart-home">{t("Geräte bedienen")}</a>
-        <a href="#sensoren">{t("Sensoren & Alltagshilfe")}</a>
-        <a href="#sensorvielfalt">{t("Sensorvielfalt")}</a>
-        <a href="#alltag">{t("Im Alltag")}</a>
+        <a href="#sensoren">{t("Sensoren auswählen")}</a>
+        <a href="#alltag">{t("Beispiele")}</a>
         <a href="#zusammenspiel">{t("Wer übernimmt was?")}</a>
         <a href="#einrichtung">{t("Einrichtung")}</a>
         <a href="#fragen">{t("Häufige Fragen")}</a>
@@ -39,7 +37,7 @@ export default async function Page() {
           </figure>
           <div className={styles.exampleCopy}>
             <WarningCircleIcon aria-hidden="true" weight="regular" />
-            <div><h2>{t("Der Herd ist noch an.")}</h2><p>{t("Ein möglicher Hinweis, bevor es im Alltag untergeht. Voraussetzung sind ein geeignetes Herd-Zustandssignal und eine entsprechend eingerichtete Warnregel in Home Assistant.")}</p><span>{t("Beispielszenario · separat einzurichten")}</span></div>
+            <div><h2>{t("Der Herd ist noch an.")}</h2><p>{t("Diesen Hinweis kann Hallo Inge nur anzeigen, wenn Home Assistant den Herdzustand erkennt und du dort eine Warnregel eingerichtet hast.")}</p></div>
           </div>
         </article>
         <article>
@@ -48,11 +46,11 @@ export default async function Page() {
           </figure>
           <div className={styles.exampleCopy}>
             <DropIcon aria-hidden="true" weight="regular" />
-            <div><h2>{t("Wasser unter der Spüle.")}</h2><p>{t("Ein Lecksensor erkennt Wasser dort, wo es nicht hingehört. Eine freigegebene Warnung aus Home Assistant kann Hallo Inge verständlich anzeigen.")}</p><span>{t("Sensor erkennt · Hallo Inge zeigt den Hinweis")}</span></div>
+            <div><h2>{t("Wasser unter der Spüle.")}</h2><p>{t("Ein Sensor meldet Wasser an Home Assistant. Hast du die Warnung freigegeben, erscheint sie auf dem Tablet. Wenn du sie bestätigst, quittierst du nur die Meldung.")}</p></div>
           </div>
         </article>
       </div>
-      <SmartHomeSection className={styles.homeAssistant} showBrandLogo />
+      <SmartHomeSection className={styles.homeAssistant} />
       <SensorSections />
       <RelatedLinks items={[
         { href: "/angehoerige", title: "Begleitung durch Angehörige", text: "Persönliche Inhalte und Routinen verwalten." },

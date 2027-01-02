@@ -2,11 +2,24 @@
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import type { ComponentProps } from 'react';
-import { localizedHref } from '@/lib/i18n-routing';
+import { localizedHref, opensInNewTab } from '@/lib/i18n-routing';
+import ChevronArrow from './components/ChevronArrow';
+import { ExternalLinkIcon, newTabProps } from './components/ExternalLink';
 
-export default function LocaleLink({ href, ...props }: ComponentProps<typeof Link>) {
+type Props = ComponentProps<typeof Link> & {
+  /** Cards with an arrow inside their heading render it in that slot. */
+  arrow?: 'text' | 'button' | 'nested';
+};
+
+export default function LocaleLink({ href, children, arrow, ...props }: Props) {
   const { i18n } = useTranslation();
   const language = i18n.language === 'de' ? 'de' : 'en';
   const localized = typeof href === 'string' ? localizedHref(href, language) : { ...href, pathname: localizedHref(href.pathname ?? '/', language) };
-  return <Link {...props} href={localized} />;
+  const external = opensInNewTab(typeof localized === 'string' ? localized : localized.pathname);
+  return (
+    <Link {...props} href={localized} {...(external && newTabProps)}>
+      {children}
+      {arrow !== 'nested' && (external ? <ExternalLinkIcon /> : arrow && <ChevronArrow variant={arrow} />)}
+    </Link>
+  );
 }

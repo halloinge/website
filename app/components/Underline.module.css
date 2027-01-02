@@ -1,0 +1,20 @@
+.underline {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  isolation: isolate;
+}
+
+.underline svg {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+  left: -.05em;
+  bottom: -.115em;
+  width: calc(100% + .1em);
+  height: .125em;
+  stroke: var(--underline-color, var(--accent));
+  stroke-width: 2.5px;
+}

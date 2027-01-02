@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { ideas, stages, testLabels } from "../app/roadmap/milestones.ts";
+import { ideas, stages, testLabels, practiceGroups } from "../app/roadmap/milestones.ts";
 
 const entries = [...stages, ...ideas];
 
@@ -64,13 +64,28 @@ test("every feature has an explicit test result or a specific pending check", ()
   }
 });
 
+test("each pending task belongs to one practice group and has a separate local result", () => {
+  const pending = ideas.filter(item => item.test.kind !== "verified");
+  const grouped = practiceGroups.flatMap(group => group.features);
+  assert.equal(ideas.length, 34);
+  assert.equal(pending.length, 20);
+  assert.deepEqual(grouped.toSorted(), pending.map(item => item.id).toSorted());
+  const ids = [...entries, ...practiceGroups].map(entry => entry.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const { id, test } of pending) {
+    assert.ok(test.result?.trim(), id);
+    assert.notEqual(test.result, test.detail, id);
+  }
+});
+
 test("roadmap status labels, summaries and checks are localised", () => {
-  const page = readFileSync(new URL("../app/roadmap/page.tsx", import.meta.url), "utf8");
+  const page = ["page.tsx", "PracticeChecklist.tsx"].map(file =>
+    readFileSync(new URL("../app/roadmap/" + file, import.meta.url), "utf8")).join("\n");
   const keys = [...page.matchAll(/(?:\bt\(|\bintro=|\b(?:title|description|detail): )"([^"]+)"/g)]
     .map(match => match[1]);
   for (const lang of ["de", "en"]) {
     const dictionary = JSON.parse(readFileSync(new URL(`../locales/${lang}.json`, import.meta.url)));
-    for (const key of [...keys, "Umgesetzt", "Teilweise umgesetzt", ...Object.values(testLabels)]) {
+    for (const key of [...keys, ...practiceGroups.flatMap(group => [group.title, group.preparation]), "Umgesetzt", "Teilweise umgesetzt", ...Object.values(testLabels)]) {
       assert.ok(dictionary[key]?.trim(), `${lang} missing ${key}`);
       for (const variable of key.match(/\{\{\w+\}\}/g) ?? []) {
         assert.ok(dictionary[key].includes(variable), lang + " missing " + variable);

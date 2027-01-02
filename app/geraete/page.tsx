@@ -1,4 +1,5 @@
-import { pageMetadata } from "@/lib/i18n-server";
+import Link from "../LocaleLink";
+import { getTranslation, pageMetadata } from "@/lib/i18n-server";
 
 import NextStep from "../components/NextStep";
 import { DevicesSection } from "../ContentSections";
@@ -13,12 +14,13 @@ export async function generateMetadata() {
 }
 
 export default async function Page() {
+  const { t } = await getTranslation();
   return (
     <TopicPage
-      parent={{ href: "/funktionen", title: "Apps & Funktionen" }}
-      title="Geräte & <part0>Plattformen</part0>"
-      intro="Vielleicht hast du das passende Gerät schon zu Hause. Hier siehst du, wie Hallo Inge auf dem Tablet, am Computer und auf dem Fernseher aussieht."
+      title="Welches <part0>Gerät</part0> passt?"
+      intro="Das Dell Latitude 7320 Detachable kann direkt vom USB-Stick starten. Für andere Geräte wählst du die passende App. Auf dem iPad kannst du die Bedienung im Browser ausprobieren."
     >
+      <Link className="text-link" href="/installation#usb">{t("Dell per USB einrichten")}</Link>
       <DevicesSection />
       <NextStep title="Passendes Gerät gefunden?" href="/installation" action="Hallo Inge einrichten" />
       <RelatedLinks

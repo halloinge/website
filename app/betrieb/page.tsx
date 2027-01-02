@@ -1,7 +1,5 @@
 import { pageMetadata } from "@/lib/i18n-server";
-import { repositoryUrl } from "@/lib/github";
 
-import NextStep from "../components/NextStep";
 import { OpenSourceSection, PrivacySection } from "../ContentSections";
 import { RelatedLinks, TopicPage } from "../TopicPage";
 
@@ -16,24 +14,18 @@ export async function generateMetadata() {
 export default async function Page() {
   return (
     <TopicPage
-      title="Betrieb, Datenschutz & <part0>Open Source</part0>"
-      intro="Du kannst Hallo Inge auf deinem eigenen Server betreiben. Du legst fest, wer Zugriff hat und welche Dienste du verbindest."
+      title="<part0>Open Source</part0> und Datenschutz"
+      intro="Je nach Installation läuft Hallo Inge auf deinem Gerät oder einem Server. Der Quellcode ist öffentlich."
     >
       <PrivacySection />
       <OpenSourceSection />
-      <NextStep
-        id="projekt"
-        title="Quellcode und Dokumentation"
-        href={repositoryUrl}
-        action="Zum GitHub-Projekt"
-      />
       <RelatedLinks
         items={[
-          { href: "/docs", title: "Dokumentation", text: "Technische Anleitungen und häufige Fragen." },
+          { href: "/docs", title: "Entwickler-Doku", text: "Lokale Entwicklung, Architektur, API-Referenz und Deployment." },
           {
             href: "/installation#docker",
             title: "Server einrichten",
-            text: "Den vorhandenen Docker-Aufbau installieren.",
+            text: "Anleitungen für Docker und den Fernzugriff.",
           },
           {
             href: "/funktionen/smart-home",

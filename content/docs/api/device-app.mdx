@@ -64,14 +64,14 @@ These routes return `503` when Wi-Fi control is disabled. They depend on Network
 | POST | `/api/ai/realtime-session` | Create a realtime budget ticket; optional `model`; successful creation returns `201` |
 | POST | `/api/ai/log/:deviceId` | Accept an AI log containing `type` and `meta` |
 | POST | `/api/analyzevideo` | Analyze images for `intake`, `fall` or `whatDoYouSee` |
-| POST | `/api/yolo` | Analyze a JSON `images` array of data URLs through the YOLO service |
+| POST | `/api/yolo` | Analyze a JSON `images` array of data URLs through the [YOLO service](/api/yolo) <LegacySoon /> |
 | POST | `/api/paperlesspaper/upload-device-image` | Upload a device image through the configured integration |
 
 `/api/yolo` returns `{ analysis: [...] }`. Each result has an `imageIndex`; individual upstream failures can appear as an `error` inside that result even when the HTTP response succeeds.
 
 ## Pairing and calls
 
-The [pairing bridge](/docs/api/device-pairing) exposes `/api/device-pairing/*` and forwards device-scoped requests to the companion API. Realtime audio and call signalling use the [WebSocket interfaces](/docs/api/websockets).
+The [pairing bridge](/api/device-pairing) exposes `/api/device-pairing/*` and forwards device-scoped requests to the companion API. Realtime audio and call signalling use the [WebSocket interfaces](/api/websockets).
 
 ## Development recording routes
 

@@ -1,0 +1,1 @@
+import{r as e}from"./react-runtime-CjkayyEO.js";import{u as r}from"./i18n-dYi8LzNJ.js";function a({children:t}){const{t:o}=r();return e.useEffect(()=>{t&&(document.title=o(t))},[t,o]),null}export{a as H};

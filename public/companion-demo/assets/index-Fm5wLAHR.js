@@ -1,0 +1,1 @@
+import{j as a}from"./react-runtime-CjkayyEO.js";import{aA as n}from"./index-B9JGrc4M.js";const p="_submitWrapper_1hjln_1",m="_center_1hjln_23",s={submitWrapper:p,center:m};function i({children:r,kind:t="left"}){const e=n(s.submitWrapper,s[t]);return a.jsx("div",{className:e,children:r})}export{i as S};

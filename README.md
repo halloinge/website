@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong><a href="https://halloinge.com">Website</a></strong> &nbsp; · &nbsp;
-  <strong><a href="https://halloinge.com/docs">Documentation</a></strong> &nbsp; · &nbsp;
+  <strong><a href="https://docs.halloinge.com/">Documentation</a></strong> &nbsp; · &nbsp;
   <strong><a href="https://github.com/halloinge/halloinge/discussions">Discussions</a></strong>
 </p>
 
@@ -17,7 +17,7 @@ and explore the APIs behind the device and companion apps.
 ## Get started
 
 - **Try the demo** in [English](https://halloinge.com/#einblicke) or [Deutsch](https://halloinge.com/de#einblicke). Switch from one call button to three favorites or the full menu.
-- **Set up a tablet** with the [getting started guide](https://halloinge.com/docs/getting-started) or follow the [family setup guide](https://halloinge.com/docs/guides/family-setup).
+- **Set up a tablet** with the [getting started guide](https://halloinge.com/hilfe/getting-started) or follow the [family setup guide](https://halloinge.com/hilfe/family-setup).
 - **Contribute** by [running the site locally](#development), [improving a translation](#website-translations) or [writing a guide](#documentation).
 - **Join the community** to [ask a question](https://github.com/halloinge/halloinge/discussions/categories/q-a) or [suggest an idea](https://github.com/halloinge/halloinge/discussions/categories/ideas). English and German are welcome.
 
@@ -25,9 +25,9 @@ and explore the APIs behind the device and companion apps.
 
 | Area | Where to start |
 | --- | --- |
-| [Website](app/) | Next.js pages, the [interactive tablet demo](app/HomeHero.tsx) and [site search](app/searchIndex.ts) |
+| [Website](app/) | Next.js pages, the [interactive tablet demo](app/tablet/TabletDemo.tsx) and [site search](app/searchIndex.ts) |
 | [Translations](locales/) | German and English dictionaries for the product pages |
-| [Documentation](content/docs/) | Fumadocs pages for [everyday use](content/docs/guides/), [hosting and development](content/docs/technical/) and the [API reference](content/docs/api/) |
+| [Documentation](content/docs/) | Fumadocs pages for [everyday use](content/help/), [hosting and development](content/docs/technical/) and the [API reference](content/docs/api/) |
 | [Public files](public/) | Screenshots, icons, installation files and the saved OpenAPI schema |
 | [Image builder](image-builder/README.md) | Optional worker for preparing device images |
 | [Tests](tests/) | Checks for language routing, the app catalog, the roadmap and the image builder |
@@ -42,14 +42,14 @@ npm run dev
 ```
 
 Open the local [English website](http://localhost:3000), [German website](http://localhost:3000/de)
-or [documentation](http://localhost:3000/docs). The `postinstall` script generates the
+or [documentation](http://docs.localhost:3000/). The `postinstall` script generates the
 Fumadocs collection. Next.js regenerates it during development and builds, so edit
 [the MDX sources](content/docs/) directly and leave `.source/` untouched.
 
 ### Check your changes
 
 ```bash
-node --test tests/*.test.mjs
+node --test tests/*.test.mjs tests/image-builder/*.test.mjs
 npm run typecheck
 npm run lint
 npm run build
@@ -72,6 +72,16 @@ If the file is absent, the page displays a notice and the endpoint returns HTTP 
 > [!IMPORTANT]
 > Never serve personalized images, images that have already booted or installers for the internal drive.
 
+### Android downloads
+
+Set `HALLO_INGE_ANDROID_DIR` to a directory containing the signed
+`Hallo-Inge-Android.apk` and `SHA256SUMS`. The app needs version code 5 or later.
+With both download directories configured and `HALLO_INGE_USB_SETUP=legacy`, run
+`node --env-file=.env.development.local scripts/prepare-downloads.mjs` to stage the
+files and verify their checksums. Mount the resulting directory read-only at
+`/downloads` in the website container. Check that `/api/downloads/usb` and
+`/api/downloads/android` support HEAD and byte-range requests after deployment.
+
 ## Website translations
 
 English and German share the same page components. English uses `/` and unprefixed
@@ -84,7 +94,9 @@ path, query parameters and fragment.
 - **Links and metadata.** Use [`LocaleLink`](app/LocaleLink.tsx) for internal navigation, `href()` for server redirects and `pageMetadata()` for translated titles, descriptions, canonical URLs and language alternates. Assets, downloads, external URLs and `/docs` stay unprefixed.
 - **Search.** Both languages use the [same index](app/searchIndex.ts). The site translates entries before matching queries. [Feature groups](app/featureGroups.ts) and [device data](app/deviceData.ts) are shared independently of server components.
 
-Product screenshots may show the German device interface in either language.
+Keep the original German screenshots in place. Put English versions in the
+corresponding `screenshots/en/` or `mockups/en/` directory. Update the image
+descriptions and the matching press archive when replacing press assets.
 To check routing and dictionary consistency on Node.js 22.18 or later, run
 
 ```bash
@@ -93,19 +105,23 @@ node --test tests/i18n-routing.test.mjs
 
 ## Documentation
 
-The [documentation](https://halloinge.com/docs) uses Fumadocs with its own layout,
-table of contents and search at `/api/search`. Write guides and API pages in English.
+[Developer documentation](https://docs.halloinge.com/) uses Fumadocs with its
+own layout, table of contents and search at `/api/search`. Write technical guides
+and API pages in English.
 
-1. Add a Markdown or MDX page under [`content/docs/`](content/docs/). Use [Getting started](content/docs/getting-started.mdx) as a reference.
-2. Give the page a `title` and include a short `description` in the front matter.
-3. Set its position in the folder’s `meta.json` and preview the page under [`/docs`](http://localhost:3000/docs).
+1. Add an MDX page under [content/docs/](content/docs/) with a title and description.
+2. Set its position in the folder’s `meta.json` and add it to [the sidebar](app/docs/navigation.tsx).
+3. Preview the page at [docs.localhost:3000](http://docs.localhost:3000/).
 
-The legacy `/dokumentation` route redirects to `/docs`. Keep the `#fragen` and
-`#betrieb` anchors on the [landing page](content/docs/index.mdx) so older links still work.
+Publish product guides in [German](content/help/de/) and [English](content/help/en/)
+with matching section IDs. Link to them from the help overview and website search.
+Old links under `/docs` redirect to the appropriate developer page or help guide.
+Run `PORT=3000 node --test tests/docs.integration.mjs` against a running production
+build to verify routes, redirects and search.
 
 ## API reference
 
-The [companion API reference](https://halloinge.com/docs/api/companion) uses
+The [companion API reference](https://docs.halloinge.com/api/companion) uses
 `fumadocs-openapi` and the [saved OpenAPI snapshot](public/openapi/companion.json).
 Each operation has a searchable MDX page with examples and schemas. Examples are read-only.
 

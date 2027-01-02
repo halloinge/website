@@ -1,16 +1,16 @@
-.advantages.advantages { background: var(--card-surface); padding: clamp(24px, 4vw, 48px); margin-bottom: 36px; border-top: 3px solid #18bcf2; }
-.intro { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr); gap: 40px; align-items: center; }
-.logo { width: 230px; max-width: 100%; height: auto; margin-bottom: 28px; }
-.intro p, .benefits p { color: var(--muted); font-size: 16px; line-height: 1.65; margin: 0; }
-.stat { padding: 24px 0 24px 32px; border-left: 1px solid var(--soft); display: flex; flex-direction: column; gap: 12px; }
-.stat strong { font-size: clamp(56px, 7vw, 88px); line-height: 1; letter-spacing: -.065em; font-weight: 500; color: #087b9f; font-variant-numeric: tabular-nums; }
-.stat > span { font-size: 18px; line-height: 1.4; max-width: 23ch; }
-.stat a { font-size: 12px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
-.benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
-.benefits article { border-top: 1px solid var(--soft); padding-top: 24px; }
-.benefits svg { width: 32px; height: 32px; color: #087b9f; margin-bottom: 16px; }
-.benefits h3 { margin: 0 0 12px; }
-.footer { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--soft); }
-.footer a { text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
-.footer p { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 12px 0 0; max-width: 820px; }
-@media (max-width: 750px) { .intro, .benefits { grid-template-columns: 1fr; gap: 24px; } .stat { border-left: 0; border-top: 1px solid var(--soft); padding: 24px 0 0; } }
+main > .overview {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  padding-block: 12px clamp(36px, 4vw, 60px);
+}
+.logo { width: min(230px, 100%); height: auto; margin-bottom: 22px; }
+.overview aside { background: var(--mist); padding: clamp(20px, 3vw, 36px); border-radius: 14px; }
+.overview p { color: var(--muted); line-height: 1.55; font-size: 17px; }
+.overview h3 { font-size: 21px; margin-bottom: 8px; }
+.overview p + h3 { margin-top: 20px; }
+.overview a { display: inline-block; margin-top: 18px; font-weight: 580; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  main > .overview { grid-template-columns: 1fr; }
+}

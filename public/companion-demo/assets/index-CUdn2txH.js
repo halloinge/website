@@ -1,0 +1,11 @@
+import{k as f,aP as I,aQ as N,g as x,$ as E}from"./index-B9JGrc4M.js";import{r,R as A,j as L}from"./react-runtime-CjkayyEO.js";import"./i18n-dYi8LzNJ.js";/**
+ * @license @tabler/icons-react v3.60.0 - MIT
+ *
+ * This source code is licensed under the MIT license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const S=[["path",{d:"M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10",key:"svg-0"}],["path",{d:"M3 7l9 6l9 -6",key:"svg-1"}]],w=f("outline","mail","Mail",S);/**
+ * @license @tabler/icons-react v3.60.0 - MIT
+ *
+ * This source code is licensed under the MIT license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const _=[["path",{d:"M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656",key:"svg-0"}],["path",{d:"M6.343 17.657l-1.414 1.414",key:"svg-1"}],["path",{d:"M6.343 6.343l-1.414 -1.414",key:"svg-2"}],["path",{d:"M17.657 6.343l1.414 -1.414",key:"svg-3"}],["path",{d:"M17.657 17.657l1.414 1.414",key:"svg-4"}],["path",{d:"M4 12h-2",key:"svg-5"}],["path",{d:"M12 4v-2",key:"svg-6"}],["path",{d:"M20 12h2",key:"svg-7"}],["path",{d:"M12 20v2",key:"svg-8"}]],z=f("outline","sun-high","SunHigh",_);function H({className:k,name:s,user:t,...y}){var v,g,m,d;const e=t&&t.avatar?t.avatar.split("/"):void 0,n=e?e[e.length-1]:void 0,a=n?I(`users/userimage/?file=user/resized/small/resized-${n}`):(v=t==null?void 0:t.auth0User)!=null&&v.picture?(g=t==null?void 0:t.auth0User)==null?void 0:g.picture:t!=null&&t.picture?t==null?void 0:t.picture:void 0,c=!!n&&!!N(),[M,p]=r.useState();A.useEffect(()=>{if(!c)return;let o;const l=new AbortController;return p(void 0),x(a,{signal:l.signal}).then(async h=>{if(!h.ok)return;const j=await h.blob();l.signal.aborted||p(o=URL.createObjectURL(j))}).catch(()=>{}),()=>{l.abort(),o&&URL.revokeObjectURL(o)}},[a,c]);const[b,R]=r.useState(),i=typeof s=="string"&&s||[(m=t==null?void 0:t.meta)==null?void 0:m.firstName,(d=t==null?void 0:t.meta)==null?void 0:d.lastName].filter(Boolean).join(" ")||(t==null?void 0:t.name),U=typeof i=="string"?i.trim().split(/\s+/).slice(0,2).map(o=>o[0]).join("").toUpperCase():void 0;return L.jsx(E,{className:k,image:c?M:a===b?void 0:a,initials:U,alt:typeof i=="string"?i:"",onError:()=>R(a),...y})}export{H as A,z as I,w as a};

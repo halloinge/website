@@ -4,6 +4,7 @@ import { CaretRightIcon } from "@phosphor-icons/react/ssr";
 import { Trans } from "react-i18next/TransWithoutContext";
 import { getTranslation } from "@/lib/i18n-server";
 import Link from "./LocaleLink";
+import Underline from "@/app/components/Underline";
 import styles from "./TopicPage.module.css";
 
 type TopicLink = { href: string; title: string; text: string };
@@ -20,17 +21,15 @@ export async function TopicPage({ title, values, intro, parent, children }: Topi
   return (
     <main id="main-content" className="information-page">
       <header className={styles.topicHeader}>
-        <nav aria-label={t("Brotkrümelnavigation")}>
-          <Link href="/">{t("Startseite")}</Link>
-          {parent && (
-            <>
-              <CaretRightIcon aria-hidden="true" size={14} />
-              <Link href={parent.href}>{t(parent.title)}</Link>
-            </>
-          )}
-        </nav>
+        {parent && (
+          <nav aria-label={t("Brotkrümelnavigation")}>
+            <Link href="/">{t("Startseite")}</Link>
+            <CaretRightIcon aria-hidden="true" size={14} />
+            <Link href={parent.href}>{t(parent.title)}</Link>
+          </nav>
+        )}
         <h1>
-          <Trans t={t} i18n={i18n} i18nKey={title} values={values} components={{ part0: <span /> }} />
+          <Trans t={t} i18n={i18n} i18nKey={title} values={values} components={{ part0: <Underline /> }} />
         </h1>
         <p>{t(intro)}</p>
       </header>
@@ -44,9 +43,9 @@ export async function RelatedLinks({ items }: { items: TopicLink[] }) {
   return (
     <nav className={styles.related} aria-label={t("Weiterführende Themen")}>
       {items.map((item) => (
-        <Link key={item.href} href={item.href}>
+        <Link key={item.href} href={item.href} arrow="nested">
           <strong>
-            {t(item.title)} <ChevronArrow />
+            {t(item.title)} <ChevronArrow href={item.href} />
           </strong>
           <span>{t(item.text)}</span>
         </Link>

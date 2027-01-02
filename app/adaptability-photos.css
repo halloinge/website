@@ -44,7 +44,6 @@
 
 @media (max-width: 900px) {
   .adaptability-photographic .adaptability-panel { grid-template-columns: 1fr; }
-  .adaptability-photographic .adaptability-scale { margin-top: 28px; }
 }
 @media (max-width: 600px) {
   .adaptability-photographic .adaptability-screen { width: 100%; margin: 12px 0 0; }

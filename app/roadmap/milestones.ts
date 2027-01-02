@@ -79,7 +79,9 @@ export const testLabels = {
 export type Feature = Stage & {
   /** A documented gap means the original scope is only partly implemented. */
   remaining?: string;
-  test: { kind: keyof typeof testLabels; detail: string; result?: string };
+  test:
+    | { kind: "verified"; detail: string; result?: never }
+    | { kind: Exclude<keyof typeof testLabels, "verified">; detail: string; result: string };
 };
 
 export const ideas: Feature[] = [
@@ -127,8 +129,8 @@ export const ideas: Feature[] = [
     text: "Zur Schlafenszeit pausiert die Diashow. Wer nachts auf das Tablet tippt, sieht auf Wunsch kurz eine gedimmte Uhr.",
     test: {
       kind: "device",
-      result: "Nach einer Minute ohne Eingabe sendete die App ein Signal zum Ausschalten. Bei einem simulierten Anruf folgte das Signal zum Aufwecken.",
-      detail: "Auf jedem Tablet prüfen, ob der Bildschirm tatsächlich ausgeht, bei einem Anruf aufwacht und sich per Berührung bedienen lässt.",
+      result: "Die simulierte Anzeige ging nach einer Minute aus, wachte beim Anruf auf und ging nach dem Auflegen wieder aus. Ein Tipp zeigte 15 Sekunden lang die Uhr, ein zweiter gab die Bedienung frei.",
+      detail: "Aktiviere die Nachtruhe und warte auf jedem Tablet eine Minute ohne Eingabe. Geht das Display aus? Rufe an, lege auf und prüfe, ob das Tablet aufwacht und sich anschließend auch per Berührung bedienen lässt.",
     },
     items: [
       "Für Werktage und Wochenenden eigene Ruhezeiten einstellen",
@@ -180,8 +182,8 @@ export const ideas: Feature[] = [
     text: "Die Foto-App lässt sich per Stimme öffnen und anschließend mit vier Tasten bedienen.",
     test: {
       kind: "device",
-      result: "Bei fünf Tastatureingaben in Chrome sprach die lokale deutsche Stimme jedes Mal den Namen der ausgewählten Taste. Auch beim Zurückgehen stimmte die Ansage.",
-      detail: "Mit echten Tasten und lokaler deutscher Stimme vorwärts und rückwärts navigieren. Ansage und Auswahl auch nach schnellem Wechsel vergleichen.",
+      result: "Alle sechs geprüften Ansagen passten zur Auswahl. Bei neun schnellen Eingaben mit simulierten Tasten wurde nur die letzte Auswahl angesagt. Die Wiederholung startete die richtige Ansage neu.",
+      detail: "Wechsle mit den echten Tasten vor und zurück, auch mehrmals schnell hintereinander. Fordere die Ansage erneut an. Ist sie gut zu hören und passt sie zur letzten Auswahl?",
     },
     items: [
       "Eine App per Sprache öffnen und mit vier Tasten weiterbedienen",
@@ -196,8 +198,8 @@ export const ideas: Feature[] = [
     text: "Ein Druck auf Annas Foto ruft sie an. Die Taste daneben startet den Lieblingssender. Alle vier Tasten lassen sich frei belegen.",
     test: {
       kind: "device",
-      result: "Die Druckvorschau erzeugte für vier Fototasten eine A4-Seite. Jedes Bildfeld war im Layout 65 Millimeter breit.",
-      detail: "In Originalgröße ausdrucken, auf die Tasten legen und jede Belegung am Gerät auslösen. Bild und Aktion müssen zusammenpassen.",
+      result: "Vier Testbilder lösten die zugeordneten Aktionen für Anruf, Radio, Fotos und Fernsehen aus. Die vier Felder waren im A4-Druckbogen jeweils 65 mm breit. Der Seitenrand beträgt 12 mm.",
+      detail: "Drucke die vier Bilder auf A4 bei 100 % ohne Seitenanpassung. Miss die Breite, lege jedes Bild auf die passende Taste und löse alle vier Aktionen aus. Prüfe Sitz und Zuordnung.",
     },
     items: [
       "In der Companion App jeder Taste ein Foto, einen Namen und eine Aktion zuweisen",
@@ -212,8 +214,8 @@ export const ideas: Feature[] = [
     text: "Du kannst mitlesen, was die andere Person auf Deutsch sagt. Die Erkennung läuft auf deinem Gerät und kann Wörter verwechseln.",
     test: {
       kind: "call",
-      result: "Bei 24 deutschen Aufnahmen mit und ohne Zusatzrauschen änderten sich die Untertitel nachträglich 92 statt 271 Mal. Vorläufige Wörter erscheinen rund eine Viertelsekunde später. Ohne Zusatzrauschen blieben es 96 Wortfehler bei 432 Wörtern. Mit Rauschen sank die Zahl im letzten Lauf von 184 auf 180.",
-      detail: "Zu zweit in Ruhe und bei Hintergrundgeräuschen sprechen. Erscheint nur die Gegenseite? Stimmen Namen, Zeiten und Verneinungen? Sind die Untertitel schnell genug und verschwinden sie beim Auflegen?",
+      result: "In vier lokalen Videoanrufen erschien nur der Text der Gegenseite. Die ersten Wörter kamen nach rund 1 bis 1,4 Sekunden. Namen, Zeiten und Verneinungen stimmten am Satzende, einzelne andere Wörter waren falsch. Nach dem Auflegen verschwand der Text.",
+      detail: "Aktiviere im Einzelanruf die deutschen Untertitel. Sprecht abwechselnd in Ruhe und mit Hintergrundgeräuschen. Prüft auf beiden Seiten Status, Lesbarkeit, Verzögerung, Namen, Uhrzeiten und Verneinungen. Erscheint nur die Gegenseite und verschwindet der Text nach dem Auflegen?",
     },
     items: [
       "Im Anruf „Untertitel“ wählen und beim ersten Mal mit „Deutsch laden“ etwa 50 MB herunterladen",
@@ -228,8 +230,8 @@ export const ideas: Feature[] = [
     text: "Die Lupe erkennt gedruckten Text direkt auf dem Tablet. Ein Tipp auf einen Absatz startet das Vorlesen.",
     test: {
       kind: "device",
-      result: "Die lokale Texterkennung las denselben digitalen Musterbrief in drei Schriftgrößen mit unterschiedlichem Kontrast fehlerfrei.",
-      detail: "Gedruckte Briefe mit der eingebauten Kamera bei unterschiedlichem Licht erfassen. Beim Vorlesen auf die markierte Zeile achten.",
+      result: "Eine simulierte Kamera erfasste zwei Musterbriefe mit je zwei Kontraststufen. Alle vier Texte wurden erkannt. Im Test mit simulierter Sprachausgabe stimmten zwölf Satzmarkierungen und vier Wiederholungen.",
+      detail: "Lies mit der eingebauten Kamera verschiedene Musterbriefe bei Tageslicht und bei schwächerem Licht ein. Folge beim Zuhören der Markierung und wiederhole einen Satz. Stimmen Text, Stimme und Markierung überein?",
     },
     items: [
       "Eine Seite mit der Kamera erfassen und einen Absatz antippen",
@@ -244,8 +246,8 @@ export const ideas: Feature[] = [
     text: "Der Leitfaden begleitet die Familie bis zum Probeanruf. Für die WLAN-Einrichtung am Raspberry Pi gibt es einen QR-Code für Android-Handys mit Web Bluetooth.",
     test: {
       kind: "device",
-      result: "Der Datenaustausch zwischen Handy und Empfänger lief mit simuliertem Bluetooth und WLAN.",
-      detail: "Am Raspberry Pi den Code mit einem Android-Handy scannen, WLAN-Daten über Bluetooth übertragen und den Wechsel ins neue Netz bestätigen.",
+      result: "Der QR-Code ließ sich erzeugen und lesen. Im Test mit simuliertem Bluetooth und WLAN übernahm der Raspberry-Pi-Empfänger die WPA3-Daten nach Bestätigung. Nach einem simulierten Neustart verband er sich wieder.",
+      detail: "Scanne den QR-Code am Raspberry Pi mit einem Android-Handy. Übertrage die WLAN-Daten über Bluetooth und bestätige den Wechsel. Starte den Pi neu und prüfe, ob er im neuen Netz erreichbar bleibt.",
     },
     items: [
       "Tablet und Handy Schritt für Schritt koppeln und das erste Kontaktfoto auswählen",
@@ -261,8 +263,8 @@ export const ideas: Feature[] = [
     text: "Auf einem zweiten Tablet bleiben die Apps in der gewohnten Reihenfolge. In der Companion App können Angehörige Einladungen öffnen und auf Wunsch einen Hinweis bekommen, wenn jemand um einen Rückruf oder Hilfe bittet.",
     test: {
       kind: "device",
-      result: "Einladungen funktionierten auf simuliertem iPhone und iPad mit iOS 27.3 und im Android-14-Emulator.",
-      detail: "Auf echten Geräten Profilwechsel, Kamera und Ton, Push-Zustellung und ein Update mit bestehender Anmeldung prüfen. Die Apps sind noch nicht für die Stores freigegeben.",
+      result: "Im Android-Emulator blieb die Anmeldung nach dem Update erhalten. Nach dem Neustart war das erste Profil aktiv. Der Profilwechsel sowie die simulierten Kamera- und Tonspuren funktionierten. Auf dem iPad-Simulator gelangen Einladung, Rückkehr aus dem Hintergrund und Drehung. Simulierte Mitteilungen öffneten das berechtigte Profil.",
+      detail: "Aktualisiere die angemeldete App auf echten Geräten mit iOS und Android. Wechsle das Profil und teste Kamera und Mikrofon. Sende einen Rückrufwunsch und eine Alltagsbitte. Prüfe in der App und auf dem Sperrbildschirm, wer den Hinweis erhält und ob Antippen die richtige Anfrage öffnet. Die Apps sind noch nicht für die Stores freigegeben.",
     },
     items: [
       "Kamera, Ton und externe Tasten am Tablet prüfen",
@@ -280,8 +282,8 @@ export const ideas: Feature[] = [
     text: "Lea fügt ihre Einladung in der Companion App ein und gestaltet ihr Kontaktbild mit Farben und Stichworten. Die Anmeldung mit Apple oder Google ist optional.",
     test: {
       kind: "provider",
-      result: "Die Rückkehr zur Einladung wurde mit simulierten Anmeldeanbietern getestet.",
-      detail: "Eine Einladung mit einem echten Apple-Konto und eine weitere mit einem Google-Konto öffnen. Nach der Anmeldung müssen jeweils die richtige Familie und das richtige Profil erscheinen.",
+      result: "Zwei Einladungen führten nach simulierter Anmeldung mit Apple und Google jeweils zur richtigen Familie und zum richtigen Profil. Eine im zweiten Tab eingelöste Einladung ließ sich nicht erneut annehmen.",
+      detail: "Öffne zwei verschiedene Einladungen, eine mit einem echten Apple-Konto und eine mit einem Google-Konto. Prüfe nach jeder Anmeldung den Familiennamen und das ausgewählte Profil.",
     },
     items: [
       "Den Einladungscode aus einer Nachricht übernehmen und mit dem vollständigen Link der Gruppe beitreten",
@@ -296,8 +298,8 @@ export const ideas: Feature[] = [
     text: "Bei einem Anruf kann die TV-Box über HDMI-CEC zum Gespräch wechseln und anschließend zum Fernsehprogramm zurückkehren.",
     test: {
       kind: "device",
-      result: "Im automatischen Test nahm nur die passende Kontaktkarte einen Anruf an.",
-      detail: "Am Fernseher Kartenleser und HDMI-Wechsel prüfen. Nach dem Auflegen soll der Fernseher zum Programm oder in den Standby zurückkehren.",
+      result: "In zwölf simulierten Abläufen für HDMI, TV-Programm und Standby nahm nur die richtige Karte den Anruf an. Die TV-Box sendete nach dem Auflegen die passenden Befehle und respektierte eine manuelle Quellenwahl.",
+      detail: "Aktiviere HDMI-CEC. Rufe einmal bei laufendem Programm und einmal im Standby an. Die fremde Karte darf nicht abheben. Nimm mit der passenden Karte an und lege auf. Kehren Bild und Ton zur vorherigen Quelle oder der Fernseher in den Standby zurück?",
     },
     items: [
       "Einen Raspberry Pi als TV-Box anschließen und die TV-Steuerung Schritt für Schritt einrichten und testen",
@@ -325,8 +327,8 @@ export const ideas: Feature[] = [
     text: "Im Einzelanruf kann Lea den Weg zur Familienfeier auf einer Karte zeigen. Während der Freigabe ersetzt der Bildschirm ihr Kamerabild.",
     test: {
       kind: "call",
-      result: "Am Computer wechselte das Bild von der Kamera zum Testbild und zurück. Chrome im Android-Emulator bot keine Freigabe an. Im iPhone-Simulator blieb die Auswahl in Safari offen. Nach 45 Sekunden erlaubt die App einen neuen Versuch.",
-      detail: "Auf iPhone und Android Browser und Ergebnis notieren. Wo die Freigabe angeboten wird, ein Testbild teilen, die Freigabe stoppen und das Kamerabild auf der Gegenseite prüfen.",
+      result: "Am Computer gelang der Wechsel von der Kamera zum Testbild und zurück. Nach 45 Sekunden ohne Antwort war ein neuer Versuch möglich. Chrome 113 im Android-Emulator bot keine Freigabe an. Im iPhone-Simulator blieb die Auswahl in Safari offen.",
+      detail: "Notiere auf iPhone und Android den Browser. Teile ein unpersönliches Testbild, stoppe die Freigabe und prüfe das Kamerabild auf der Gegenseite. Notiere fehlende Unterstützung getrennt. Versuche es nach 45 Sekunden ohne Antwort erneut.",
     },
     items: [
       "Den Bildschirm im Einzelanruf aus einem unterstützten Browser freigeben",
@@ -354,8 +356,8 @@ export const ideas: Feature[] = [
     text: "Für den Apfelkuchen fehlen noch zwei Zutaten. Sie lassen sich direkt aus dem Rezept auf die freigegebene Einkaufsliste setzen.",
     test: {
       kind: "practice",
-      result: "Zwei Familienkonten und das gekoppelte Geräteprofil sahen dieselben drei Zutaten auf der Einkaufsliste. Auch beim doppelten Senden entstand jeder Eintrag nur einmal.",
-      detail: "Zu zweit ein Rezept nachbacken. Die Liste an beiden Geräten vergleichen und prüfen, ob Lautstärke, Pausen und Wiederholung der gesprochenen Schritte passen.",
+      result: "Nach dem Abwählen einer Zutat zeigten beide Ansichten dieselben zwei Zutaten. Die Vorlesefunktion pausierte die Testaufnahme und setzte sie an derselben Stelle fort. Auch Wiederholen und Schrittwechsel funktionierten.",
+      detail: "Gib die Einkaufsliste frei und backt zu zweit nach einem Rezept. Vergleicht die ausgewählten Zutaten auf beiden Geräten. Sind die Schritte beim Arbeiten gut zu hören und lassen sie sich pausieren, fortsetzen und wiederholen?",
     },
     items: [
       "Ein Rezept mit Foto und gesprochenen Tipps aus der Familie anlegen",
@@ -370,8 +372,8 @@ export const ideas: Feature[] = [
     text: "Das erste Tor beim Fußball, die Tomaten vom Balkon und ein Urlaubsgruß kommen in eine gemeinsame Ausgabe mit bis zu zwölf Beiträgen.",
     test: {
       kind: "practice",
-      result: "Zwei Testkonten gestalteten eine Ausgabe. Eine ältere Fassung konnte neuere Änderungen nicht überschreiben. Beide Seiten kamen in der Familienpost an. Der PDF-Ausdruck hatte zwei A4-Seiten mit 22 Punkt großem Text.",
-      detail: "Die Ausgabe am Tablet vor und zurück blättern und auf Papier drucken. Lesbarkeit, Seitenumbrüche und abgeschnittene Bilder prüfen.",
+      result: "Zwei Browserprofile erstellten je einen Beitrag. Nach der Veröffentlichung ließ sich am simulierten Tablet vor- und zurückblättern. Beide Beiträge passten mit Bild und 22-Punkt-Schrift auf je eine A4-Seite mit 12 mm Rand.",
+      detail: "Erstellt zu zweit je einen Beitrag mit Bild und veröffentlicht die Ausgabe. Blättert am Tablet in beide Richtungen. Druckt auf A4 bei 100 % und prüft Lesbarkeit, Bildränder und Seitenumbrüche.",
     },
     items: [
       "Über die Woche Fotos und kurze Beiträge für die nächste Ausgabe sammeln",
@@ -398,12 +400,12 @@ export const ideas: Feature[] = [
     text: "Vier Vorlagen lassen sich vor dem Übernehmen ausprobieren. Bei einem Update zeigt Hallo Inge, welche Zugriffsrechte neu hinzukommen.",
     test: {
       kind: "practice",
-      result: "Die Einkaufsliste war nur für das freigegebene Geräteprofil erreichbar. Nach dem Entzug wurde auch ein bereits vorbereiteter Schreibzugriff abgewiesen.",
-      detail: "Familien die Vorschau ohne Hilfestellung zeigen. Erkennen sie zusätzliche Rechte bei einem Update und können sie die Freigabe ablehnen?",
+      result: "In der Handy- und Desktopansicht zeigte die Vorschau die zusätzlichen Rechte. Nach „Update ablehnen“ blieben die bisherige Version und ihre Rechte auch nach dem Neuladen erhalten.",
+      detail: "Zeige einer Testperson die Vorschau und ein Update mit zusätzlichen Rechten. Kann sie die Änderungen ohne Hilfe erklären und das Update ablehnen? Lade die Seite neu und prüfe, dass keine zusätzlichen Rechte aktiv sind.",
     },
     items: [
       "Vorlagen für eigene Karten, Spiele und Listen bereitstellen",
-      "Weitere Community-Apps mit interaktiven Beispielen im App-Store vorstellen",
+      "Unter „Anwendungen“ weitere Community-Apps mit interaktiven Beispielen vorstellen",
       "Bei einem Update hervorheben, welche Berechtigungen neu dazukommen",
     ],
     link: { href: "/apps?category=extras", title: "Erweiterungen ausprobieren" },
@@ -425,8 +427,8 @@ export const ideas: Feature[] = [
     text: "Eine Karte mit dem Foto der Tochter startet einen Anruf, sobald sie auf dem NFC-Leser liegt. Nimmt man sie herunter, endet das Gespräch.",
     test: {
       kind: "device",
-      result: "Acht Karten passten in der Druckvorschau auf eine A4-Seite. Jede Testkarte maß im Layout 54 × 85,6 Millimeter.",
-      detail: "In Originalgröße drucken, NFC-Aufkleber zuordnen und jede Karte auflegen. Beim Abnehmen muss die vorherige Ansicht wieder erscheinen.",
+      result: "Acht Karten öffneten am simulierten Leser jeweils einmal die richtige Ansicht. Beim Abnehmen kehrte die App zurück. Unbekannte Karten lösten nichts aus. Alle acht Vorlagen passten mit 54 × 85,6 mm auf eine A4-Seite.",
+      detail: "Drucke die Karten auf A4 bei 100 %, klebe die NFC-Aufkleber auf und ordne jede Karte einzeln zu. Lege sie auf den ACR122U. Startet die richtige Aktion und erscheint beim Abnehmen die vorherige Ansicht?",
     },
     items: [
       "Eigene Karten mit Fotos und großer Beschriftung in der Companion App gestalten und ausdrucken",
@@ -454,8 +456,8 @@ export const ideas: Feature[] = [
     text: "Ein Druck auf das Senderlogo startet das Liveprogramm von Das Erste oder ZDF. Beide Sender lassen sich auch auf Fototasten legen.",
     test: {
       kind: "device",
-      result: "Die Senderlisten für Das Erste und ZDF enthielten fünf beziehungsweise zwei Varianten des Videostreams.",
-      detail: "Beide Sender auf Tablet und Fernseher starten. Bild und Ton prüfen und mit einem zweiten Tastendruck zur vorherigen Ansicht zurückkehren.",
+      result: "In acht Versuchen bei Tablet- und TV-Größe starteten beide Sendertasten ein lokales Testbild mit Prüfton. Dieselbe Taste stoppte die Wiedergabe und öffnete die vorherige Ansicht. Die echten Programme stehen noch aus.",
+      detail: "Starte Das Erste und ZDF jeweils auf dem Tablet und dem Fernseher. Prüfe Bild und Ton bei jedem Sender. Drücke dieselbe Taste erneut und vergleiche die Ansicht mit dem Ausgangspunkt.",
     },
     items: [
       "Lieblingssender wie Das Erste und ZDF in der Companion App auswählen",
@@ -470,8 +472,8 @@ export const ideas: Feature[] = [
     text: "Neben der neuesten Ausgabe bleibt eine angefangene Folge mit Lesezeichen sichtbar, solange der Sender sie anbietet.",
     test: {
       kind: "provider",
-      result: "Die Medienadressen für aktuelle Folgen von ARD, ZDF und MDR waren erreichbar. Ein lokaler Testfilm ließ sich an der gespeicherten Stelle fortsetzen, sofern der Server Teilabrufe unterstützte.",
-      detail: "Bei allen drei Sendern eine Folge beginnen und unterbrechen. Nach Erscheinen der nächsten Folge die ältere fortsetzen und Bild, Ton und Position prüfen.",
+      result: "Für ARD, ZDF und MDR blieben je zwei lokale Testfolgen auch nach erneutem Laden auswählbar. Nach dem Anspielen der neuen Folge setzte die ältere mit Bild und Ton höchstens 8 Millisekunden neben der gespeicherten Stelle fort.",
+      detail: "Starte bei ARD, ZDF und MDR je eine Folge und notiere beim Stoppen die Zeit. Spiele die nächste Folge an, sobald sie erscheint. Sind beide noch auswählbar? Setze die alte Folge fort und prüfe Bild, Ton und Position.",
     },
     items: [
       "In der Companion App zwischen zwei Ausgaben der tagesschau, heute journal und heute journal update wählen",
@@ -488,8 +490,8 @@ export const ideas: Feature[] = [
     text: "Wann öffnet das Freibad? Die Diashow zeigt Überschriften und Kurztexte einer ausgewählten Lokalzeitung in großer Schrift.",
     test: {
       kind: "practice",
-      result: "Vier aktuelle MDR-Meldungen liefen mit 6, 12 und 20 Sekunden pro Seite. Die Pause hielt die Meldung fest. Vor- und Zurückblättern führte wieder zur richtigen Nachricht.",
-      detail: "Eine Person am Tablet selbst das Lesetempo wählen lassen. Kann sie die Meldung zu Ende lesen und nach einer Pause wiederfinden?",
+      result: "Bei drei Bildschirmgrößen und mit bis zu 115 % Textgröße funktionierten 6, 12 und 20 Sekunden pro Meldung. Nach einer 30-sekündigen Pause und dem Zurückblättern war die richtige Meldung sichtbar.",
+      detail: "Lass eine Person am Tablet selbst das Lesetempo wählen, eine Meldung pausieren, weiterblättern und zurückkehren. Kann sie den Beitrag in Ruhe zu Ende lesen und ohne Hilfe wiederfinden?",
     },
     items: [
       "Eine verfügbare Lokalzeitung in der Companion App auswählen",
@@ -528,8 +530,8 @@ export const ideas: Feature[] = [
     text: "Wenn der Einschlaftimer das Hörbuch stoppt, bleibt die letzte Stelle auf dem Gerät gespeichert. Am nächsten Abend geht es dort weiter.",
     test: {
       kind: "device",
-      result: "Nach dem Stoppen und Neuladen im Browser setzte die Testaufnahme an der gespeicherten Stelle bei 2,66 Sekunden wieder ein.",
-      detail: "Die Karte mitten im Kapitel abnehmen. Das Gerät neu starten, dieselbe Karte auflegen und die Stelle vergleichen.",
+      result: "Nach drei Browserstarts setzte das erste Profil die Aufnahme an derselben Stelle in Kapitel 2 fort. Ein zweites Profil startete mit derselben simulierten Karte in Kapitel 1.",
+      detail: "Notiere Kapitel und Spielzeit mitten im Hörbuch. Nimm die Karte ab, starte das Gerät neu und lege dieselbe Karte wieder auf. Hörst du im selben Kapitel an der gespeicherten Stelle weiter?",
     },
     items: [
       "Hörbücher mit Titelbild und einer Hörprobe ins persönliche Regal stellen",
@@ -556,8 +558,8 @@ export const ideas: Feature[] = [
     text: "Wenn das Tablet Mobilfunk erkennt, kann es die Videoqualität reduzieren und große Foto-Downloads bis zur nächsten WLAN-Verbindung verschieben.",
     test: {
       kind: "device",
-      result: "Bei simuliertem SIM-Empfang wartete ein 2,8 MB großes Video im Datensparmodus. Mit gemeldetem WLAN wurde es geladen.",
-      detail: "Je einen Anruf mit SIM-Tablet und mobilem Router führen. Empfang und Verbrauch vergleichen. Bei schwachem Empfang das Familienvideo per Tipp starten und dieselbe Szene auf beiden Geräten prüfen. Erkennt das Tablet den Router als WLAN?",
+      result: "Eine simulierte SIM stellte einen Download von 2,2 MB bis zum WLAN zurück. Beim selben sechssekündigen Testclip sank die empfangene Videodatenmenge im Sparmodus von 726 auf 356 kB. Beim gemeinsamen Film lagen die beiden Player höchstens 0,18 Sekunden auseinander.",
+      detail: "Rufe mit SIM-Tablet und mobilem Router an. Vergleiche Empfang und Verbrauch. Erkennt das Tablet den Router als WLAN? Öffne im Sparmodus eine große Datei. Vergleiche bei schwachem Empfang das Familienvideo auf beiden Geräten nach Start per Tipp, Pause, Zehn-Sekunden-Sprung und Wiederholung.",
     },
     items: [
       "Den Datensparmodus für die mobile Verbindung einschalten",
@@ -572,8 +574,8 @@ export const ideas: Feature[] = [
     text: "Die Einrichtung plant die Woche und lädt zu jedem Treffen bis zu sieben Profile ein. Die Teilnehmenden können sich aus ihrem Zimmer zuschalten.",
     test: {
       kind: "call",
-      result: "Bei der moderierten Runde empfingen alle drei Browser Bild und Ton von beiden anderen. Nach dem Austritt einer Person blieben die übrigen verbunden. Kamera und Mikrofon waren simuliert.",
-      detail: "Eine Runde auf drei echten Geräten moderieren. Beim Beitreten und Verlassen auf Verständlichkeit, Echo und flüssiges Bild achten.",
+      result: "Drei Browser übertrugen Bild und Testtöne in alle sechs Richtungen. Nachdem eine Person die Runde verlassen hatte, blieben die beiden anderen verbunden.",
+      detail: "Starte als Moderator eine Runde mit zwei eingeladenen Geräten in getrennten Räumen. Sprecht reihum. Sehen und verstehen sich alle ohne störendes Echo? Lasst eine Person austreten und prüft, ob die anderen verbunden bleiben.",
     },
     items: [
       "Ein gemeinsames Wochenprogramm für die Einrichtung zusammenstellen",
@@ -581,5 +583,39 @@ export const ideas: Feature[] = [
       "Für jedes Treffen einen von allen freigegebenen Videokontakt als Moderation einladen",
     ],
     link: { href: "/apps/activation", title: "Ideen zum Mitmachen ansehen" },
+  },
+];
+
+// Keep the walkthrough in the same order as the five sessions in docs/roadmap-praxis.md.
+export const practiceGroups = [
+  {
+    id: "check-account",
+    title: "Konto, Tablet und Netzwerk",
+    preparation: "Halte einen Raspberry Pi mit Bluetooth, ein Test-WLAN, Android und ein iPhone oder iPad bereit. Für die Mitteilungen müssen die Apps eingerichtet sein.",
+    features: ["setup", "family-profile", "platforms", "night"],
+  },
+  {
+    id: "check-calls",
+    title: "Anrufe über zwei Netze",
+    preparation: "Nutze WLAN und eine getrennte Mobilfunkverbindung. Testet in verschiedenen Räumen. Für die Gruppenrunde braucht ihr eine dritte Person.",
+    features: ["captions", "share-screen", "mobile-data", "omat-treffpunkt"],
+  },
+  {
+    id: "check-family",
+    title: "Familienalltag und Verständlichkeit",
+    preparation: "Teste zu zweit mit Handy und Tablet. Lass die andere Person die Bedienung zunächst ohne Hilfe ausprobieren. Halte einen Drucker bereit.",
+    features: ["recipes", "family-paper", "community", "local-news"],
+  },
+  {
+    id: "check-controls",
+    title: "Tasten, Karten und Vorlesen",
+    preparation: "Du brauchst die externen Tasten, eine deutsche Stimme, Kamera, Drucker, NFC-Aufkleber und den Kartenleser.",
+    features: ["controls", "photo-buttons", "letters", "omat-cards", "audiobooks"],
+  },
+  {
+    id: "check-tv",
+    title: "Fernseher und Mediathek",
+    preparation: "Verbinde die TV-Box und den Kartenleser. Starte die Mediathekfolgen frühzeitig, damit du später die nächste Folge prüfen kannst.",
+    features: ["omat-tv", "live-tv", "tv-library"],
   },
 ];

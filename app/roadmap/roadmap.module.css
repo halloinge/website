@@ -221,34 +221,126 @@ main > section.layout { border-top: 1px solid var(--line); }
   font-weight: 660;
   margin-bottom: 2px;
 }
+.local { color: var(--accent); --tint: var(--mist); }
+.notes > a { margin-top: 0; justify-self: start; font-size: 16px; }
 .counts {
-  margin-bottom: 14px;
-  padding: 12px 18px;
+  margin-bottom: 16px;
+  padding: 5px;
   background: var(--card-surface);
   border: 1px solid var(--line);
   border-radius: 16px;
 }
-.counts div, .counts dt {
-  display: flex;
-  gap: 10px;
+.counts a {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
   align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  min-height: 48px;
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 560;
+  border-radius: 11px;
 }
-.counts div {
-  padding-block: 4px;
+.counts a[aria-current] { background: var(--mist); color: var(--accent); }
+.counts a:last-child { color: #854609; }
+.counts a:last-child[aria-current] { background: #fff1d9; }
+.counts a:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: 4px; }
+.counts b { font-size: 19px; font-weight: 675; font-variant-numeric: tabular-nums; }
+.practice { min-width: 0; }
+.tools, .tools button, .practice h3, .practice summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tools {
+  flex-wrap: wrap;
   justify-content: space-between;
-  line-height: 1.4;
-  font-weight: 540;
+  padding: 20px 24px;
+  background: var(--mist);
+  border-radius: 18px;
 }
-.counts div:last-child {
-  border-top: 1px solid var(--line);
-  margin-top: 6px;
-  padding-top: 10px;
+.tools > div { flex: 1 1 190px; max-width: 330px; }
+.tools strong { font-size: 18px; font-weight: 620; }
+.tools progress {
+  display: block;
+  width: 100%;
+  height: 9px;
+  margin-top: 9px;
+  appearance: none;
+  border: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #d3e2f5;
 }
-.counts dd {
+.tools progress::-webkit-progress-bar { background: #d3e2f5; }
+.tools progress::-webkit-progress-value { background: #116348; border-radius: 9px; }
+.tools progress::-moz-progress-bar { background: #116348; border-radius: 9px; }
+.tools button {
+  background: var(--accent);
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 16px;
+  font-weight: 590;
+  color: white;
+  cursor: pointer;
+}
+.tools button:hover { background: var(--accent-hover); }
+.practice > section { margin-top: 38px; scroll-margin-top: 25px; }
+.practice h3 { gap: 14px; }
+.practice h3 span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: 38px;
+  width: 38px;
+  border-radius: 50%;
   font-size: 19px;
-  font-weight: 675;
-  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  color: var(--accent);
+  background: var(--mist);
 }
+.practice p { line-height: 1.52; font-size: 17px; }
+.practice section > p { margin: 14px 0 18px; color: var(--muted); }
+.practice li { padding: 15px 0 10px; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+.practice label {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 20px;
+  font-weight: 630;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+  cursor: pointer;
+  padding-block: 4px 8px;
+}
+.practice input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  align-self: flex-start;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: #116348;
+}
+.practice label:has(:checked) { color: #116348; }
+.practice li > :is(p, details) { margin-left: 36px; }
+.practice summary {
+  width: fit-content;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 610;
+  font-size: 16px;
+}
+.practice details p {
+  background: var(--mist);
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+.printHint { display: none; }
 .progress > .context, .outlook .intro p {
   font-size: 16px;
   line-height: 1.5;
@@ -290,9 +382,9 @@ main > section.layout { border-top: 1px solid var(--line); }
   margin-top: 24px;
   border-radius: 20px;
 }
-@media (min-width: 901px) and (min-height: 740px) {
+@media (min-width: 901px) and (min-height: 860px) {
   .intro { position: sticky; top: 28px; }
-  .intro img { max-height: clamp(110px, 100vh - 690px, 240px); object-fit: cover; }
+  .intro img { max-height: clamp(110px, 100vh - 810px, 240px); object-fit: cover; }
 }
 @media (min-width: 621px) and (max-width: 900px) {
   .intro { display: grid; grid-template-columns: 1fr 40%; gap: 28px; align-items: center; }
@@ -305,6 +397,12 @@ main > section.layout { border-top: 1px solid var(--line); }
 }
 @media (max-width: 620px) {
   .progress ul { display: block; }
+  .counts a { font-size: 15px; padding-inline: 8px; gap: 6px; }
+  .tools { padding: 16px; gap: 16px; }
+  .practice label { font-size: 18px; }
+  .practice p { font-size: 16px; }
+  .practice li > :is(p, details) { margin-left: 0; }
+  .practice > section { margin-top: 28px; }
   .progress li:nth-child(2) { border-top: 1px solid var(--line); }
   .stages { --marker: 38px; --gap: 12px; }
   .meta { column-gap: 8px; }
@@ -318,4 +416,25 @@ main > section.layout { border-top: 1px solid var(--line); }
   .stages .content { margin-left: var(--marker); }
   .phases a { grid-template-columns: minmax(0, 1fr) auto auto; }
   .marker svg { width: 20px; }
+}
+
+@media print {
+  :global(body):has(.practice) > :not(main),
+  :global(main):has(.practice) > :not(.outlook),
+  .outlook:has(.practice) .intro :is(nav, img, a, p),
+  .practice :is(.tools, details) { display: none !important; }
+  :global(main):has(.practice) { width: 100%; color: black; }
+  :global(main) > section.outlook:has(.practice) { display: block; padding: 0; }
+  .outlook:has(.practice) .intro { position: static; display: block; }
+  .outlook:has(.practice) .intro h2 { font-size: 18pt; margin-block: 4pt; }
+  .practice .printHint { display: block; }
+  .practice > section { break-before: page; margin-top: 0; }
+  .practice > section:first-of-type { break-before: auto; margin-top: 18pt; }
+  .practice h3 { font-size: 15pt; }
+  .practice h3 span { width: auto; height: auto; color: black; }
+  .practice label { font-size: 12pt; gap: 8pt; }
+  .practice input { width: 12pt; height: 12pt; }
+  .practice p { font-size: 10.5pt; line-height: 1.4; }
+  .practice li > p { margin-left: 20pt; }
+  .practice li { break-inside: avoid; padding-block: 7pt; }
 }

@@ -1,35 +1,49 @@
+import ExternalLink, { newTabProps } from "@/app/components/ExternalLink";
 import { DeviceMobileIcon, DownloadSimpleIcon, UsbIcon } from "@phosphor-icons/react/ssr";
+import Image from "next/image";
 import { Trans } from "react-i18next/TransWithoutContext";
 import { getTranslation } from "@/lib/i18n-server";
 import { getUsbImage } from "@/lib/usb-image";
 import Link from "../LocaleLink";
+import { activationAvailable, activationUrl } from "./availability";
+import { contact } from "@/lib/contact";
 import ChevronArrow from "../components/ChevronArrow";
 import styles from "./installation.module.css";
 
 export default async function UniversalSetup() {
-  const [{ t, i18n, language }, image] = await Promise.all([getTranslation(), getUsbImage()]);
+  const [{ t, i18n, language }, image, email] = await Promise.all([getTranslation(), getUsbImage(), activationAvailable()]);
   return (
     <>
+      {image ? (
       <section id="usb" className={styles.standard} aria-labelledby="usb-title">
-        <h2 id="usb-title">
-          <UsbIcon aria-hidden="true" size={36} weight="duotone" />
-          {t("USB-Stick vorbereiten")}
-        </h2>
-        <div className={styles.actions}>
-          {image ? (
-            <a className={styles.download} href="/api/downloads/usb" download>
-              <DownloadSimpleIcon size={24} weight="bold" aria-hidden="true" />
-              {t("Hallo Inge herunterladen")}
-              <span>{t("{{size}} GB", { size: (image.size / 1e9).toLocaleString(language, { maximumFractionDigits: 2 }) })}</span>
-            </a>
-          ) : <p>{t("Die USB-Datei ist hier derzeit nicht verfügbar.")}</p>}
-          <a className={styles.etcher} href="https://etcher.balena.io/" target="_blank" rel="noopener noreferrer">
-            {t("balenaEtcher herunterladen")} <span aria-hidden="true">↗</span>
-          </a>
+        <div className={styles.overview}>
+          <div>
+            <p className={`section-label ${styles.label}`}>
+              <UsbIcon aria-hidden="true" size={24} weight="duotone" />
+              {t("Standardinstallation per USB-Stick")}
+            </p>
+            <h2 id="usb-title">{t("Dell Latitude 7320 Detachable")}</h2>
+            <p>{t("Windows bleibt erhalten. Bereite am Computer einen leeren USB-C-Stick ab 16 GB vor. Der Stick wird gelöscht.")}</p>
+            <div className={styles.actions}>
+                <a className={styles.download} href="/api/downloads/usb" download>
+                  <DownloadSimpleIcon size={24} weight="bold" aria-hidden="true" />
+                  {t("Hallo Inge herunterladen")}
+                  <span>{t("{{size}} GB", { size: (image.size / 1e9).toLocaleString(language, { maximumFractionDigits: 2 }) })}</span>
+                </a>
+              <ExternalLink className={styles.etcher} href="https://etcher.balena.io/">
+                {t("balenaEtcher herunterladen")}
+              </ExternalLink>
+            </div>
+          </div>
+          <Image
+            src="/presse/mockups/hallo-inge-tablet.png"
+            width={2824}
+            height={1802}
+            loading="eager"
+            sizes="(max-width: 840px) 1px, (max-width: 1410px) 31vw, 410px"
+            alt={t("Tablet im Querformat mit acht großen, beschrifteten Symbolen im Hauptmenü von Hallo Inge.")}
+          />
         </div>
-        {image?.legacy && (
-          <p className={styles.preview}>{t("Testversion mit älterer Einrichtung. Der Start am Dell ist noch ungeprüft. Bitte nur mit Testdaten verwenden.")}</p>
-        )}
         <ol className={styles.steps}>
           <li>
             <h3>{t("Datei auswählen")}</h3>
@@ -55,16 +69,26 @@ export default async function UniversalSetup() {
             i18nKey="<strong>Lass den USB-Stick eingesteckt.</strong> Hallo Inge läuft direkt vom Stick und speichert dort dein Profil. Die Festplatte im Tablet bleibt unverändert." />
         </p>
       </section>
+      ) : (
+        <section id="usb" className={styles.standard}>
+          <h2>Dell Latitude 7320 Detachable</h2>
+          <p>{t("Die USB-Datei ist hier derzeit nicht verfügbar.")}</p>
+          <Link href="/installation/windows">{t("Hallo Inge unter Windows einrichten")} <ChevronArrow /></Link>
+        </section>
+      )}
 
-      <section id="tablet" className={styles.profile} aria-labelledby="tablet-title">
+      {image && <section id="tablet" className={styles.profile} aria-labelledby="tablet-title">
         <h2 id="tablet-title">{t("Am Tablet einrichten")}</h2>
-        {image?.legacy && (
-          <p><Trans t={t} i18n={i18n}
-            i18nKey="Wähle in der USB-Testversion <strong>Ohne WLAN am Gerät einrichten</strong>. Lege das lokale Konto und ein Testprofil direkt am Tablet an." /></p>
-        )}
-        <p><Trans t={t} i18n={i18n}
-          i18nKey="Siehst du <strong>Am Gerät</strong>? Tippe darauf, gib einen Vornamen ein und wähle <strong>Einrichtung abschließen</strong> und dann <strong>Inge öffnen</strong>. Das geht ohne WLAN, Konto oder PIN." /></p>
-      </section>
+        <p>
+          <Trans
+            t={t}
+            i18n={i18n}
+            i18nKey={image?.legacy
+              ? "Wähle <strong>Ohne WLAN am Gerät einrichten</strong> und lege das lokale Konto und ein Profil an."
+              : "Wähle <strong>Direkt am Gerät</strong>, gib einen Vornamen ein und tippe auf <strong>Inge starten</strong>."}
+          />
+        </p>
+      </section>}
 
       <details className={styles.option} id="companion">
         <summary>
@@ -72,20 +96,28 @@ export default async function UniversalSetup() {
           {t("Handy verbinden")}
         </summary>
         <div className={styles.instructions}>
+          <p><strong>Android</strong> · <Link href="/installation/android#companion">{t("Handy verbinden")}</Link>
+          </p>
+          <h3>{t("Dell mit USB-Stick")}</h3>
+          <div className={styles.choice}>
+            <p><strong>{t("Nur zu Hause")}</strong> · {image?.legacy
+              ? t("Verbinde beide Geräte mit demselben WLAN. Wähle „Nur lokal“ und dann „Handy verbinden“. Überspringe keine Zertifikatswarnung.")
+              : t("Verbinde beide Geräte mit demselben WLAN. Wähle am Tablet unter „Einstellungen → Fernzugriff“ die Option „Handy im Heimnetz verbinden“.")}</p>
+            <p><strong>{t("Auch von unterwegs")}</strong> · {image?.legacy
+              ? t("Wähle beim Neustart „Fernzugriff ändern“, verbinde das Tablet mit dem WLAN und wähle „Hallo Inge“.")
+              : t("Öffne „Einstellungen → Fernzugriff → Fernzugriff einrichten“ und wähle „Hallo Inge“.")}
+              {" "}<Trans t={t} i18n={i18n}
+                i18nKey={email
+                  ? "<part0>Code per E-Mail anfordern</part0> oder vorhandenen Code verwenden. Gib ihn am Tablet ein und wähle „Fernzugriff aktivieren“."
+                  : "Gib deinen Einmalcode ein und wähle „Fernzugriff aktivieren“. Fehlt dir der Code, kannst du <part0>beim Support nachfragen</part0>."}
+                components={{ part0: email ? <ExternalLink href={activationUrl} /> : <a href={"mailto:" + contact.email} {...newTabProps} /> }} />
+            </p>
+          </div>
           <ol>
-            <li>
-              {t("Verbinde das Tablet mit dem WLAN. Öffne „Einstellungen → Fernzugriff“ und tippe auf „Fernzugriff einrichten“.")}
-              {image?.legacy && <p>{t("In der USB-Testversion wählst du stattdessen beim Neustart „Fernzugriff ändern“.")}</p>}
-            </li>
-            <li>{t("Lass „Hallo Inge“ ausgewählt. Scanne mit dem Tablet den QR-Aufkleber oder gib den Einmalcode ein. Tippe auf „Fernzugriff aktivieren“.")}</li>
-            <li>
-              <Trans t={t} i18n={i18n}
-                i18nKey="Scanne jetzt mit der Handykamera den QR-Code auf dem Tablet. Das geht auch auf <part0>web.halloinge.com</part0>."
-                components={{ part0: <a href="https://web.halloinge.com/" /> }} />
-            </li>
+            <li>{t("Scanne mit dem Handy den QR-Code auf dem Tablet.")}</li>
             <li>{t("Vergleiche die Zahlen auf beiden Geräten. Stimmen sie überein, bestätige am Tablet. Melde dich auf dem Handy an oder lege ein Konto an.")}</li>
           </ol>
-          <Link href="/angehoerige#fernzugriff">{t("Was kann ich vom Handy aus machen?")} <ChevronArrow /></Link>
+          <Link href="/hilfe/family-setup#make-the-home-screen-personal">{t("Kontakt anlegen und ersten Anruf starten")} <ChevronArrow /></Link>
         </div>
       </details>
     </>

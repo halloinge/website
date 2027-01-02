@@ -1,43 +1,40 @@
 ---
-title: Help & documentation
-description: Set up Hallo Inge, support your family and build on its APIs.
+title: Overview
+icon: home
+description: Run the device app locally, connect to the companion API and deploy Hallo Inge on your own hardware.
 ---
 
-Hallo Inge combines a device app for older people with a companion app for family members and carers. This documentation covers everyday setup, hosting and development.
+## Run the device app
 
-## Find your starting point
+Use Node.js 24 and npm. Start in the root of a fresh [Hallo Inge checkout](https://github.com/halloinge/halloinge).
 
-- **New to Hallo Inge?** Follow [Getting started](/docs/getting-started).
-- **Helping a family member?** Read [Family setup](/docs/guides/family-setup).
-- **Running your own relay?** Follow the [Self-hosted Relay guide](/docs/technical/relay).
-- **Using an ordinary medication dispenser?** Set up [Puck.js movement detection](/docs/guides/puck-medication).
-- **Hosting or developing?** Start with the [Architecture](/docs/technical/architecture) and [Development setup](/docs/technical/development).
-- **Connecting another system?** Open the [API reference](/docs/api).
+<div className="docs-commands">
 
-Technical documentation and API references are maintained in English. The product homepage is available in [Deutsch](/de) and [English](/).
+```bash title="Start Vite and Express"
+cd deviceapp
+cp -n sample.env .env
+npm ci --legacy-peer-deps
+npm run dev
+```
+
+```bash title="Check Express in a second terminal"
+curl http://localhost:3204/healthz
+
+# Expected response
+# {"ok":true}
+```
+
+</div>
+
+Open [localhost:3203](http://localhost:3203) in your browser. The health check covers Express. Follow the [development guide](/technical/development#companion-app-and-api) to start the companion services.
+
+## APIs and integration
+
+<ReferenceLinks group="api" />
 
 <span id="betrieb" />
+<span id="hosting-and-source-code" />
 
-## Hosting and source code
+## Hosting and deployment
 
-Hallo Inge Universal runs the companion app, API and database on the tablet by default. For remote access, use the Hallo Inge relay or [host your own relay](/docs/technical/relay). For other setups, see [deployment](/docs/technical/deployment) and [runtime configuration](/docs/technical/configuration).
-
-<span id="fragen" />
-
-## Frequently asked questions
-
-### Do I need a specific tablet?
-
-Hallo Inge runs on compatible hardware. Browser features, native integrations and available controls depend on the operating system and client. See the [device overview](/geraete) for examples.
-
-### Can family members help remotely?
-
-The companion app manages contacts, content and settings. The device must be online to receive updates. See [Family setup](/docs/guides/family-setup).
-
-### Is everything hosted on my own server?
-
-The standard installation keeps the API and database on your tablet. A relay forwards remote connections. Connected services such as weather, music or AI may still process requests externally. Review your configured integrations and access settings.
-
-### Where are device-specific setup instructions?
-
-See [tablet setup](/installation), [connect a phone](/installation#companion) or [apps for other devices](/installation#downloads).
+<ReferenceLinks group="hosting" />

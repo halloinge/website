@@ -15,12 +15,12 @@ type LinkCardProps = {
 
 export default function LinkCard({ href, icon, label, title, text, action, heading: Heading = "h3" }: LinkCardProps) {
   return (
-    <Link className={styles.card} href={href}>
+    <Link className={styles.card} href={href} arrow="nested">
       <span className={styles.icon} aria-hidden="true">{icon}</span>
       <span className={styles.label}>{label}</span>
       <Heading className={styles.title}>{title}</Heading>
       <p className={styles.description}>{text}</p>
-      <span className={styles.action}>{action}<ChevronArrow /></span>
+      <span className={styles.action}>{action}<ChevronArrow href={href} /></span>
     </Link>
   );
 }

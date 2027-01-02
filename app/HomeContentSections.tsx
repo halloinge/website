@@ -1,56 +1,31 @@
 "use client";
+import { ExternalLinkIcon, newTabProps } from "@/app/components/ExternalLink";
 import { useTranslation } from "react-i18next";
 import Image from "next/image";
 import {
-  DeviceTabletIcon,
   HandTapIcon,
   SlidersHorizontalIcon,
   WifiHighIcon,
 } from "@phosphor-icons/react";
 
-
-
-const Arrow = ({ diagonal = false }: { diagonal?: boolean }) => (
-  <svg
-    aria-hidden="true"
-    className="size-4"
-    fill="none"
-    viewBox="0 0 20 20"
-  >
-    <path
-      d={diagonal ? "M5 15 15 5M7 5h8v8" : "M3 10h14m-5-5 5 5-5 5"}
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="1.75"
-    />
-  </svg>
-);
-
 const smartHomeBenefits = [
   {
     number: "01",
-    title: "Einfach zu bedienen",
-    text: "Licht, Heizung, Rollläden und persönliche Szenen werden zu großen, eindeutigen Schaltflächen in Hallo Inge.",
+    title: "Licht und Rollläden",
+    text: "Tippe auf die Taste für das Flurlicht oder fahre die Rollläden herunter.",
     icon: HandTapIcon,
   },
   {
     number: "02",
-    title: "Aus der Ferne zu warten",
-    text: "Angehörige oder Betreuung passen die Einrichtung an, ohne am Senioren-Tablet komplizierte Einstellungen zu öffnen.",
+    title: "Einstellungen ändern",
+    text: "Deine Familie kann die Einstellungen vom Handy aus ändern.",
     icon: WifiHighIcon,
   },
   {
     number: "03",
-    title: "Individuell zu gestalten",
-    text: "Nur die Geräte und Abläufe, die wirklich helfen, erscheinen in genau der passenden Reihenfolge.",
+    title: "Schalter sortieren",
+    text: "Wähle die Geräte für das Tablet aus und setze häufig genutzte Schalter nach oben.",
     icon: SlidersHorizontalIcon,
-  },
-  {
-    number: "04",
-    title: "Alles auf einem Gerät",
-    text: "Smart Home, Videoanrufe, Kalender, Erinnerungen und Unterhaltung bleiben in einer vertrauten Oberfläche zusammen.",
-    icon: DeviceTabletIcon,
   },
 ];
 
@@ -143,13 +118,7 @@ export function LifestyleSection() {
       </section>);
 }
 
-export function SmartHomeSection({
-  className = "",
-  showBrandLogo = false,
-  showNote = true,
-  label = "Home Assistant Integration",
-  title = "Ausgewählte Smart-Home-Funktionen",
-}: { className?: string; showBrandLogo?: boolean; showNote?: boolean; label?: string; title?: string }) {
+export function SmartHomeSection({ className = "" }: { className?: string }) {
   const { t } = useTranslation();
   return (<section
         className={`smart-home-section ${className}`}
@@ -157,13 +126,7 @@ export function SmartHomeSection({
         aria-labelledby="smart-home-title"
       >
         <div className="smart-home-heading section-shell">
-          {showBrandLogo && <Image className="smart-home-brand-logo" src="/brands/home-assistant/wordmark.svg" alt={t("Home Assistant")} width={1705} height={241} />}
-          <p className="section-label">{t(label)}</p>
-          <div>
-            <h2 id="smart-home-title">{t(title)}</h2>
-            <p>
-              {t("Hallo Inge verbindet die Möglichkeiten von Home Assistant mit einer Oberfläche, die ältere Menschen selbstständig bedienen können. Im Hintergrund bleibt alles flexibel und aus der Ferne betreubar.")}</p>
-          </div>
+          <h2 id="smart-home-title">{t("Geräte bedienen")}</h2>
         </div>
 
         <div className="smart-home-experience">
@@ -198,8 +161,6 @@ export function SmartHomeSection({
           </ol>
         </div>
 
-        {showNote && <p className="smart-home-note">
-          {t("Eine Integration statt vieler einzelner Apps: Home Assistant bündelt kompatible Geräte, Hallo Inge macht die wichtigsten Funktionen zugänglich.")}</p>}
       </section>);
 }
 
@@ -221,8 +182,7 @@ export function EcosystemSection() {
           <a
             className="ecosystem-logo ecosystem-logo-ohf"
             href="https://www.openhomefoundation.org/"
-            rel="noreferrer"
-            target="_blank"
+            {...newTabProps}
           >
             <span className="ecosystem-logo-kicker">{t("Open Home Foundation")}</span>
             <Image
@@ -233,15 +193,14 @@ export function EcosystemSection() {
               sizes="(max-width: 900px) 82vw, 39vw"
             />
             <span className="ecosystem-logo-caption">
-              {t("Privatsphäre · Wahlfreiheit · Nachhaltigkeit")}<Arrow diagonal />
+              {t("Privatsphäre · Wahlfreiheit · Nachhaltigkeit")}<ExternalLinkIcon />
             </span>
           </a>
 
           <a
             className="ecosystem-logo ecosystem-logo-osi"
             href="https://opensource.org/"
-            rel="noreferrer"
-            target="_blank"
+            {...newTabProps}
           >
             <span className="ecosystem-logo-kicker">{t("Offener Quellcode")}</span>
             <Image
@@ -252,7 +211,7 @@ export function EcosystemSection() {
               sizes="(max-width: 900px) 78vw, 31vw"
             />
             <span className="ecosystem-logo-caption">
-              {t("Nachvollziehbar · Anpassbar · Erweiterbar")}<Arrow diagonal />
+              {t("Nachvollziehbar · Anpassbar · Erweiterbar")}<ExternalLinkIcon />
             </span>
           </a>
         </div>

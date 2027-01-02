@@ -7,6 +7,10 @@ services:
     restart: unless-stopped
     init: true
     stop_grace_period: 45s
+    # Match the website UID so both processes can use mode-0600 job files.
+    user: "node"
+    group_add:
+      - "${IMAGE_BUILDER_DOCKER_GID:?Set the numeric group of the worker Docker socket}"
     env_file: .env.worker
     environment:
       IMAGE_BUILDER_DATA_DIR: /var/lib/omat-image-builder

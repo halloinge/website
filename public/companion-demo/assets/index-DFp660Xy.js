@@ -1,0 +1,1 @@
+import{j as r}from"./react-runtime-CjkayyEO.js";import{av as p}from"./index-B9JGrc4M.js";import"./i18n-dYi8LzNJ.js";function e({organization:t,patient:o}){return r.jsx(p,{to:`/${t}/apps/main-menu?patient=${o.id}&appId=sudoku`})}export{e as default};

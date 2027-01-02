@@ -3,7 +3,11 @@ title: YOLO service API
 description: Internal health and image-based pose detection endpoints.
 ---
 
-The FastAPI service runs on port `8000` by default, configurable through `PORT`. Browser requests normally use the device server's `/api/yolo` bridge.
+<YoloNotice>
+  This change applies to all YOLO features in Hallo Inge, including this service and the device app’s [`POST /api/yolo` endpoint](/api/device-app#ai-and-media).
+</YoloNotice>
+
+The FastAPI service listens on port `8000` by default. Set `PORT` to change it.
 
 ## GET /health
 

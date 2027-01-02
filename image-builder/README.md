@@ -26,8 +26,9 @@ The gzip cache contains 8 MiB members prepared and readback-verified once. Each
 request reads its personalized image sequentially, reuses checksum-verified members
 for unchanged blocks and compresses/readback-verifies only changed blocks. Their
 concatenation is a standard gzip stream. Output and raw SHA-256 hashes are computed
-in that same pass. The UI reports processed bytes during assembly. Missing or
-mismatched templates disable the worker; there is no slow source-build fallback.
+in that same pass. The UI reports processed bytes during assembly. If only installer.img is absent, the worker verifies every chunk and the full raw digest
+at startup and reconstructs the installer in the private job directory. Missing or
+mismatched source data disables the worker. There is no source-build fallback.
 
 ## Supported hardware
 
@@ -131,11 +132,16 @@ through a private filesystem; never expose that directory over public HTTP.
 
 ```bash
 docker load --input /opt/omat-image-prebuilt/kiosk.tar.gz
-sudo install -d -m 700 /var/lib/omat-image-builder
+sudo install -d -o 1000 -g 1000 -m 700 /var/lib/omat-image-builder
 cp image-builder/.env.example image-builder/.env.worker
 chmod 600 image-builder/.env.worker
 openssl rand -hex 32
 ```
+
+The Node containers use UID 1000. Place the read-only assets and prebuilt cache
+on the worker so that UID 1000 can read them. For an existing installation, stop
+both processes and back up the shared spool before migrating file ownership.
+The worker alone needs the group of the dedicated Docker socket.
 
 Use that random value for `IMAGE_BUILDER_SECRET`: **it is the server's encryption
 secret, not a Balena API key**. Configure the actual public HTTPS origin, asset and
@@ -145,6 +151,7 @@ hosting platform or a private `.env.local`. Its runtime user needs private spool
 read/write access; do not make the directory world-readable.
 
 ```bash
+export IMAGE_BUILDER_DOCKER_GID="$(stat -c '%g' /var/run/docker.sock)"
 docker compose -f image-builder/compose.worker.yml up -d --build
 npm ci
 npm run build
@@ -232,3 +239,40 @@ pinned release, selected HTTPS URL and hardware operation. Check download stream
 through the actual production proxy. The builder includes German and English strings; check both locale routes with
 the same hostname used by the running server.
 
+### Local acceptance result — 2026-09-11
+
+A real request using the existing user's account/fleet completed in **51.966 s**
+with a prepared release. The earlier cold build took **805.509 s**, including its
+OS download; this is a warm-versus-cold comparison, not a universal speed guarantee.
+The new request reused **867/885 gzip members** and recompressed 18. Its authenticated
+HTTP download was decompressed completely: **7,423,918,080 raw bytes**, matching the
+raw checksum and compressed download checksum. The 1,980,097,800-byte download is
+available in the originating session. The original completed download was retained.
+
+All 88 packaged kiosk source files matched the verified source assets. Template
+hardware checks and affected filesystem checks passed. Eighteen image-builder unit
+tests, four routing/dictionary tests, ten HTTP checks, TypeScript, lint, the Next.js
+build and Docker builds passed. The physical fresh-install check remains pending.
+
+
+### Local acceptance result — 2026-10-16
+
+The active local template contains the verified amd64 kiosk from Balena release
+**4400521** (`d6cbff8d5b2a3b1f8322dbcfa3495833`). All **113** packaged source files
+match the new assets. Camera/audio modules, firmware, clean account-neutral
+configuration, splash, installer guard and filesystems passed verification.
+The previous template, assets and completed downloads are retained separately.
+
+Offline personalization with the existing test fleet configuration passed. Its
+complete gzip readback verified **7,423,918,080 raw bytes**, reusing **867/885**
+compression members and changing 18. The disposable test artifact was removed
+after verification; the separately prepared fleet installer remains available.
+No new cloud release or provisioning key was created for this acceptance check.
+
+The local website runs at **http://localhost:3306**. Its German and English guides
+show the October 16 image, release and checksum; the worker reports ready.
+Twenty-one builder tests, four routing/dictionary tests, ten HTTP checks,
+TypeScript, lint and the production build passed. The German guide and builder
+were checked in the browser without console errors. Physical installation on a
+Latitude remains pending. Detailed local evidence is in
+`output/update-2026-10-16/` (private, not committed).

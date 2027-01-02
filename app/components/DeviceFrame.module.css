@@ -1,0 +1,60 @@
+.frame {
+  display: block;
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+}
+
+.shell {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 9px rgba(20, 38, 75, 0.16));
+}
+
+/* Display corners in the 1412 × 901 render: (207,78), (1273,52),
+   (1371,738), (283,831). A perspective distance of one frame width
+   keeps the projective mapping proportional as the frame resizes. */
+.tablet {
+  position: absolute;
+  left: 14.660057%;
+  top: 8.657048%;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 0.3% / 0.5%;
+  transform-origin: 0 0;
+  transform: perspective(100cqw) matrix3d(
+    0.82575832, -0.02014045, -0.09378119, 0,
+    0.08365014, 0.82879677, 0.04586847, 0,
+    0, 0, 1, 0,
+    0, 0, 0, 1
+  );
+}
+
+.tablet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.045), transparent 55%);
+}
+
+/* Display corners in the 851 × 1847 phone render, clockwise from top left:
+   (68,132), (752,100), (754,1745), (69,1729). */
+.phone {
+  position: absolute;
+  left: 7.990599%;
+  top: 7.146724%;
+  width: 100%;
+  aspect-ratio: 430 / 932;
+  border-radius: 7.8% / 3.7%;
+  overflow: hidden;
+  transform-origin: 0 0;
+  transform: perspective(100cqw) matrix3d(
+    0.78031784, -0.03650610, 0.02916596, 0,
+    0.00054141, 0.86463033, 0.00063425, 0,
+    0, 0, 1, 0,
+    0, 0, 0, 1
+  );
+}

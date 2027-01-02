@@ -1,4 +1,5 @@
 'use client';
+import ExternalLink from "@/app/components/ExternalLink";
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Link from '@/app/LocaleLink';
@@ -25,6 +26,11 @@ export default function ImageBuilder() {
   async function disconnect() { setBusy(true); setError(''); try { await api('/session', { method: 'DELETE' }); setAccount(null); setFleets([]); setJob(null); setAcknowledged(false); setCancelling(false); } catch (e) { fail(e); } finally { setBusy(false); } }
   async function build(event: React.FormEvent) { event.preventDefault(); setBusy(true); setError(''); setCancelling(false); try { setJob(await api<PublicJob>('/jobs', { method: 'POST', body: JSON.stringify({ fleetId: Number(fleetId), deviceName, kioskUrl, acknowledged }) })); } catch (e) { fail(e); } finally { setBusy(false); } }
   async function cancel() { if (!job) return; setBusy(true); try { await api('/jobs/' + job.id, { method: 'DELETE' }); setCancelling(true); } catch (e) { fail(e); } finally { setBusy(false); } }
+  if (loaded && !available && !account) return <div className={styles.alternatives}>
+    <p role="status">{t("Die automatische balenaOS-Installation ist zurzeit nicht verfügbar.")}</p>
+    <Link className="text-link" href="/installation#usb">{t("Vom USB-Stick starten und Windows behalten")}</Link>
+    <Link className="text-link" href="/installation/balena/manuell">{t("balenaOS und Treiber selbst einrichten")}</Link>
+  </div>;
   return <div className={styles.builder}>
     <div className={styles.notice}><strong>{t('Für das Dell Latitude 7320 Detachable')}</strong><p>{t('Du brauchst später einen USB-Stick mit mindestens 16 GB. Beim Start des Installers wird die interne SSD automatisch gelöscht. Sichere alle Daten vorher und deaktiviere Secure Boot.')}</p></div>
     {error && <p role="alert" className={styles.error}>{t(errors[error] || errors.serviceError)}</p>}
@@ -36,7 +42,7 @@ export default function ImageBuilder() {
           <p className="section-label">{t('1 · Dein Konto')}</p><h2 id="builder-account">{t('Balena verbinden')}</h2>
           {account ? <><p>{t('Verbunden als')} <strong>{account.username}</strong></p><button className={styles.secondary} disabled={busy} onClick={disconnect}>{t(isRunning ? 'Konto trennen und Build abbrechen' : 'Konto trennen')}</button></> : <form onSubmit={connect}>
             <p>{t('Verwende deinen eigenen persönlichen Balena-API-Key. Es wird kein Balena-Konto von Hallo Inge verwendet.')}</p>
-            <a className="text-link" href="https://dashboard.balena-cloud.com/preferences" target="_blank" rel="noreferrer">{t('API-Key bei Balena erstellen ↗')}</a>
+            <ExternalLink className="text-link" href="https://dashboard.balena-cloud.com/preferences">{t('API-Key bei Balena erstellen')}</ExternalLink>
             <label htmlFor="balena-key">{t('Dein persönlicher API-Key')}</label><input id="balena-key" type="password" autoComplete="off" spellCheck={false} value={token} onChange={e => setToken(e.target.value)} required minLength={20} maxLength={512} disabled={!available || busy} />
             <p className={styles.hint}>{t('Der Key wird verschlüsselt für deine Sitzung gespeichert und beim Trennen des Kontos oder nach 24 Stunden gelöscht. Er wird nicht in das Image übernommen.')}</p>
             <button className={styles.primary} disabled={!available || busy}>{t(busy ? 'Verbindung wird geprüft …' : 'Mein Balena-Konto verbinden')}</button>
@@ -46,7 +52,7 @@ export default function ImageBuilder() {
           <p className="section-label">{t('2 · Dein Gerät')}</p><h2 id="builder-settings">{t('Image einrichten')}</h2>
           <form onSubmit={build}><fieldset disabled={!account || !available || busy || isRunning}>
             <label htmlFor="builder-fleet">{t('Deine Balena-Flotte')}</label><select id="builder-fleet" value={fleetId} onChange={e => setFleetId(e.target.value)} required><option value="">{t('Flotte auswählen')}</option>{fleets.map(f => <option key={f.id} value={f.id}>{f.slug}</option>)}</select>
-            <p className={styles.hint}>{t('Angezeigt werden deine Flotten für Generic x86_64 (GPT). Eine neue Flotte kannst du im Balena-Dashboard anlegen.')}{' '}<a className="text-link" href="https://dashboard.balena-cloud.com/" target="_blank" rel="noreferrer">{t('Balena-Dashboard ↗')}</a></p>
+            <p className={styles.hint}>{t('Angezeigt werden deine Flotten für Generic x86_64 (GPT). Eine neue Flotte kannst du im Balena-Dashboard anlegen.')}{' '}<ExternalLink className="text-link" href="https://dashboard.balena-cloud.com/">{t('Balena-Dashboard')}</ExternalLink></p>
             <label htmlFor="builder-name">{t('Gerätename')}</label><input id="builder-name" value={deviceName} onChange={e => setDeviceName(e.target.value)} maxLength={48} required />
             <label htmlFor="builder-url">{t('Adresse von Hallo Inge (HTTPS)')}</label><input id="builder-url" type="url" value={kioskUrl} onChange={e => setKioskUrl(e.target.value)} required maxLength={240} />
             <label className={styles.check}><input type="checkbox" checked={acknowledged} onChange={e => setAcknowledged(e.target.checked)} required /><span>{t('In meiner Flotte dürfen ein Entwurfs-Release von Hallo Inge und ein 30 Tage gültiger Provisionierungsschlüssel erstellt werden. Das Image installiert sich auf die interne SSD und löscht deren Inhalt.')}</span></label>

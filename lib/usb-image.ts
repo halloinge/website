@@ -11,11 +11,12 @@ export async function getUsbImage() {
 
   const path = resolve(directory, usbFilename);
   const file = await lstat(path).catch(() => null);
-  if (!file?.isFile() || !file.size) return null;
+  const legacy = process.env.HALLO_INGE_USB_SETUP === "legacy";
+  if (!file?.isFile() || !file.size || (legacy && file.size !== 2534912810)) return null;
   return {
     path,
     size: file.size,
     mtime: file.mtimeMs,
-    legacy: process.env.HALLO_INGE_USB_SETUP === "legacy",
+    legacy,
   };
 }

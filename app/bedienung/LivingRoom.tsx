@@ -80,9 +80,9 @@ function VoiceControl({ start }: { start: () => void }) {
   </>;
 }
 
-export default function LivingRoom() {
+export default function LivingRoom({ tvStart }: { tvStart: boolean }) {
   const { t } = useTranslation();
-  const [{ device, control, calling, dialSelected }, dispatch] = useReducer(updateRoom, initialRoom);
+  const [{ device, control, calling, dialSelected }, dispatch] = useReducer(updateRoom, tvStart ? initialRoom : { ...initialRoom, device: "tablet", control: "touch" });
   const tv = device === "tv";
   const start = () => dispatch({ type: "start", control });
   const end = () => dispatch({ type: "end" });

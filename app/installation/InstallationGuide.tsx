@@ -1,5 +1,5 @@
 "use client";
-import ChevronArrow from "@/app/components/ChevronArrow";
+import ExternalLink from "@/app/components/ExternalLink";
 import { Trans } from "react-i18next/TransWithoutContext";
 
 import { useTranslation } from "react-i18next";
@@ -41,7 +41,7 @@ export default function InstallationGuide({ platform }: { platform: "dokploy" | 
 YOLO_URL=${active.id === "dokploy" ? "http://yolo:8000" : "http://127.0.0.1:8000"}`}</code></pre><CopyButton value={`${runtime}\nYOLO_URL=${active.id === "dokploy" ? "http://yolo:8000" : "http://127.0.0.1:8000"}`} label={t("Vorlage kopieren")} /></div><p className="installation-caption"><Trans i18n={i18n} t={t} i18nKey="Die Beispielwerte ersetzen. Für KI-Funktionen zusätzlich <part0>OPENAI_API_KEY</part0> setzen." components={{ part0: <code /> }} /></p></li>
         <li><h3>{t("Deploy starten")}</h3><p><Trans i18n={i18n} t={t} i18nKey="In {{value0}} auf <part0>Deploy</part0> klicken. Sobald der Dienst bereit ist, die eigene Domain öffnen. Der Status ist unter <part1>/healthz</part1> erreichbar." components={{ part0: <strong />, part1: <code /> }} values={{ value0: t(active.label) }} /></p></li>
       </ol>
-      <div className="installation-actions"><a className="button button-dark" href="/installation/omat-docker-konfiguration.zip" download><DownloadSimpleIcon size={19} aria-hidden="true" />  {t("Docker-Konfiguration laden")}</a><a className="text-link" href={active.docs}>{t("Dokumentation von {{platform}}", { platform: active.label })} <ChevronArrow /></a></div>
+      <div className="installation-actions"><a className="button button-dark" href="/installation/omat-docker-konfiguration.zip" download><DownloadSimpleIcon size={19} aria-hidden="true" />  {t("Docker-Konfiguration laden")}</a><ExternalLink className="text-link" href={active.docs}>{t("Dokumentation von {{platform}}", { platform: active.label })}</ExternalLink></div>
     </div>
   </div>;
 }

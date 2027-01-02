@@ -1,0 +1,11 @@
+Hallo Inge
+
+Hallo Inge ist eine Open-Source-Software, die Tablets für ältere Menschen leichter bedienbar macht. Wer vor allem die Familie anrufen möchte, kann den Startbildschirm auf eine einzige große Taste reduzieren. Daneben lassen sich etwa ein Fotoalbum, ein Kalender oder das Lieblingsradio einrichten. Angehörige können über die App für Angehörige Kontakte pflegen, Fotos teilen und die Oberfläche aus der Ferne anpassen. Hallo Inge lässt sich auf eigener Infrastruktur betreiben.
+
+Website
+https://halloinge.com/de
+
+Pressekontakt
+Robert Gühne
+support@polyxo.de
+https://halloinge.com/de/presse

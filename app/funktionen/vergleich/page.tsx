@@ -16,7 +16,7 @@ export default async function Page() {
     <TopicPage
       parent={{ href: "/funktionen", title: "Apps & Funktionen" }}
       title="Senioren-Tablets <part0>im Vergleich</part0>"
-      intro="Einordnung von Hallo Inge, enna, Media4Care und emporiaTABLET nach Gerätekonzept, Betrieb und Funktionsumfang. Die Angaben sind eine Orientierung und kein unabhängiger Produkttest."
+      intro="Bei welchen Angeboten ist das Tablet dabei? Wer richtet es ein und was kostet der laufende Betrieb?"
     >
       <ComparisonSection />
     </TopicPage>

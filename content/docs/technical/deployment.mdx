@@ -5,7 +5,7 @@ description: Deployment targets and routing requirements.
 
 ## Select the deployment target
 
-**Hallo Inge Universal** is the standard installation. The tablet hosts the device app, companion app, Companion API and database. Remote access is optional. The [Self-hosted Relay guide](/docs/technical/relay) explains how to replace the default relay while keeping these services on the tablet.
+**Hallo Inge Universal** is the standard installation. The tablet hosts the device app, companion app, Companion API and database. Remote access is optional. The [Self-hosted Relay guide](/technical/relay) explains how to replace the default relay while keeping these services on the tablet.
 
 With the project sources and dependencies installed, generate the Universal Balena project from the repository root in a new directory.
 
@@ -32,17 +32,21 @@ Serve API, authentication, health, runtime-config and static routes before the S
 
 Use `GET /healthz` for the device server and `GET /health` for YOLO. Configure HTTPS for browser features that require a secure context.
 
+## Diagnose connection failures
+
+Check the configured `MEMO_API_URL` and whether the device server can reach the companion API. The [pairing bridge](/api/device-pairing) can return `502` for an unavailable upstream or `503` for a missing API URL. Test the upstream separately even if the device server returns a successful health check.
+
 ## Hardware capabilities
 
 Keep ARM64 support for Raspberry Pi images. Host NetworkManager access requires the applicable privileged service and host D-Bus access; hosted builds must leave Wi-Fi control disabled.
 
 The current Balena Electron shell loads `KIOSK_URL`. Confirm that URL points to your intended hosted device app before provisioning hardware.
 
-To hide the bottom-right **Menü** button on Balena, set `KIOSK_DEBUG_GUI=0` as a device/service variable for `next-pwa` and restart the kiosk. See [Balena kiosk menu](/docs/technical/configuration#balena-kiosk-menu) for defaults and offline Wi-Fi behavior.
+To hide the bottom-right **Menü** button on Balena, set `KIOSK_DEBUG_GUI=0` as a device/service variable for `next-pwa` and restart the kiosk. See [Balena kiosk menu](/technical/configuration#balena-kiosk-menu) for defaults and offline Wi-Fi behavior.
 
 ## Puck.js integration
 
-Puck support requires compatible versions of the companion web app, companion API, hosted device app and native Electron shell. The native Linux shell uses BlueZ through the host system D-Bus and requires `python3-dbus` and `python3-gi`; the kiosk image includes both. Bluetooth access happens on the device, even when configuration is performed remotely in the companion app. See the [Puck.js setup guide](/docs/guides/puck-medication).
+Puck support requires compatible versions of the companion web app, companion API, hosted device app and native Electron shell. The native Linux shell uses BlueZ through the host system D-Bus and requires `python3-dbus` and `python3-gi`; the kiosk image includes both. Bluetooth access happens on the device, even when configuration is performed remotely in the companion app. See the [Puck.js setup guide](https://halloinge.com/hilfe/puck-medication).
 
 When excluding a device from a rollout, pin it to its existing Balena release before changing fleet targets. This protects the native image. It does not freeze the web app loaded from a shared `KIOSK_URL`; preserving that too requires a separate versioned web deployment.
 

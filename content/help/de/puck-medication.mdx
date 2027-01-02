@@ -1,0 +1,90 @@
+---
+title: Puck.js mit der Medikamentenbox verbinden
+description: Verbinde den Sensor mit dem Tablet und teste, ob er Bewegungen der Box erkennt.
+---
+
+Ein Puck.js an einer Medikamentenbox kann die Beobachtung starten, wenn sich die Box bewegt. Die Bewegung allein bestätigt keine Einnahme. Entscheidend für die Auswertung bleiben die Kamera und gegebenenfalls das anschließende Gespräch.
+
+Die Companion App steuert Bluetooth auf dem gekoppelten Hallo-Inge-Gerät. Lege den Puck zum Verbinden in die Nähe des Tablets.
+
+## Vor dem Start [#before-you-start]
+
+- Für die Bewegungserkennung brauchst du einen **Puck.js v2 oder v2.1**. Beim ursprünglichen Puck.js kannst du die Taste nutzen. Mehr dazu steht in der [Gerätebeschreibung des Herstellers](https://www.espruino.com/Puck.js).
+- Das Hallo-Inge-Gerät muss Linux, Bluetooth und die aktuelle native Electron-Software unterstützen. Im Browser sowie unter Android, macOS und Windows steht diese Verbindung nicht zur Verfügung.
+- Kopple das Gerät in der Companion App mit der richtigen Person und lass es online.
+- Prüfe die Batterie und schließe andere Verbindungen zum Puck, auch die Espruino Web IDE.
+- Wenn du die Kamera verwenden möchtest, prüfe, ob sie verfügbar ist.
+
+## 1. Puck verbinden [#1-connect-the-puck]
+
+1. Wähle in der Companion App die Person und das passende Hallo-Inge-Gerät aus.
+2. Öffne **Bluetooth** und wähle **Geräte suchen**.
+3. Suche den Puck unter **In der Nähe** und tippe auf **Verbinden**. Das kann etwas dauern.
+4. Warte, bis unter **Meine Geräte** beim Puck **Verbunden** steht.
+5. Tippe unter **Einstellungen** auf **Blinken lassen**. So erkennst du den richtigen Puck an der blauen Leuchte.
+
+Du brauchst keine PIN. Das Tablet speichert die Verbindung und versucht nach einem Neustart oder einer Unterbrechung, den Sensor wieder zu verbinden.
+
+## 2. Sensor befestigen und einstellen [#2-attach-and-adjust-it]
+
+Befestige den Puck an dem Teil der Box, der sich beim Benutzen bewegt. Die Box muss sich leicht öffnen lassen. Lass die Taste erreichbar, wenn du sie nutzen möchtest. Teste den Sensor am üblichen Platz der Box.
+
+Öffne die **Einstellungen** des Pucks.
+
+| Einstellung | Funktion |
+| --- | --- |
+| **Bewegung** | Eine Bewegung kann die Beobachtung starten. Anfangs eingeschaltet. |
+| **Taste** | Ein Tastendruck kann die Beobachtung starten. Anfangs ausgeschaltet. |
+| **Empfindlichkeit** | Beginne mit **Mittel**. Wähle **Niedrig** bei Fehlalarmen oder **Hoch**, wenn der Puck normale Bewegungen übersieht. |
+| **Weitere Einstellungen → Signalpause** | Unterdrückt weitere Signale für 10 bis 600 Sekunden. Voreingestellt sind 60 Sekunden. |
+
+Tippe auf **Speichern**. Der Puck verbindet sich dabei erneut. Die Bewegungserkennung verbraucht mehr Batterie als die Taste allein.
+
+## 3. Bewegung testen [#3-test-without-recording-an-intake]
+
+1. Tippe in den Details des Pucks auf **60 Sekunden testen**.
+2. Warte, bis der Testmodus angezeigt wird. Bewege die Box so wie im Alltag.
+3. Prüfe, ob **Bewegung erkannt ✓** und die letzte Signalzeit erscheinen. Teste bei Bedarf auch die Taste.
+4. Warte vor dem nächsten Versuch die Signalpause ab. Sie gilt auch im Test.
+5. Passe bei Bedarf die Empfindlichkeit an, speichere und teste erneut.
+
+Während dieser Minute startet der Puck keine Beobachtung. Der Test endet automatisch. Er prüft nur das Sensorsignal. Die Kamera und den weiteren Ablauf prüfst du separat.
+
+## 4. Zeiten auswählen [#4-choose-the-intake-times]
+
+1. Öffne für dieselbe Person **Apps → Medikamenteneinnahme → Einnahmeerkennung**.
+2. Wähle als Auslöser **Puck.js**.
+3. Wähle den verbundenen Sensor aus. Fehlt er, prüfe die Verbindung unter **Bluetooth** am ausgewählten Gerät.
+4. Trage die täglichen Zeiten und die richtige Zeitzone ein, zum Beispiel `Europe/Berlin`.
+5. Prüfe die Einstellungen, aktiviere die Erkennung und speichere.
+
+Diese Zeiten steuern nur die Beobachtung. Sie sind kein Dosierungsplan. Du brauchst kein ANABOX-Konto. Die App übernimmt dabei keinen ANABOX-Medikamentenplan. Zu jeder gewählten Uhrzeit wartet sie für eine begrenzte Zeit auf ein neues Signal des zugeordneten Pucks. Überschneiden sich mehrere Zeitfenster, gilt das zuletzt begonnene.
+
+Die App richtet sich nach der gewählten Zeitzone. Eine bei der Zeitumstellung übersprungene Uhrzeit entfällt. Eine doppelte Uhrzeit im Herbst löst nur eine Beobachtung aus.
+
+## 5. Ablauf gemeinsam prüfen [#5-check-the-complete-workflow]
+
+Prüft nach Ende des Tests zusammen am Tablet, ob die Bewegung genau eine Beobachtung startet, die Kamera oder das Gespräch wie eingestellt funktioniert und das Ergebnis unter **Einnahmeerkennung** erscheint. Im Bericht und im Excel-Export steht als Auslöser **Puck.js** oder **Puck**.
+
+Außerhalb des Zeitfensters startet der Sensor keine Beobachtung. Offline-Signale werden nicht nachträglich verarbeitet. Ein schlafendes Tablet, fehlendes Internet oder eine getrennte Bluetooth-Verbindung können verhindern, dass die Beobachtung startet.
+
+## Weitere Bluetooth-Einstellungen [#other-bluetooth-controls-and-sensor-readings]
+
+**Meine Geräte** zeigt bekannte Geräte an, **In der Nähe** neu erkannte Geräte. Bei Lautsprechern wählst du die Audioausgabe. Beim Puck siehst du die Batterie und unter **Einstellungen → Sensorwerte & Geräteinfo** Temperatur, relative Helligkeit und den Zeitpunkt der letzten Messung. Diese Messwerte lösen keine Beobachtung aus.
+
+- **Trennen** beendet die automatische Verbindung. Tippe zum erneuten Koppeln auf **Verbinden**.
+- **Gerät entfernen** löscht die Verbindung und die Puck-Einstellungen. Falls der Puck als Auslöser eingestellt war, wähle einen Ersatz oder schalte die Erkennung über den Puck aus.
+
+## Probleme lösen [#troubleshooting]
+
+| Problem | Was du prüfen kannst |
+| --- | --- |
+| Der Puck erscheint nicht. | Prüfe die Batterie, gehe näher ans Tablet, schließe andere Verbindungen und suche erneut. |
+| Bluetooth fehlt. | Prüfe, ob das Tablet online ist und die unterstützte Linux-Software verwendet. Ein Update der Companion App allein reicht nicht aus. |
+| Der Bewegungssensor fehlt. | Nutze beim ursprünglichen Puck die Taste. Prüfe bei v2 und v2.1, ob ein anderes Programm die Sensoren verwendet. |
+| Trotz Verbindung kommt kein Signal. | Prüfe den Auslöser, die gespeicherten Einstellungen und die Signalpause. Teste die Empfindlichkeit am Standort der Box. |
+| Ein Signal kommt an, aber nichts startet. | Prüfe den Testmodus, die ausgewählte Person, den Puck, die Erkennung, die Zeitzone und das Zeitfenster. Eine laufende Beobachtung kann nicht erneut starten. |
+| Die Box löst häufig versehentlich aus. | Senke die Empfindlichkeit, verlängere die Signalpause und prüfe die Befestigung im Testmodus. |
+| Der Puck war außer Reichweite. | Bringe ihn zum Tablet. Das Gerät versucht regelmäßig, ihn wieder zu verbinden. Nach **Trennen** musst du **Verbinden** wählen. |
+
+Beim Verbinden lädt Hallo Inge ein kleines Programm in den temporären Speicher des Pucks. Firmware und gespeicherte Programme bleiben erhalten. Ein bereits laufendes Programm kann stören, wenn es dieselben Sensoren oder Bluetooth verwendet.

@@ -14,7 +14,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = language;
   }, [language]);
 
-  if (path === "/docs" || path.startsWith("/docs/")) return children;
+  if (path === "/demo") return <I18nProvider key={language} language={language}>{children}</I18nProvider>;
   return (
     <I18nProvider key={language} language={language}>
       <SiteHeader path={path} />

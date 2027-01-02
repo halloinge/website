@@ -1,0 +1,44 @@
+.demo {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #102449;
+  color: white;
+}
+.demo header {
+  display: flex;
+  align-items: center;
+  padding: 10px clamp(12px, 2vw, 32px);
+  gap: 16px;
+}
+.demo h1, .demo p { color: inherit; margin: 0; letter-spacing: normal; }
+.demo h1 { font-size: 19px; line-height: 1.2; white-space: nowrap; }
+.demo p { flex: 1; font-size: 14px; line-height: 1.35; color: #e0eaff; }
+.demo header a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  color: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  text-decoration: none;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  padding: 0 12px;
+  background: #ffffff19;
+}
+.demo header a:hover, .demo header a:focus-visible { background: #ffffff38; }
+.demo iframe { border: 0; width: 100%; min-height: 0; flex: 1; background: #f4f8fc; }
+@media (max-width: 860px) {
+  .demo header { display: grid; grid-template-columns: 1fr auto auto; gap: 3px 8px; }
+  .demo header a { grid-row: 1 / 3; padding: 0; }
+  .demo header a:first-of-type { grid-column: 2; }
+  .demo header a:last-of-type { grid-column: 3; }
+  .demo header a span { display: none; }
+  .demo h1 { font-size: 16px; }
+  .demo p { font-size: 12px; }
+}

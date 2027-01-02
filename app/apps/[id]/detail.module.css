@@ -57,20 +57,91 @@
 }
 .preview {
   display: grid;
-  grid-template-columns: 1fr 26%;
-  align-items: center;
-  gap: 3%;
+  grid-template-columns: minmax(0, 1fr) 26%;
+  column-gap: 3%;
+  padding: clamp(18px, 2.4vw, 36px);
+  padding-bottom: 12px;
 }
-.preview img {
+.preview figcaption {
+  grid-column: 1 / -1;
+  margin: 6px 0 4px;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+.preview button {
+  cursor: pointer;
+  border-radius: 12px;
+}
+.preview > button {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  min-width: 0;
+  gap: 12px;
+  cursor: zoom-in;
+}
+.preview > button > img {
   width: 100%;
+  height: auto;
   border-radius: 5% / 8%;
   border: clamp(4px, .55vw, 9px) solid #15171c;
   box-shadow: 0 9px 18px #14264b28;
 }
-.preview img + img {
+.preview > button:nth-child(2) > img {
   border-width: clamp(3px, .32vw, 5px);
   border-radius: 13% / 6%;
 }
+.zoomLabel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  font-size: 15px;
+  font-weight: 580;
+  color: var(--accent);
+}
+.preview > button:is(:hover, :focus-visible) .zoomLabel {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lightbox {
+  margin: auto;
+  width: fit-content;
+  max-width: 96vw;
+  max-height: 96dvh;
+  background: transparent;
+  color: white;
+}
+.lightbox::backdrop { background: rgb(6 15 33 / 92%); }
+.lightbox > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  font-size: 16px;
+}
+.lightbox button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  background: white;
+  color: var(--ink);
+  border-radius: 50%;
+}
+.lightbox img {
+  max-width: 96vw;
+  max-height: calc(96dvh - 76px);
+  margin: auto;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+}
+body:has(.lightbox[open]) { overflow: hidden; }
 .setup:last-child:nth-child(3) {
   grid-column: 1 / -1;
   background: transparent;
@@ -96,5 +167,8 @@
 @media (max-width: 550px) {
   .layout header { align-items: start; flex-direction: column; gap: 14px; --size: 74px; }
   .layout { margin-top: 16px; }
-  .preview { padding: 18px; }
+  .preview { padding: 16px 14px 8px; }
+  .zoomLabel { font-size: 14px; gap: 3px; }
 }
+
+.actions { display: flex; flex-wrap: wrap; column-gap: 24px; }

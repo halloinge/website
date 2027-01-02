@@ -3,29 +3,11 @@ title: Self-hosted Relay
 description: Connect a phone through your own server. The app, API and data stay on the tablet.
 ---
 
-For most families, the [standard setup](/installation#companion) is all you need. Hallo Inge provides the relay that connects your phone to the tablet. You can use the tablet without a phone or internet connection.
-
-If someone gave you a relay address and a code, start below. If you run the server yourself, [set up the server first](#set-up-the-server).
-
-## Connect the tablet
-
-1. Connect the tablet to Wi-Fi. Open **Einstellungen → Fernzugriff**.
-2. Tap **Fernzugriff einrichten** or, if already connected, **Fernzugriff ändern**.
-3. Choose **Eigenes Relay**. Enter the address you received, for example `relay.example.org`, without `https://` or a path.
-4. Enter the one-time code or scan the activation sticker. Check the address and tap **Fernzugriff aktivieren**. The first connection can take a few minutes.
-
-## Connect your phone
-
-1. On the tablet, tap **Handy verbinden** if you don’t see a QR code.
-2. Scan the **tablet screen** with your phone camera. The scanner at [web.halloinge.com](https://web.halloinge.com/) only works with the standard Hallo Inge relay.
-3. Compare the six digits on both screens. If they match, approve on the tablet. Sign in or create your account on the phone.
-4. Bookmark the page after signing in. Test it using mobile data with the tablet still online.
-
-Your profile stays on the tablet. If you change relays, scan the new QR code and update your bookmark.
+Run the relay on a public server to route remote connections to Hallo Inge Universal. The tablet establishes the outbound tunnel and terminates HTTPS. The companion app, API and database stay on the tablet.
 
 ## Set up the server
 
-Only the server operator needs these steps. You need access to the Hallo Inge project files, a domain, and a server with Docker and Docker Compose v2. The tablet needs Hallo Inge Universal with the **Eigenes Relay** option.
+You need access to the Hallo Inge project files, a domain, and a server with Docker and Docker Compose v2. The tablet needs Hallo Inge Universal with the **Eigenes Relay** option.
 
 ### Point your domain at the server
 
@@ -62,7 +44,7 @@ Once both `relay` and `issuer` are running, create a code for one tablet.
 docker compose exec -T relay python enrollment.py invite --hours 168
 ```
 
-The code is valid for seven days and works once. Share it privately along with the relay address. Then [connect the tablet](#connect-the-tablet).
+The code is valid for seven days and works once. Share it privately along with the relay address. Send the user the [tablet and phone setup instructions](https://halloinge.com/hilfe/getting-started#connect-the-tablet).
 
 ### How it works
 

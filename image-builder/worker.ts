@@ -1,12 +1,13 @@
 import * as fs from 'node:fs/promises';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { promisify } from 'node:util';
+import { execFile, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { active, allJobs, atomic, decrypt, initialize, location, settings } from '../lib/image-builder/core.ts';
 import { inspectImages } from '../lib/image-builder/docker.ts';
 import { client, fleets, identity, verifyReleaseImage } from '../lib/image-builder/balena.ts';
-import { loadPrebuilt, assembleDownload, cloneTemplate } from '../lib/image-builder/prebuilt.ts';
+import { loadPrebuilt, assembleDownload, cloneTemplate, restoreTemplate, verifyChunks } from '../lib/image-builder/prebuilt.ts';
 import type { Prebuilt } from '../lib/image-builder/prebuilt.ts';
 import type { Job, Phase } from '../lib/image-builder/types.ts';
 
@@ -14,6 +15,11 @@ const { root } = settings();
 const assets = process.env.IMAGE_BUILDER_ASSETS_DIR || '';
 const prebuiltDir = process.env.IMAGE_BUILDER_PREBUILT_DIR || '';
 let prebuilt: Prebuilt;
+let chunksOnly = false;
+async function hasSpace() {
+  const space = await fs.statfs(root);
+  return space.bavail * space.bsize >= 3 * 1024 ** 3 + (chunksOnly ? prebuilt.bytes : 0);
+}
 const cli = process.env.IMAGE_BUILDER_BALENA_CLI || 'balena';
 const toolImage = process.env.IMAGE_BUILDER_TOOLS_IMAGE || 'omat-image-tools:builder-v2';
 let stopping = false;
@@ -22,7 +28,11 @@ process.on('SIGTERM', () => { stopping = true; });
 process.on('SIGINT', () => { stopping = true; });
 
 async function preflight() {
-  prebuilt = await loadPrebuilt(prebuiltDir, process.env.IMAGE_BUILDER_PREBUILT_SHA256 || '', process.env.IMAGE_BUILDER_ASSET_MANIFEST_SHA256 || '');
+  chunksOnly = await fs.lstat(path.join(prebuiltDir, 'installer.img')).then(
+    stat => { if (!stat.isFile()) throw Error('Invalid template'); return false; },
+    error => { if (error.code !== 'ENOENT') throw error; return true; },
+  );
+  prebuilt = await (chunksOnly ? verifyChunks : loadPrebuilt)(prebuiltDir, process.env.IMAGE_BUILDER_PREBUILT_SHA256 || '', process.env.IMAGE_BUILDER_ASSET_MANIFEST_SHA256 || '');
   const manifestRaw = await fs.readFile(path.join(assets, 'manifest.json'));
   if (createHash('sha256').update(manifestRaw).digest('hex') !== prebuilt.assetDigest) throw Error('Assets changed');
   const manifest = JSON.parse(manifestRaw.toString());
@@ -32,13 +42,17 @@ async function preflight() {
     if (!(await fs.lstat(file)).isFile() || createHash('sha256').update(await fs.readFile(file)).digest('hex') !== expected) throw Error('Assets changed');
   }
   if (manifest.kernel !== prebuilt.kernel) throw Error('Asset kernel mismatch');
-  for (const [command, args] of [[cli, ['--version']], ['docker', ['info', '--format', '{{.ServerVersion}}']], ['docker', ['image', 'inspect', toolImage]], ['docker', ['image', 'inspect', prebuilt.imageTag]]] as [string, string[]][]) {
+  for (const [command, args] of [[cli, ['--version']], ['docker', ['info', '--format', '{{.ServerVersion}}']]] as [string, string[]][]) {
     await new Promise<void>((resolve, reject) => {
       const child = spawn(command, args, { stdio: 'ignore', timeout: 15_000 });
       child.on('error', () => reject(Error('Worker dependency unavailable')));
       child.on('close', code => code === 0 ? resolve() : reject(Error('Worker dependency unavailable')));
     });
   }
+  await inspectImages(
+    async args => (await promisify(execFile)('docker', args, { timeout: 15_000 })).stdout,
+    [{ tag: prebuilt.imageTag, id: prebuilt.imageId }, { tag: toolImage }],
+  );
 }
 async function cancelled(job: Job) { return stopping || Date.now() > job.createdAt + 90 * 60_000 || await fs.access(path.join(location('jobs', job.id), 'cancel')).then(() => true, () => false); }
 async function phase(job: Job, phase: Phase) { if (active(phase) && await cancelled(job)) throw Error('cancelled'); const now = Date.now(); job.timings = { ...job.timings, [job.phase]: (job.timings?.[job.phase] || 0) + now - job.updatedAt }; job.phase = phase; job.updatedAt = now; delete job.progress; await atomic(path.join(location('jobs', job.id), 'job.json'), job); console.log(`${job.id.slice(0, 8)} ${phase}`); }
@@ -78,7 +92,7 @@ async function build(job: Job) {
   const env: NodeJS.ProcessEnv = { NODE_ENV: process.env.NODE_ENV || 'production', PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: process.env.TMPDIR, LANG: 'C.UTF-8', BALENARC_DATA_DIRECTORY: authDir, BALENARC_BALENA_URL: 'balena-cloud.com', BALENARC_API_URL: 'https://api.balena-cloud.com/', BALENARC_NO_SENTRY: '1', CI: '1', DOCKER_HOST: process.env.DOCKER_HOST, DOCKER_CONFIG: process.env.DOCKER_CONFIG, DOCKER_CONTEXT: process.env.DOCKER_CONTEXT };
   try {
     await phase(job, 'validating');
-    const space = await fs.statfs(root); if (Number(space.bavail) * Number(space.bsize) < 3 * 1024 ** 3) throw Error('diskSpace');
+    if (!await hasSpace()) throw Error('diskSpace');
     const { token } = decrypt<{ token: string }>(await fs.readFile(path.join(dir, 'credential'), 'utf8'));
     const [account, accessibleFleets] = await Promise.all([identity(token), fleets(token)]);
     if (account.userId !== job.userId || !accessibleFleets.some(f => f.id === job.fleet.id && f.slug === job.fleet.slug)) throw Error('fleetAccess');
@@ -122,7 +136,12 @@ async function build(job: Job) {
     await fs.writeFile(path.join(work, 'target-state.json'), JSON.stringify(state), { mode: 0o600 });
     await fs.writeFile(path.join(work, 'job-spec.json'), JSON.stringify({ fleetId: job.fleet.id, releaseId: job.releaseId, releaseCommit: job.releaseCommit, kioskUrl: job.input.kioskUrl }), { mode: 0o600 });
     const image = path.join(work, 'installer.img');
-    await cloneTemplate(path.join(prebuiltDir, 'installer.img'), image); await fs.chmod(image, 0o600);
+    if (chunksOnly) {
+      await restoreTemplate(prebuiltDir, process.env.IMAGE_BUILDER_PREBUILT_SHA256 || '', prebuilt.assetDigest, work);
+    } else {
+      await cloneTemplate(path.join(prebuiltDir, 'installer.img'), image);
+    }
+    await fs.chmod(image, 0o600);
     const remaining = await fs.statfs(root); if (Number(remaining.bavail) * Number(remaining.bsize) < 3 * 1024 ** 3) throw Error('diskSpace');
     await phase(job, 'hardware');
     await run(job, 'docker', ['run', '--rm', '--name', `omat-image-${job.id}`, '--privileged', '--network', 'none', '--read-only', '--tmpfs', '/tmp', '--tmpfs', '/mnt', '--mount', `type=bind,src=${work},dst=/work`, '--mount', `type=bind,src=${assets},dst=/assets,readonly`, '--mount', `type=bind,src=${prebuiltDir},dst=/template,readonly`, '--entrypoint', 'bash', toolImage, '/opt/omat/personalize.sh'], env);
@@ -158,6 +177,13 @@ async function build(job: Job) {
   } finally { await cleanContainers(dir, job.id); await fs.rm(path.join(dir, 'credential'), { force: true }); await fs.rm(work, { recursive: true, force: true }); await fs.rm(path.join(dir, 'download.partial'), { force: true }); }
 }
 
+// A release check must never pick up queued customer jobs.
+if (process.argv.includes('--check')) {
+  await preflight();
+  console.log('Image builder preflight passed.');
+  process.exit(0);
+}
+
 await initialize();
 // Single worker per private data directory; never silently take over a live worker.
 const lock = path.join(root, 'worker.lock');
@@ -166,7 +192,7 @@ if (previous) { const pid = Number(previous); let alive = false; try { if (pid !
 await fs.writeFile(lock, String(process.pid), { flag: 'wx', mode: 0o600 });
 let assetReady = false;
 try { await preflight(); assetReady = true; } catch { console.error('Worker is unavailable: verify the prebuilt template, assets, Balena CLI, Docker and the tools image; then restart.'); }
-const heartbeat = async () => atomic(path.join(root, 'worker.json'), { at: Date.now(), ready: assetReady && !stopping });
+const heartbeat = async () => atomic(path.join(root, 'worker.json'), { at: Date.now(), ready: assetReady && !stopping && await hasSpace() });
 await heartbeat(); const timer = setInterval(() => { void heartbeat(); }, 10_000);
 try {
   for (const j of await allJobs()) if (active(j.phase) && j.phase !== 'queued') { await cleanContainers(location('jobs', j.id), j.id); j.error = 'workerRestarted'; await phase(j, 'failed'); await fs.rm(path.join(location('jobs', j.id), 'credential'), { force: true }); await fs.rm(path.join(location('jobs', j.id), 'work'), { recursive: true, force: true }); }

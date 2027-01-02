@@ -1,0 +1,37 @@
+.legal {
+  width: var(--content-width);
+  margin: auto;
+  padding-block: clamp(42px, 5vw, 72px) clamp(68px, 8vw, 120px);
+  font-size: clamp(17px, 1.35vw, 19px);
+  letter-spacing: -.012em;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.legal h1 { font-size: min(8.7vw, var(--type-display)); line-height: 1.06; letter-spacing: -.06em; font-weight: 700; }
+.legal h2 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.16; letter-spacing: -.04em; font-weight: 670; text-wrap: balance; margin-bottom: 16px; }
+.legal p { max-width: 67ch; text-wrap: pretty; }
+.legal p + p { margin-top: 14px; }
+.legal a { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
+.legal a:hover { color: var(--accent-hover); }
+.legal address a { font-size: inherit; }
+.legal nav { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 20px; font-size: 16px; font-weight: 560; }
+.columns, .policy {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(32px, 5vw, 80px);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(32px, 4vw, 60px);
+  margin-top: clamp(32px, 4vw, 60px);
+}
+.intro { font-size: clamp(18px, 1.6vw, 22px); margin-top: 20px; }
+.policy { grid-template-columns: minmax(265px, 1fr) 2.1fr; }
+.policy aside { padding: clamp(22px, 2.5vw, 36px); border-radius: 16px; background: var(--soft); }
+.policy aside h2 { font-size: 23px; }
+.policy aside address { font-size: 17px; }
+.policy section + section { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 32px; }
+.policy .objection { border-radius: 16px; padding: 26px; background: var(--mist); border: none; }
+@media (max-width: 800px) {
+  .columns, .policy { grid-template-columns: 1fr; }
+  .legal h1 { font-size: min(8.5vw, 52px); }
+}

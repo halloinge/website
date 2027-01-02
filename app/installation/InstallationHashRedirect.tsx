@@ -14,8 +14,9 @@ export default function InstallationHashRedirect() {
         return;
       }
       const section = document.getElementById(hash.slice(1));
-      if (section instanceof HTMLDetailsElement) {
-        section.open = true;
+      const details = section?.closest("details");
+      if (details && section) {
+        details.open = true;
         section.scrollIntoView();
       }
     };

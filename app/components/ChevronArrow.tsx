@@ -1,9 +1,12 @@
+import { localizedHref, opensInNewTab } from "@/lib/i18n-routing";
+import { ExternalLinkIcon } from "./ExternalLink";
 import styles from "./ChevronArrow.module.css";
 
-type ChevronArrowProps = { variant?: "button" | "text" };
+type ChevronArrowProps = { variant?: "button" | "text"; href?: string };
 
 /** The enclosing link or button triggers the animation, even on a whole card. */
-export default function ChevronArrow({ variant = "text" }: ChevronArrowProps) {
+export default function ChevronArrow({ variant = "text", href }: ChevronArrowProps) {
+  if (href && opensInNewTab(localizedHref(href, "en"))) return <ExternalLinkIcon />;
   return (
     <svg
       className={styles.arrow}

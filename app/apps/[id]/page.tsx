@@ -1,11 +1,12 @@
-import Image from "next/image";
+import ExternalLink from "@/app/components/ExternalLink";
 import { notFound } from "next/navigation";
 import { ArrowLeftIcon } from "@phosphor-icons/react/ssr";
 import { getTranslation, pageMetadata } from "@/lib/i18n-server";
 import Link from "../../LocaleLink";
 import { RelatedLinks } from "../../TopicPage";
 import ChevronArrow from "../../components/ChevronArrow";
-import { showcaseById } from "../../showcaseApps";
+import { getAppPreview } from "../previews";
+import Screenshots from "./Screenshots";
 import AppIcon from "../AppIcon";
 import { apps, categories, sources } from "../catalog";
 import Demo from "./Demo";
@@ -24,17 +25,23 @@ export async function generateMetadata({ params }: Props) {
   return pageMetadata({ title: app.name, description: app.summary });
 }
 
-export default async function Page({ params }: Props) {
+export default async function Page({ params, searchParams }: Props & {
+  searchParams: Promise<{ q?: string; category?: string }>;
+}) {
+  const { q, category } = await searchParams;
+  const selection = new URLSearchParams();
+  if (typeof q === "string" && q.trim()) selection.set("q", q.slice(0, 100));
+  if (typeof category === "string" && (category === "extras" || Object.hasOwn(categories, category))) selection.set("category", category);
   const app = await findApp(params);
-  const { t } = await getTranslation();
-  const preview = app.preview && showcaseById[app.preview];
+  const { t, language } = await getTranslation();
+  const preview = getAppPreview(app.id, language);
   const related = apps.filter(item => item.id !== app.id && item.category === app.category).slice(0, 3);
   const github = app.source === "github";
 
   return (
     <main id="main-content" className={styles.page}>
-      <Link className={site.textLink} href="/apps">
-        <ArrowLeftIcon aria-hidden="true" size={20} /> {t("App-Store")}
+      <Link className={site.textLink} href={selection.size ? `/apps?${selection}#app-${app.id}` : "/apps"}>
+        <ArrowLeftIcon aria-hidden="true" size={20} /> {t("Anwendungen")}
       </Link>
       <article className={styles.layout}>
         <div>
@@ -53,35 +60,35 @@ export default async function Page({ params }: Props) {
           <Link className={site.textLink} href="/roadmap">{t("Stand der Entwicklung")} <ChevronArrow /></Link>
         </div>
 
-        {preview && (
-          <figure className={styles.preview}>
-            <Image src={preview.tabletImage} alt={t(preview.tabletAlt)} width={1440} height={900} unoptimized />
-            <Image src={preview.companionImage} alt={t(preview.companionAlt)} width={430} height={932} unoptimized />
-          </figure>
-        )}
+        <Screenshots
+          name={t(app.name)}
+          tablet={{ src: preview.tabletImage, alt: t(preview.tabletAlt), width: 1440, height: preview.tabletHeight }}
+          phone={{ src: preview.companionImage, alt: t(preview.companionAlt, { name: t(app.name) }), width: 430, height: 932 }}
+        />
         {app.source && <Demo id={app.id} />}
         <section className={styles.setup}>
           <h2>{t(app.source ? "In der Companion App installieren" : "Im Hauptmenü anzeigen")}</h2>
           {app.source ? (
             <ol>
-              <li>{t("Wähle als Gruppenadmin die Person in der Companion App aus und öffne „Apps → App-Store“.")}</li>
+              <li>{t("Wähle als Gruppenadmin in der App für Angehörige unter „Tablet“ das Profil aus und tippe auf „Hinzufügen“.")}</li>
               {github ? (
                 <li>
-                  {t("Wähle „Aus GitHub installieren“ und prüfe das Release von")}{" "}
-                  <a href="https://github.com/Utzel-Butzel/omat-wasserglaeser">Utzel-Butzel/omat-wasserglaeser</a>.{" "}
+                  {t("Öffne „Erweitert · App-Pakete importieren“, wähle „Aus GitHub installieren“ und prüfe das Release von")}{" "}
+                  <ExternalLink href="https://github.com/Utzel-Butzel/omat-wasserglaeser">Utzel-Butzel/omat-wasserglaeser</ExternalLink>.{" "}
                   {t("Vergleiche den Fingerabdruck über einen unabhängigen Kanal mit dem des Herausgebers.")}
                 </li>
               ) : (
-                <li>{t("Wähle im Katalog bei „{{name}}“ die Option „Installieren“.", { name: app.name })}</li>
+                <li>{t("Wähle im Katalog bei „{{name}}“ die Option „Installieren“.", { name: t(app.name) })}</li>
               )}
               <li>{t("Prüfe Herkunft und Rechte, wähle die gekoppelten Geräte aus und bestätige die Installation.")}</li>
             </ol>
           ) : (
-            <p>{t("Wähle in der Companion App die Person aus. Öffne „Apps → Hauptmenü“, blende „{{name}}“ ein und speichere die Reihenfolge.", { name: t(app.name) })}</p>
+            <p>{t("Wähle in der App für Angehörige unter „Tablet“ das Profil aus. Tippe auf „Hinzufügen“, suche nach „{{name}}“ und füge die App hinzu. Unter „Hauptmenü“ kannst du sie verschieben.", { name: t(app.name) })}</p>
           )}
-          <Link className={site.textLink} href="/installation#companion">
-            {t("Companion App einrichten")} <ChevronArrow />
-          </Link>
+          <div className={styles.actions}>
+            <ExternalLink className={site.textLink} href="https://web.halloinge.com/">{t("App für Angehörige öffnen")}</ExternalLink>
+            <Link className={site.textLink} href="/installation#companion">{t("Handy verbinden")} <ChevronArrow /></Link>
+          </div>
         </section>
       </article>
       <h2>{t("Weitere Apps in dieser Kategorie")}</h2>

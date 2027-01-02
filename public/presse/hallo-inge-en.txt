@@ -1,0 +1,11 @@
+Hallo Inge
+
+Hallo Inge is open-source software that makes tablets easier for older people to use. For someone who mainly wants to call family, the home screen can be as simple as one large button. Other options include a photo album, a calendar and a favourite radio station. Family members can use the companion app to manage contacts, share photos and adjust the interface remotely. Hallo Inge can be self-hosted.
+
+Website
+https://halloinge.com
+
+Press contact
+Robert Gühne
+support@polyxo.de
+https://halloinge.com/presse

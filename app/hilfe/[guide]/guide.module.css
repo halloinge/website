@@ -1,0 +1,45 @@
+.guide {
+  display: grid;
+  grid-template-columns: minmax(210px, 26%) minmax(0, 740px);
+  align-items: start;
+  gap: 7%;
+  padding-bottom: 80px;
+}
+
+.guide nav {
+  position: sticky;
+  top: 24px;
+  display: grid;
+  gap: 12px;
+  padding: clamp(18px, 2vw, 32px);
+  border-radius: 16px;
+  background: var(--soft);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.guide a { color: var(--accent); text-underline-offset: 4px; }
+.guide nav a:hover, .guide article a { text-decoration: underline; }
+.guide article { font-size: 18px; line-height: 1.65; }
+.guide article h2 { font-size: clamp(26px, 2.4vw, 33px); margin: 42px 0 16px; }
+.guide article h2:first-child { margin-top: 0; }
+.guide article h3 { font-size: 22px; margin: 28px 0 12px; }
+.guide :is(p, ol, ul, .table) { margin: 0 0 18px; }
+.guide ol { list-style: decimal; }
+.guide ul { list-style: disc; }
+.guide :is(ol, ul) { padding-left: 1.5em; }
+.guide li { margin: 8px 0; padding-left: 5px; }
+.guide li::marker { color: var(--accent); font-weight: 650; }
+.table { overflow: auto; }
+.table table { width: 100%; text-align: left; font-size: 16px; }
+.table :is(th, td) { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table th { background: var(--soft); }
+.table td:first-child { width: 33%; }
+.back { display: inline-block; margin-top: 24px; font-weight: 600; }
+
+@media (max-width: 760px) {
+  .guide { grid-template-columns: 1fr; gap: 32px; padding-bottom: 48px; }
+  .guide nav { position: static; }
+  .guide article { font-size: 17px; }
+  .table :is(th, td) { padding: 8px; }
+}

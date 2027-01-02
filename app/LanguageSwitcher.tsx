@@ -14,12 +14,12 @@ function subscribe(callback: () => void) {
 }
 const currentUrl = () => window.location.pathname + window.location.search + window.location.hash;
 
-export default function LanguageSwitcher({ onNavigate }: { onNavigate: () => void }) {
+export default function LanguageSwitcher({ onNavigate, compact }: { onNavigate: () => void; compact?: boolean }) {
   const pathname = usePathname();
   const { t, i18n } = useTranslation();
   const url = useSyncExternalStore(subscribe, currentUrl, () => pathname);
-  return <div className="language-switch" role="group" aria-label={t('Sprache wählen')}>
-    {(['de', 'en'] as const).map(language => (
+  return <div className={compact ? "language-shortcut" : "language-switch"} role="group" aria-label={t('Sprache wählen')}>
+    {(['de', 'en'] as const).filter(language => !compact || language !== i18n.language).map(language => (
       <a key={language} href={localizedHref(url, language)} lang={language} hrefLang={language}
         aria-label={language === 'de' ? 'Deutsch' : 'English'}
         aria-current={i18n.language === language ? 'page' : undefined}

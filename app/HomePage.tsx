@@ -12,9 +12,9 @@ export default function HomePage() {
       <HomeCompanion />
       <NextStep
         id="geraete"
-        title="Schon ein Tablet zu Hause?"
-        href="/geraete"
-        action="Passende Geräte finden"
+        title="Was kann Hallo Inge?"
+        href="/funktionen"
+        action="Alle Funktionen ansehen"
       />
     </main>
   );

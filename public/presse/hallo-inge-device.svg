@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Hallo Inge – Geräte-App</title>
+  <defs>
+    <linearGradient id="device" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="538" y2="481">
+      <stop offset="0" stop-color="#00576b"/>
+      <stop offset=".20" stop-color="#005d6b"/>
+      <stop offset=".32" stop-color="#006369"/>
+      <stop offset=".50" stop-color="#006e64"/>
+      <stop offset=".68" stop-color="#00795c"/>
+      <stop offset=".82" stop-color="#008054"/>
+      <stop offset=".94" stop-color="#008450"/>
+      <stop offset="1" stop-color="#00854f"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#device)" d="M0 0h512v512H0z"/>
+  <g fill="none" stroke="#ffffff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M95 185C139 130 195 116 180 179L120 371"/>
+    <path d="M94 284Q155 245 261 234"/>
+    <path d="M304 129C272 212 211 366 263 361C294 358 338 291 361 242C322 345 348 386 426 292"/>
+  </g>
+  <circle cx="384" cy="163" r="29" fill="#ffffff"/>
+</svg>

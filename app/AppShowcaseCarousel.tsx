@@ -1,6 +1,8 @@
 "use client";
 import { useTranslation } from "react-i18next";
 import Image from "next/image";
+import DeviceFrame from "./components/DeviceFrame";
+import { screenshotPath } from "@/app/screenshots";
 import { useRef, useState } from "react";
 import { showcaseApps, type ShowcaseApp } from "./showcaseApps";
 
@@ -22,7 +24,7 @@ function Arrow({ direction }: { direction: "left" | "right" }) {
 export default function AppShowcaseCarousel({ appIds, compactTitles = false }: { appIds?: string[]; compactTitles?: boolean } = {}) {
   const selectedApps = appIds?.flatMap(id => showcaseApps.filter(app => app.id === id));
   const apps = selectedApps?.length ? selectedApps : showcaseApps;
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [screens, setScreens] = useState([{ index: 0, revision: 0 }]);
   const currentScreen = screens[screens.length - 1];
   const activeIndex = currentScreen.index;
@@ -41,7 +43,7 @@ export default function AppShowcaseCarousel({ appIds, compactTitles = false }: {
     const app = apps[next];
     await Promise.allSettled([app.tabletImage, app.companionImage].map(src => {
       const image = new window.Image();
-      image.src = src;
+      image.src = screenshotPath(src, i18n.language);
       return image.decode();
     }));
     if (requestedIndex.current !== next) return;
@@ -74,7 +76,7 @@ export default function AppShowcaseCarousel({ appIds, compactTitles = false }: {
           setScreens(layers => layers.filter(layer => layer.revision >= revision));
         } : undefined}
         sizes={device === "tablet" ? tabletSizes : "(max-width: 720px) 48vw, 220px"}
-        src={apps[index][`${device}Image`]}
+        src={screenshotPath(apps[index][`${device}Image`], i18n.language)}
         unoptimized
       />
     ));
@@ -141,12 +143,9 @@ export default function AppShowcaseCarousel({ appIds, compactTitles = false }: {
               <strong>{t("Bei deiner Oma")}</strong>
             </div>
             <figure className="showcase-tablet">
-              <Image className="showcase-tablet-frame" src="/devices/omat-tablet-nah.webp"
-                alt="" width={1412} height={901}
-                sizes={tabletSizes} />
-              <div className="showcase-tablet-screen">
+              <DeviceFrame device="tablet" sizes={tabletSizes}>
                 {screenImages("tablet")}
-              </div>
+              </DeviceFrame>
               <figcaption>{t("Tablet mit Hallo Inge")}</figcaption>
             </figure>
           </div>
@@ -165,17 +164,9 @@ export default function AppShowcaseCarousel({ appIds, compactTitles = false }: {
               <strong>{t("Bei den Angehörigen")}</strong>
             </div>
             <figure className="showcase-phone">
-              <Image
-                alt=""
-                className="showcase-phone-frame"
-                height={1847}
-                sizes="(max-width: 720px) 56vw, 225px"
-                src="/devices/companion-smartphone.webp"
-                width={851}
-              />
-              <div className="showcase-phone-screen">
+              <DeviceFrame device="phone" sizes="(max-width: 720px) 56vw, 225px">
                 {screenImages("companion")}
-              </div>
+              </DeviceFrame>
               <figcaption>{t("Companion App")}</figcaption>
             </figure>
           </div>

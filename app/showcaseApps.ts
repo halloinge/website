@@ -22,7 +22,7 @@ export const showcaseApps: ShowcaseApp[] = [
     summary:
       "Auf dem Tablet bleiben Temperatur und Wetterlage sofort erfassbar. In der Companion App wird dafür nur der passende Ort hinterlegt.",
     tabletText: "Temperatur, Wetterlage und Tagesverlauf ohne Kleingedrucktes.",
-    companionText: "Angehörige legen den Ort fest; Hallo Inge hält die Anzeige aktuell.",
+    companionText: "Wähle am Handy den Ort für die Wetteranzeige.",
     tabletImage: "/screenshots/omat-wetter.webp",
     companionImage: "/screenshots/companion-einfach-wetter.webp",
     tabletAlt: "Die Wetter-App von Hallo Inge auf dem Tablet mit 23 Grad und leicht bewölktem Himmel in Leipzig.",
@@ -69,7 +69,7 @@ export const showcaseApps: ShowcaseApp[] = [
     tabletImage: "/screenshots/omat-kalender.webp",
     companionImage: "/screenshots/companion-einfach-kalender.webp",
     tabletAlt: "Der Kalender von Hallo Inge mit den Terminen Kaffee mit Anna und Spaziergang mit Thomas.",
-    companionAlt: "Die Companion App zeigt den Termin Kaffee mit Anna um 15 Uhr.",
+    companionAlt: "In der App für Angehörige ist Kaffee mit Anna um 15:30 Uhr eingetragen.",
   },
   {
     id: "bewegung",
@@ -77,13 +77,13 @@ export const showcaseApps: ShowcaseApp[] = [
     eyebrow: "Sanft aktiv bleiben",
     title: "Bewegung, die sich an den Menschen anpasst.",
     summary:
-      "Der Bewegungscoach begleitet Übungen Schritt für Schritt. Angehörige wählen passende Inhalte, Dauer und Intensität aus.",
+      "Der Bewegungscoach zeigt jede Übung auf dem Tablet. Am Handy kannst du die Sprachansagen und das Sprechtempo einstellen.",
     tabletText: "Große Übungskarten, Sprachhinweise und gut sichtbare Sicherheitshinweise.",
-    companionText: "Übungen individuell zusammenstellen – auch im Sitzen und besonders sanft.",
+    companionText: "Sprachansagen, Sprechtempo und Übungstöne einstellen.",
     tabletImage: "/screenshots/omat-bewegung.webp",
     companionImage: "/screenshots/companion-einfach-bewegung.webp",
     tabletAlt: "Der Bewegungscoach von Hallo Inge mit drei einfachen Übungen und großen Startflächen.",
-    companionAlt: "Die Companion App zeigt eine fünfminütige Übung im Sitzen.",
+    companionAlt: "In der App für Angehörige sind die Sprachansagen eingeschaltet und das Sprechtempo ist auf „Ruhig“ gestellt.",
   },
   {
     id: "malen",
@@ -106,12 +106,12 @@ export const showcaseApps: ShowcaseApp[] = [
     title: "Persönliche Fotos füllen den Bildschirm.",
     summary:
       "Auf dem Tablet steht das Bild im Mittelpunkt. In der Companion App laden Angehörige neue Erinnerungen hoch und steuern die Diashow.",
-    tabletText: "Ein Foto, zwei große Pfeile und sonst nichts, was ablenkt.",
+    tabletText: "Durch die Bilder blättern und einen kurzen Gruß aufnehmen.",
     companionText: "Fotos hinzufügen, beschriften und die automatische Wiedergabe einstellen.",
     tabletImage: "/screenshots/omat-fotos.webp",
     companionImage: "/screenshots/companion-einfach-fotos.webp",
     tabletAlt: "Die Fotogalerie von Hallo Inge mit einem großen Foto eines herbstlichen Bergsees.",
-    companionAlt: "Die Companion App zeigt das Foto Bergsee im Herbst und die Aktion Foto hinzufügen.",
+    companionAlt: "Die App für Angehörige zeigt das Foto „Bergsee im Herbst“ und die Taste „Beschreibung bearbeiten“.",
   },
   {
     id: "anrufen",
@@ -120,7 +120,7 @@ export const showcaseApps: ShowcaseApp[] = [
     title: "Vertraute Menschen direkt erreichen.",
     summary:
       "Foto und Name reichen für den Anruf. Die Companion App verwaltet die verfügbaren Kontakte, ohne das Tablet komplizierter zu machen.",
-    tabletText: "Große Kontaktkarten mit Foto, Name und eindeutigem Anrufsymbol.",
+    tabletText: "Große Kontaktkarten zeigen Foto und Namen. Ein Tipp startet den Videoanruf.",
     companionText: "Kontakte auswählen, sortieren und Telefonkontakte ergänzen.",
     tabletImage: "/screenshots/omat-anrufen.webp",
     companionImage: "/screenshots/companion-einfach-anrufen.webp",
@@ -129,4 +129,11 @@ export const showcaseApps: ShowcaseApp[] = [
   },
 ];
 
-export const showcaseById = Object.fromEntries(showcaseApps.map(app => [app.id, app]));
+// Keep the full appointment list visible in the paired phone and tablet previews.
+export const showcaseById = Object.fromEntries(showcaseApps.map(app => [
+  app.id,
+  app.id === "kalender" ? {
+    ...app,
+    companionImage: "/screenshots/companion-kalender.webp",
+  } : app,
+]));

@@ -2,7 +2,6 @@ import { pageMetadata } from "@/lib/i18n-server";
 
 import LivingRoom from "./LivingRoom";
 import AdaptabilityPlayground from "../AdaptabilityPlayground";
-import { PrinciplesSection, TabletDetailSection } from "../ContentSections";
 import { RelatedLinks, TopicPage } from "../TopicPage";
 
 export async function generateMetadata() {
@@ -13,17 +12,16 @@ export async function generateMetadata() {
   });
 }
 
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ demo?: string }> }) {
+  const tv = (await searchParams).demo === "tv";
   return (
     <TopicPage
       parent={{ href: "/funktionen", title: "Apps & Funktionen" }}
-      title="Bedienung, die sich <part0>anpasst</part0>"
-      intro="Ein Knopf zum Anrufen oder Platz für alle Lieblingsapps? Probiere aus, welche Ansicht zu dir passt."
+      title="Das <part0>Startmenü</part0> anpassen"
+      intro="Wähle ein Beispiel. Du kannst einen Kontakt direkt anrufen oder mehrere Apps ins Menü legen."
     >
       <AdaptabilityPlayground photoExamples />
-      <LivingRoom />
-      <TabletDetailSection />
-      <PrinciplesSection />
+      <LivingRoom key={tv ? "tv" : "tablet"} tvStart={tv} />
       <RelatedLinks
         items={[
           {
@@ -34,7 +32,7 @@ export default async function Page() {
           {
             href: "/funktionen",
             title: "Apps & Funktionen",
-            text: "Die verfügbaren Funktionsbereiche kennenlernen.",
+            text: "Sieh dir die Apps auf dem Tablet und dem Handy an.",
           },
           {
             href: "/geraete",

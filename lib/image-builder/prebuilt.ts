@@ -25,11 +25,59 @@ export async function prepareChunks(image: string, destination: string, metadata
   } } finally { await input.close(); }
   return { version: 1, osVersion: '8.0.9+rev1', kernel: '6.18.48-yocto-standard', ...metadata, bytes, rawSha256: rawHash.digest('hex'), chunkSize, chunks };
 }
-export async function loadPrebuilt(directory: string, expectedDigest: string, assetDigest: string): Promise<Prebuilt> {
+async function readManifest(directory: string, expectedDigest: string, assetDigest: string): Promise<Prebuilt> {
   if (!path.isAbsolute(directory) || !/^[a-f0-9]{64}$/.test(expectedDigest)) throw Error('Prebuilt not configured');
   const raw = await fs.readFile(path.join(directory, 'manifest.json')); if (digest(raw) !== expectedDigest) throw Error('Prebuilt manifest mismatch');
   const m = JSON.parse(raw.toString()) as Prebuilt;
   if (m.version !== 1 || m.assetDigest !== assetDigest || m.osVersion !== '8.0.9+rev1' || m.kernel !== '6.18.48-yocto-standard' || !/^sha256:[a-f0-9]{64}$/.test(m.imageId) || !/^omat-kiosk:[a-f0-9]{16,64}$/.test(m.imageTag) || !Number.isSafeInteger(m.chunkSize) || m.chunkSize < 1 || m.chunkSize > 32 * 1024 ** 2 || !Array.isArray(m.chunks) || m.chunks.length !== Math.ceil(m.bytes / m.chunkSize)) throw Error('Invalid prebuilt manifest');
+  return m;
+}
+
+// Verify compressed and expanded bytes even on hosts that store only chunks.
+async function readChunks(directory: string, m: Prebuilt, file?: fs.FileHandle) {
+  const hash = createHash('sha256');
+  for (const [i, chunk] of m.chunks.entries()) {
+    const bytes = Math.min(m.chunkSize, m.bytes - i * m.chunkSize);
+    const packed = await fs.readFile(path.join(directory, 'chunks', i + '.gz'));
+    if (chunk.bytes !== bytes || digest(packed) !== chunk.gzipSha256) throw Error('Invalid compressed block ' + i);
+    const raw = await unzip(packed, { maxOutputLength: bytes });
+    if (raw.length !== bytes || digest(raw) !== chunk.rawSha256) throw Error('Invalid image block ' + i);
+    hash.update(raw);
+    if (file && !raw.equals(Buffer.alloc(bytes))) {
+      const { bytesWritten } = await file.write(raw, 0, bytes, i * m.chunkSize);
+      if (bytesWritten !== bytes) throw Error('Incomplete block write');
+    }
+  }
+  if (hash.digest('hex') !== m.rawSha256) throw Error('Prebuilt content mismatch');
+}
+
+export async function verifyChunks(directory: string, manifestDigest: string, assetDigest: string) {
+  const m = await readManifest(directory, manifestDigest, assetDigest);
+  await readChunks(directory, m);
+  return m;
+}
+
+// Recreate a missing neutral base from the signed-off, account-free chunk cache.
+// Only publish after validating both layers of checksums and the complete image.
+export async function restoreTemplate(directory: string, manifestDigest: string, assetDigest: string, destination = directory) {
+  const m = await readManifest(directory, manifestDigest, assetDigest);
+  const target = path.join(destination, 'installer.img');
+  if (await fs.lstat(target).catch(() => null)) throw Error('Installer already exists');
+  const work = await fs.mkdtemp(path.join(destination, '.restore-'));
+  const temp = path.join(work, 'installer.img');
+  try {
+    const file = await fs.open(temp, 'wx', 0o600);
+    try {
+      await readChunks(directory, m, file);
+      await file.truncate(m.bytes);
+      await file.sync();
+    } finally { await file.close(); }
+    await fs.link(temp, target);
+  } finally { await fs.rm(work, { recursive: true, force: true }); }
+}
+
+export async function loadPrebuilt(directory: string, expectedDigest: string, assetDigest: string): Promise<Prebuilt> {
+  const m = await readManifest(directory, expectedDigest, assetDigest);
   const input = await fs.open(path.join(directory, 'installer.img'), 'r'); const hash = createHash('sha256');
   try { if ((await input.stat()).size !== m.bytes) throw Error('Prebuilt size mismatch');
     for (let i = 0; i < m.chunks.length; i++) { const c = m.chunks[i]; if (c.bytes !== Math.min(m.chunkSize, m.bytes - i * m.chunkSize)) throw Error('Invalid chunk size'); const bytes = await readExactly(input, c.bytes, i * m.chunkSize); if (digest(bytes) !== c.rawSha256) throw Error('Prebuilt content mismatch'); hash.update(bytes); }

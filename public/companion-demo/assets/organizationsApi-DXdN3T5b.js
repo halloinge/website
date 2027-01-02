@@ -1,0 +1,1 @@
+import{ah as o}from"./index-B9JGrc4M.js";const e=o({name:"organizations",endpoints:n=>({getAllOrganizationsAdmin:n.query({query:({queryOptions:a})=>({url:"organizations/all",method:"get",params:{...a}}),transformResponse:a=>a.results})})});export{e as o};

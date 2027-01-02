@@ -13,9 +13,8 @@
   letter-spacing: -.065em;
 }
 .intro p { max-width: 38ch; margin: var(--space-24) 0 0; font-size: clamp(18px, 2vw, 23px); line-height: 1.42; }
-.brand { margin: 0; background: var(--mist); border-radius: 16px; overflow: hidden; }
-.signature { min-height: clamp(130px, 14vw, 195px); display: flex; align-items: center; justify-content: center; gap: .2em; font-size: clamp(62px, 7.5vw, 108px); letter-spacing: -.065em; font-weight: 700; }
-.signature svg { width: 1.1em; color: var(--accent); }
+.brand { container-type: inline-size; margin: 0; background: var(--mist); border-radius: 16px; overflow: hidden; }
+.signature { min-height: clamp(130px, 14vw, 195px); display: flex; align-items: center; justify-content: center; gap: .265em; font-size: min(15cqw, 108px); letter-spacing: -.065em; font-weight: 760; white-space: nowrap; }
 .brand figcaption { padding: var(--space-8) var(--space-16); font-size: 13px; border-top: 1px solid var(--accent); }
 .index { display: flex; flex-wrap: wrap; gap: 0 var(--space-32); border-block: 1px solid var(--line); }
 .index a { display: inline-flex; align-items: center; gap: var(--space-8); min-height: 48px; font-weight: 600; }
@@ -25,6 +24,12 @@
 .section h2, .subhead { margin: 0; font-size: var(--type-section); line-height: 1.18; font-weight: 680; letter-spacing: -.05em; }
 .lede, .bodyText { font-size: var(--type-body); line-height: 1.65; max-width: 68ch; }
 .lede { margin: var(--space-16) 0 0; }
+.icons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap: 32px; margin-block: 32px; }
+.icons li { display: flex; gap: clamp(16px, 2vw, 28px); align-items: flex-start; }
+.icons img { width: clamp(68px, 15vw, 112px); border-radius: 22.65%; }
+.icons h3 { font-weight: 650; font-size: 22px; letter-spacing: -.035em; line-height: 1.15; }
+.icons p { margin-top: 8px; line-height: 1.5; max-width: 46ch; }
+.icons code { color: var(--muted); }
 .palette, .ruler, .type { margin: var(--space-24) 0 0; padding: 0; list-style: none; }
 .palette { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-32) var(--space-16); }
 .swatch { height: clamp(66px, 7vw, 100px); border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }

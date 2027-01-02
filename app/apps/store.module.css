@@ -19,7 +19,7 @@
   letter-spacing: -.06em;
   line-height: 1.08;
 }
-.store h1 span, .help a, .resultBar button {
+.help a, .resultBar button {
   color: var(--accent);
 }
 .help p {
@@ -172,8 +172,20 @@
   margin-top: 26px;
   min-height: 42px;
 }
-.resultBar h2 {
-  font-size: 25px;
+.resultBar > span {
+  color: var(--muted);
+  font-size: 17px;
+  font-weight: 540;
+}
+.category {
+  margin-top: 16px;
+}
+.category + .category {
+  margin-top: clamp(36px, 4vw, 56px);
+}
+.category h2 {
+  margin-bottom: 4px;
+  font-size: clamp(25px, 2.4vw, 32px);
   line-height: 1.2;
   letter-spacing: -.04em;
   font-weight: 670;

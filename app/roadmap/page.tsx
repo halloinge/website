@@ -1,19 +1,20 @@
 import Image from "next/image";
 import {
-  ArrowDownIcon, ArrowDownRightIcon, ArrowUpIcon, CaretDownIcon, CheckCircleIcon,
+  ArrowDownIcon, ArrowDownRightIcon, ArrowUpIcon, CaretDownIcon, CaretRightIcon, ClipboardTextIcon, CheckCircleIcon,
   CircleHalfIcon, CircleIcon, ClockIcon,
 } from "@phosphor-icons/react/ssr";
 import { getTranslation, pageMetadata } from "@/lib/i18n-server";
 import Link from "../LocaleLink";
 import ChevronArrow from "../components/ChevronArrow";
 import { TopicPage, RelatedLinks } from "../TopicPage";
-import { candidateVersion, ideas as features, stages, testLabels, type Feature, type Stage } from "./milestones";
+import { candidateVersion, ideas as features, practiceGroups, stages, testLabels, type Feature, type Stage } from "./milestones";
+import PracticeChecklist from "./PracticeChecklist";
 import styles from "./roadmap.module.css";
 
 export async function generateMetadata() {
   return pageMetadata({
     title: "Roadmap",
-    description: "Was in der Testversion von Hallo Inge schon funktioniert, wo noch Funktionen fehlen und welche Tests vor der Freigabe anstehen.",
+    description: "So weit ist die Testversion von Hallo Inge. Für jede Funktion findest du das Testergebnis und die noch offenen Schritte am Gerät.",
   });
 }
 
@@ -49,8 +50,17 @@ const checks = [
   },
 ];
 
-const implemented = features.filter(feature => !feature.remaining).length;
-const pending = features.filter(feature => feature.test.kind !== "verified").length;
+const showImplementation = features.some(feature => feature.remaining);
+const verified = features.filter(feature => feature.test.kind === "verified");
+const pending = features.length - verified.length;
+const groups = practiceGroups.map(({ features: ids, ...group }) => ({
+  ...group,
+  tasks: ids.map(id => {
+    const feature = features.find(item => item.id === id);
+    if (!feature || feature.test.kind === "verified") throw new Error("Missing practice task " + id);
+    return { id, title: feature.title, detail: feature.test.detail, result: feature.test.result };
+  }),
+}));
 
 async function Status({ feature }: { feature: Feature }) {
   const { t } = await getTranslation();
@@ -60,10 +70,10 @@ async function Status({ feature }: { feature: Feature }) {
 
   return (
     <span className={styles.status}>
-      <span className={feature.remaining ? styles.partial : styles.done}>
+      {showImplementation && <span className={feature.remaining ? styles.partial : styles.done}>
         <Implementation size={17} weight="fill" aria-hidden="true" />
         {t(feature.remaining ? "Teilweise umgesetzt" : "Umgesetzt")}
-      </span>
+      </span>}
       <span className={verified ? styles.done : styles.pending}>
         <Test size={17} weight="bold" aria-hidden="true" />
         {t(testLabels[feature.test.kind])}
@@ -73,7 +83,7 @@ async function Status({ feature }: { feature: Feature }) {
 }
 
 async function Timeline({ entries, isFeatureList = false }: { entries: (Stage | Feature)[]; isFeatureList?: boolean }) {
-  const { t } = await getTranslation();
+  const { t, href } = await getTranslation();
   const Heading = isFeatureList ? "h3" : "h2";
   return (
     <ol className={styles.stages}>
@@ -104,14 +114,19 @@ async function Timeline({ entries, isFeatureList = false }: { entries: (Stage | 
                       <p><strong className={styles.partial}>{t("Was noch fehlt")}</strong>{t(feature.remaining)}</p>
                     )}
                     {feature.test.result && (
-                      <p><strong className={styles.done}>{t("Bereits getestet")}</strong>{t(feature.test.result)}</p>
+                      <p><strong className={styles.done}>{t("Lokal geprüft")}</strong>{t(feature.test.result)}</p>
                     )}
                     <p>
                       {feature.test.kind === "verified"
                         ? <strong className={styles.done}>{t("Bereits getestet")}</strong>
-                        : <strong className={styles.pending}>{t("Noch zu testen")}</strong>}
+                        : <strong className={styles.pending}>{t("Das kannst du selbst testen")}</strong>}
                       {t(feature.test.detail)}
                     </p>
+                    {feature.test.kind !== "verified" && (
+                      <a href={href("/roadmap?view=practice#" + feature.id)}>
+                        {t("In der Checkliste öffnen")} <ChevronArrow />
+                      </a>
+                    )}
                   </div>
                 )}
                 {link && <Link href={link.href}>{t(link.title)} <ChevronArrow /></Link>}
@@ -124,41 +139,58 @@ async function Timeline({ entries, isFeatureList = false }: { entries: (Stage | 
   );
 }
 
-export default async function Page() {
-  const { t } = await getTranslation();
-  const phases = Map.groupBy(features, feature => feature.label);
+export default async function Page({ searchParams }: {
+  searchParams: Promise<{ view?: string | string[] }>;
+}) {
+  const { t, href } = await getTranslation();
+  const { view } = await searchParams;
+  const practice = view === "practice";
+  const browser = view === "browser";
+  const entries = browser ? verified : features;
+  const phases = Map.groupBy(entries, feature => feature.label);
   const completed = checks.filter(check => check.done).length;
   return (
     <TopicPage
       title="Hallo Inge <part0>Roadmap</part0>"
-      intro="Hier siehst du, was in der Testversion schon funktioniert und was wir noch prüfen. Für den allgemeinen Einsatz ist Hallo Inge noch nicht freigegeben."
+      intro="Alle aufgeführten Funktionen sind in der Testversion enthalten. Hallo Inge ist noch nicht für den allgemeinen Einsatz freigegeben. Bitte verwende nur Testdaten."
     >
       <section id="outlook" aria-labelledby="outlook-title" className={`${styles.layout} ${styles.outlook}`}>
         <header className={styles.intro}>
           <div>
             <time className={styles.label} dateTime="2026-12-27">{t("Stand 27. Dezember 2026")}</time>
-            <h2 id="outlook-title">{t("{{total}} Funktionen", { total: features.length })}</h2>
-            <dl className={styles.counts}>
-              <div>
-                <dt><CheckCircleIcon className={styles.done} size={21} weight="fill" aria-hidden="true" />{t("Umgesetzt")}</dt>
-                <dd>{implemented}</dd>
-              </div>
-              <div>
-                <dt><CircleHalfIcon className={styles.partial} size={21} weight="fill" aria-hidden="true" />{t("Teilweise umgesetzt")}</dt>
-                <dd>{features.length - implemented}</dd>
-              </div>
-              <div>
-                <dt><ClockIcon className={styles.pending} size={21} weight="bold" aria-hidden="true" />{t("Tests ausstehend")}</dt>
-                <dd>{pending}</dd>
-              </div>
-            </dl>
-            <p>{t("Für {{done}} von {{total}} Funktionen ist die Prüfung im Browser abgeschlossen. Klappe eine Funktion auf, um die Ergebnisse und die offenen Schritte zu sehen. Die Versionsnummern sind Vorschläge.", { done: features.length - pending, total: features.length })}</p>
-            <nav aria-label={t("Zu den Versionen")} className={styles.phases}>
-              {Array.from(phases, ([label, entries]) => (
-                <a key={label} href={`#${entries[0].id}`}>
+            <h2 id="outlook-title">{practice ? t("Deine Praxis-Checkliste") : t("Stand der Tests")}</h2>
+            {/* A full navigation keeps the server-rendered view and its fragment in sync when revisiting a cached URL. */}
+            <nav aria-label={t("Ansicht wählen")} className={styles.counts}>
+              <a href={href("/roadmap#outlook")} aria-current={!practice && !browser ? "page" : undefined}>
+                <CheckCircleIcon className={styles.done} size={21} weight="fill" aria-hidden />
+                <span>{t("Alle Funktionen")}</span><b>{features.length}</b><CaretRightIcon size={16} aria-hidden />
+              </a>
+              <a href={href("/roadmap?view=browser#outlook")} aria-current={browser ? "page" : undefined}>
+                <CheckCircleIcon className={styles.done} size={21} weight="bold" aria-hidden />
+                <span>{t("Im Browser geprüft")}</span><b>{verified.length}</b><CaretRightIcon size={16} aria-hidden />
+              </a>
+              <a href={href("/roadmap?view=practice#outlook")} aria-current={practice ? "page" : undefined}>
+                <ClipboardTextIcon className={styles.pending} size={21} weight="bold" aria-hidden />
+                <span>{t("Selbst testen")}</span><b>{pending}</b><CaretRightIcon size={16} aria-hidden />
+              </a>
+            </nav>
+            <p>{practice
+              ? t("Nutze ein Testkonto. Deine Häkchen bleiben in diesem Browser und ändern den öffentlichen Teststand nicht.")
+              : browser
+                ? t("Diese Abläufe haben wir im Browser oder Emulator abgeschlossen. Die Freigabe für den Pilotbetrieb wird separat geprüft.")
+                : t("Bei {{count}} Funktionen stehen noch Tests mit Geräten, Diensten oder Testpersonen aus. Die Versionsnummern sind vorläufig.", { count: pending })}</p>
+            <nav aria-label={practice ? t("Zu den Testgruppen") : t("Zu den Versionen")} className={styles.phases}>
+              {practice ? groups.map((group, index) => (
+                <a key={group.id} href={"#" + group.id}>
+                  <span>{index + 1}. {t(group.title)}</span>
+                  <span>{group.tasks.length}</span>
+                  <ArrowDownRightIcon size={18} aria-hidden />
+                </a>
+              )) : Array.from(phases, ([label, items]) => (
+                <a key={label} href={"#" + items[0].id}>
                   <span>{t(label)}</span>
-                  <span>{entries[0].version} – {entries.at(-1)?.version}</span>
-                  <ArrowDownRightIcon size={18} aria-hidden="true" />
+                  <span>{items[0].version}{items.at(-1)?.version !== items[0].version && " – " + items.at(-1)?.version}</span>
+                  <ArrowDownRightIcon size={18} aria-hidden />
                 </a>
               ))}
             </nav>
@@ -171,7 +203,7 @@ export default async function Page() {
             alt={t("Eine Frau schaut sich auf dem Tablet Fotos ihrer Familie an.")}
           />
         </header>
-        <Timeline entries={features} isFeatureList />
+        {practice ? <PracticeChecklist groups={groups} /> : <Timeline entries={entries} isFeatureList />}
       </section>
       <section id="pilot-checks" aria-labelledby="pilot-title" className={styles.layout}>
         <aside className={styles.progress}>
@@ -201,14 +233,14 @@ export default async function Page() {
               );
             })}
           </ul>
-          <a className={styles.jump} href="#outlook">
+          <a className={styles.jump} href={href("/roadmap#outlook")}>
             {t("Zurück zu den Funktionen")} <ArrowUpIcon size={20} aria-hidden="true" />
           </a>
         </aside>
         <Timeline entries={stages} />
       </section>
       <RelatedLinks items={[
-        { href: "/apps", title: "App-Store", text: "Die Apps für dein Gerät mit Hallo Inge kennenlernen." },
+        { href: "/apps", title: "Anwendungen", text: "Apps suchen und zum Startmenü hinzufügen." },
         { href: "/angehoerige", title: "Für Angehörige", text: "Inhalte und Einstellungen aus der Ferne vorbereiten." },
         { href: "/geraete", title: "Geräte", text: "Tablets, Touchscreens, Fernseher und unterstützte Plattformen." },
       ]} />
